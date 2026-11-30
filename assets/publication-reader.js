@@ -38,8 +38,8 @@
   const STORAGE_SIZE_KEY = 'fc-reader-size';
   const STORAGE_THEME_KEY = 'fc-reader-theme';
   const SIZES = ['normal', 'large', 'xlarge'];
-  const THEMES = ['light', 'warm', 'dark'];
-  const THEME_COLORS = { light: '#F5F3EC', warm: '#FCFBF7', dark: '#111714' };
+  const THEMES = ['light', 'dark'];
+  const THEME_COLORS = { light: '#F5F3EC', dark: '#111714' };
 
   function safeStorageGet(key) {
     try {
@@ -287,7 +287,7 @@
       });
     }
 
-    // Interactive Ingredient Checklist
+    // Interactive Ingredient Checklist + Configurable Servings Scaler
     const ingredientsSection = wrap.querySelector('[data-ingredient-checklist]');
     if (ingredientsSection) {
       const items = [...ingredientsSection.querySelectorAll('ul > li')];
@@ -296,6 +296,124 @@
       const resetBtn = ingredientsSection.querySelector('[data-ingredient-reset]');
       const hintEl = ingredientsSection.querySelector('[data-ingredient-hint]');
       const tpl = wrap.dataset.ingredientsTpl || '{done} / {total}';
+      const locale = wrap.dataset.publicationLocale || 'en';
+      const rawIngredients = items.map(li => li.innerHTML);
+
+      const formatScaledNumber = (value, isMetric) => {
+        if (!Number.isFinite(value) || value <= 0) return '0';
+        if (isMetric) {
+          if (value >= 10) return String(Math.round(value));
+          const half = Math.round(value * 2) / 2;
+          const str = Number.isInteger(half) ? String(half) : half.toFixed(1);
+          return locale === 'fr' ? str.replace('.', ',') : str;
+        }
+        const safeVal = Math.max(0.25, value);
+        const whole = Math.floor(safeVal + 1e-6);
+        const frac = safeVal - whole;
+        const steps = [
+          [0, ''],
+          [0.25, '¼'],
+          [1 / 3, '⅓'],
+          [0.5, '½'],
+          [2 / 3, '⅔'],
+          [0.75, '¾'],
+          [1, '+1'],
+        ];
+        let best = steps[0];
+        let bestDiff = Infinity;
+        for (const candidate of steps) {
+          const diff = Math.abs(frac - candidate[0]);
+          if (diff < bestDiff) {
+            bestDiff = diff;
+            best = candidate;
+          }
+        }
+        if (best[1] === '+1') return String(whole + 1);
+        return whole > 0 ? `${whole}${best[1]}` : best[1];
+      };
+
+      const scaleIngredientHtml = (originalHtml, factor) => {
+        if (Math.abs(factor - 1) < 1e-6) return originalHtml;
+        let result = originalHtml.replace(
+          /((?:<bdi\b[^>]*>)?\s*)(\d+(?:[.,]\d+)?(?:\s*\/\s*\d+)?)(\s*(?:<\/bdi>)?)(?=\s*([^\s<.,;()]*))/g,
+          (match, open, numRaw, close, nextUnit) => {
+            let val;
+            if (numRaw.includes('/')) {
+              const [a, b] = numRaw.split('/').map(s => parseFloat(s.replace(',', '.')));
+              val = b ? a / b : NaN;
+            } else {
+              val = parseFloat(numRaw.replace(',', '.'));
+            }
+            if (!Number.isFinite(val)) return match;
+            const isMetric = /^(?:g|kg|ml|cl|dl|l|cm|mm|غرام|غ|مل|سم)$/i.test(nextUnit || '');
+            return `${open}${formatScaledNumber(val * factor, isMetric)}${close}`;
+          }
+        );
+
+        const halfScaled = 0.5 * factor;
+        const halfFmt = formatScaledNumber(halfScaled, false);
+        if (locale === 'en') {
+          result = result.replace(/\bhalf a lemon\b/i, () =>
+            `${halfFmt} ${halfScaled > 1 ? 'lemons' : 'lemon'}`
+          );
+        } else if (locale === 'fr') {
+          result = result.replace(/\bun demi-citron\b/i, () =>
+            `${halfFmt} ${halfScaled > 1 ? 'citrons' : 'citron'}`
+          );
+        } else if (locale === 'ar') {
+          result = result.replace(/نصف ليمونة/, () => {
+            if (Math.abs(halfScaled - 1) < 0.05) return 'ليمونة واحدة';
+            if (Math.abs(halfScaled - 2) < 0.05) return 'ليمونتان';
+            return `<bdi dir="ltr">${halfFmt}</bdi> ليمونة`;
+          });
+        }
+        return result;
+      };
+
+      const formatServingsLabel = (count, baseCount, originalText) => {
+        if (count === baseCount) return originalText;
+        const text = String(originalText || '');
+        if (locale === 'en') {
+          if (/people|person/i.test(text)) return count === 1 ? '1 person' : `${count} people`;
+          if (/large glass/i.test(text)) return count === 1 ? '1 large glass' : `${count} large glasses`;
+          if (/small glass/i.test(text)) return count === 1 ? '1 small glass' : `${count} small glasses`;
+          if (/flatbread/i.test(text)) return count === 1 ? '1 flatbread' : `${count} flatbreads`;
+          if (/bowl/i.test(text)) return count === 1 ? '1 bowl' : `${count} bowls`;
+        } else if (locale === 'fr') {
+          if (/personne/i.test(text)) return count === 1 ? '1 personne' : `${count} personnes`;
+          if (/grand[s]?\s+verre/i.test(text)) return count === 1 ? '1 grand verre' : `${count} grands verres`;
+          if (/galette/i.test(text)) return count === 1 ? '1 galette' : `${count} galettes`;
+          if (/bol/i.test(text)) return count === 1 ? '1 bol' : `${count} bols`;
+          if (/verrine/i.test(text)) return count === 1 ? '1 verrine' : `${count} verrines`;
+        } else if (locale === 'ar') {
+          if (/شخصان|أشخاص/.test(text)) {
+            if (count === 1) return 'شخص واحد';
+            if (count === 2) return 'شخصان';
+            return count <= 10 ? `${count} أشخاص` : `${count} شخصاً`;
+          }
+          if (/كوبان/.test(text)) {
+            if (count === 1) return 'كوب كبير';
+            if (count === 2) return 'كوبان كبيران';
+            return count <= 10 ? `${count} أكواب كبيرة` : `${count} كوباً كبيراً`;
+          }
+          if (/فطائر/.test(text)) {
+            if (count === 1) return 'فطيرة واحدة';
+            if (count === 2) return 'فطيرتان';
+            return count <= 10 ? `${count} فطائر` : `${count} فطيرة`;
+          }
+          if (/أوعية/.test(text)) {
+            if (count === 1) return 'وعاء واحد';
+            if (count === 2) return 'وعاءان';
+            return count <= 10 ? `${count} أوعية` : `${count} وعاءً`;
+          }
+          if (/كؤوس/.test(text)) {
+            if (count === 1) return 'كأس صغير (فيرين)';
+            if (count === 2) return 'كأسان صغيران (فيرين)';
+            return count <= 10 ? `${count} كؤوس صغيرة (فيرين)` : `${count} كأساً صغيراً (فيرين)`;
+          }
+        }
+        return /\d+/.test(text) ? text.replace(/\d+/, String(count)) : `${count}`;
+      };
 
       if (items.length) {
         if (controls) controls.hidden = false;
@@ -317,9 +435,17 @@
           updateCounter();
         };
 
-        items.forEach(li => {
-          const content = li.innerHTML;
-          li.innerHTML = `<span class="publication-check-box" aria-hidden="true"></span><span class="publication-check-text">${content}</span>`;
+        const renderIngredientItem = (li, html) => {
+          const textSpan = typeof li.querySelector === 'function' ? li.querySelector('.publication-check-text') : null;
+          if (textSpan) {
+            textSpan.innerHTML = html;
+          } else {
+            li.innerHTML = `<span class="publication-check-box" aria-hidden="true"></span><span class="publication-check-text">${html}</span>`;
+          }
+        };
+
+        items.forEach((li, idx) => {
+          renderIngredientItem(li, rawIngredients[idx]);
           li.classList.add('publication-check-item');
           li.setAttribute('role', 'checkbox');
           li.setAttribute('aria-checked', 'false');
@@ -342,6 +468,44 @@
             });
             updateCounter();
           });
+        }
+
+        // Configurable Servings Stepper
+        const servingsControl = ingredientsSection.querySelector('[data-servings-control]');
+        const servingsStatic = ingredientsSection.querySelector('[data-servings-static]');
+        const decBtn = servingsControl ? servingsControl.querySelector('[data-servings-dec]') : null;
+        const incBtn = servingsControl ? servingsControl.querySelector('[data-servings-inc]') : null;
+        const valueEl = servingsControl ? servingsControl.querySelector('[data-servings-value]') : null;
+        const headerDisplay = wrap.querySelector('[data-servings-display]');
+        const baseServings = Math.max(1, parseInt(ingredientsSection.getAttribute('data-base-servings') || '2', 10) || 2);
+        const originalServings = ingredientsSection.getAttribute('data-servings-original') || (valueEl ? valueEl.textContent : '');
+
+        if (servingsControl && decBtn && incBtn && valueEl) {
+          const MIN_SERVINGS = 1;
+          const MAX_SERVINGS = 12;
+          let currentServings = baseServings;
+
+          servingsControl.hidden = false;
+          if (servingsStatic) servingsStatic.hidden = true;
+
+          const applyServings = (nextCount) => {
+            currentServings = Math.min(MAX_SERVINGS, Math.max(MIN_SERVINGS, nextCount));
+            const factor = currentServings / baseServings;
+            const label = formatServingsLabel(currentServings, baseServings, originalServings);
+            valueEl.textContent = label;
+            if (headerDisplay) headerDisplay.textContent = label;
+            decBtn.disabled = currentServings <= MIN_SERVINGS;
+            incBtn.disabled = currentServings >= MAX_SERVINGS;
+            servingsControl.classList.toggle('is-scaled', currentServings !== baseServings);
+
+            items.forEach((li, idx) => {
+              renderIngredientItem(li, scaleIngredientHtml(rawIngredients[idx], factor));
+            });
+          };
+
+          decBtn.addEventListener('click', () => applyServings(currentServings - 1));
+          incBtn.addEventListener('click', () => applyServings(currentServings + 1));
+          applyServings(baseServings);
         }
 
         updateCounter();

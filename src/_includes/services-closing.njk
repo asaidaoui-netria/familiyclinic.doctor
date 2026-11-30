@@ -1,0 +1,16 @@
+<aside class="services-closing" aria-labelledby="services-closing-title">
+    <div class="services-closing__copy">
+        <span class="services-closing__eyebrow">{{ svc.closingEyebrow }}</span>
+        <h2 class="services-closing__title" id="services-closing-title">{{ svc.closingTitle }}</h2>
+        <p class="services-closing__desc">{{ svc.closingDesc }}</p>
+    </div>
+    <div class="services-closing__action">
+        <a href="tel:{{ site.contact.phone }}" class="btn btn--primary services-closing__cta">
+            <svg class="btn__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 4.25a1.75 1.75 0 0 1 1.75-1.75h2.15c.78 0 1.47.52 1.68 1.27l.72 2.52a1.75 1.75 0 0 1-.46 1.72l-1.1 1.1a12.5 12.5 0 0 0 3.65 3.65l1.1-1.1a1.75 1.75 0 0 1 1.72-.46l2.52.72c.75.21 1.27.9 1.27 1.68v2.15a1.75 1.75 0 0 1-1.75 1.75h-.75C7.92 17.5 2.5 12.08 2.5 5v-.75Z"/>
+            </svg>
+            <span>{{ svc.callToInquire }}</span>
+            <span class="services-closing__phone" dir="ltr">{{ site.contact.phone }}</span>
+        </a>
+    </div>
+</aside>

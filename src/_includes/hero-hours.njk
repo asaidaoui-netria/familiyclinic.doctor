@@ -1,0 +1,49 @@
+{% set copy = site.locales[locale] %}
+{% set contactExtra = clinicPages.locales[locale].contact %}
+{% set addressSep = "، " if locale == "ar" else ", " %}
+{% set fullAddress = copy.contact.addressLines | join(addressSep) %}
+<div class="hero-hours" data-hero-hours>
+    <div class="hero-hours__panel" id="hero-hours-panel" role="region" aria-label="{{ copy.contact.hoursLabel }}" aria-hidden="true">
+        <div class="hero-hours__panel-inner">
+            <div class="hero-hours__panel-body">
+                <h2 class="hero-hours__heading">{{ copy.contact.hoursLabel }}</h2>
+                <dl class="info-band__hours" data-info-band-hours>
+                    {% for row in copy.contact.bandHours %}
+                    <div class="info-band__hours-row{% if row.closed %} info-band__hours-row--closed{% endif %}" data-days="{{ row.days }}">
+                        <dt class="info-band__hours-day">
+                            <span class="info-band__today-dot{% if row.closed %} info-band__today-dot--closed{% endif %}" aria-hidden="true" hidden></span>
+                            <span>{{ row.day }}</span>
+                        </dt>
+                        <dd class="info-band__hours-time"{% if not row.closed %} dir="ltr"{% endif %}>{{ row.time }}</dd>
+                    </div>
+                    {% endfor %}
+                </dl>
+
+                <div class="hero-hours__location" data-hero-location>
+                    <div class="hero-hours__address">
+                        <span class="hero-hours__street">{{ copy.contact.addressLines[0] }}</span>
+                        <span class="hero-hours__city">{{ copy.contact.addressLines[1] }}{{ addressSep }}{{ copy.contact.addressLines[2] }}</span>
+                    </div>
+                    <div class="hero-hours__loc-actions">
+                        <a href="{{ site.contact.mapUrl }}" class="info-band__meta-link hero-hours__map-link" target="_blank" rel="noopener noreferrer" aria-label="{{ contactExtra.openInMaps }}">
+                            <span>{{ contactExtra.openInMaps }}</span>
+                            <span aria-hidden="true">{{ "↖" if locale == "ar" else "↗" }}</span>
+                        </a>
+                        <button type="button" class="copy-btn copy-btn--quiet" data-copy="{{ fullAddress }}" data-copy-message="{{ copy.ui.addressCopied }}" aria-label="{{ copy.ui.copyAddress }}" title="{{ copy.ui.copyAddress }}">
+                            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="7" y="7" width="9.5" height="9.5" rx="1.75"/>
+                                <path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button type="button" class="hero-hours__trigger" aria-expanded="false" aria-controls="hero-hours-panel">
+        {% include "clinic-status.njk" %}
+        <svg class="hero-hours__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.25 10L8 6.25L11.75 10"/>
+        </svg>
+    </button>
+</div>

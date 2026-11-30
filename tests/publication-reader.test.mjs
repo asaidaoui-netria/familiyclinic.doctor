@@ -111,7 +111,7 @@ test('reader comfort toolbar switches font sizes, themes, theme-color meta, and 
   const sizeLabel = createMockElement('span');
   sizeLabel.dataset.sizeLabels = 'Normal|Large|Extra-large';
 
-  const themeBtns = ['light', 'warm', 'dark'].map(name =>
+  const themeBtns = ['light', 'dark'].map(name =>
     createMockElement('button', { 'data-reader-theme-btn': name })
   );
 
@@ -169,23 +169,20 @@ test('reader comfort toolbar switches font sizes, themes, theme-color meta, and 
   assert.equal(wrap.getAttribute('data-reader-size'), 'xlarge');
   assert.equal(incBtn.disabled, true);
 
-  // Switch to warm then dark theme
+  // Switch to dark theme then back to light
   themeBtns[1].dispatch('click');
-  assert.equal(htmlEl.getAttribute('data-reader-theme'), 'warm');
-  assert.equal(themeMeta.getAttribute('content'), '#FCFBF7');
-  assert.equal(themeBtns[1].getAttribute('aria-pressed'), 'true');
-  assert.equal(storage.get('fc-reader-theme'), 'warm');
-
-  themeBtns[2].dispatch('click');
   assert.equal(htmlEl.getAttribute('data-reader-theme'), 'dark');
   assert.equal(themeMeta.getAttribute('content'), '#111714');
-  assert.equal(themeBtns[2].getAttribute('aria-pressed'), 'true');
-  assert.equal(themeBtns[1].getAttribute('aria-pressed'), 'false');
+  assert.equal(themeBtns[1].getAttribute('aria-pressed'), 'true');
+  assert.equal(themeBtns[0].getAttribute('aria-pressed'), 'false');
+  assert.equal(storage.get('fc-reader-theme'), 'dark');
 
   // Switch back to light removes attribute
   themeBtns[0].dispatch('click');
   assert.equal(htmlEl.getAttribute('data-reader-theme'), null);
   assert.equal(themeMeta.getAttribute('content'), '#F5F3EC');
+  assert.equal(themeBtns[0].getAttribute('aria-pressed'), 'true');
+  assert.equal(themeBtns[1].getAttribute('aria-pressed'), 'false');
 });
 
 test('inline publication search normalizes French diacritics/ligatures and Arabic hamza/tashkeel', async () => {
@@ -301,10 +298,11 @@ test('inline publication search normalizes French diacritics/ligatures and Arabi
   assert.equal(inlineStatus.textContent, '0 results');
 });
 
-test('interactive recipe checklist, step tracker, and Wake Lock cook mode toggle cleanly', async () => {
-  const ingItems = [createMockElement('li'), createMockElement('li')];
-  ingItems[0].innerHTML = '100 ml plant milk';
-  ingItems[1].innerHTML = '1 tsp turmeric';
+test('interactive recipe checklist, servings scaler, step tracker, and Wake Lock cook mode toggle cleanly', async () => {
+  const ingItems = [createMockElement('li'), createMockElement('li'), createMockElement('li')];
+  ingItems[0].innerHTML = '150 g plain plant-based yogurt';
+  ingItems[1].innerHTML = '1 large fresh cucumber';
+  ingItems[2].innerHTML = 'Juice of half a lemon';
   const ingControls = createMockElement('div');
   ingControls.hidden = true;
   const ingProgress = createMockElement('span');
@@ -313,12 +311,32 @@ test('interactive recipe checklist, step tracker, and Wake Lock cook mode toggle
   const ingHint = createMockElement('p');
   ingHint.hidden = true;
 
-  const ingredientsSection = createMockElement('section');
+  const servingsStatic = createMockElement('p');
+  const servingsDec = createMockElement('button');
+  const servingsInc = createMockElement('button');
+  const servingsValue = createMockElement('span');
+  servingsValue.textContent = '2 people';
+  const servingsControl = createMockElement('div');
+  servingsControl.hidden = true;
+  servingsControl.querySelector = sel => ({
+    '[data-servings-dec]': servingsDec,
+    '[data-servings-inc]': servingsInc,
+    '[data-servings-value]': servingsValue,
+  })[sel] || null;
+  const headerServingsDisplay = createMockElement('li');
+  headerServingsDisplay.textContent = '2 people';
+
+  const ingredientsSection = createMockElement('section', {
+    'data-base-servings': '2',
+    'data-servings-original': '2 people',
+  });
   ingredientsSection.querySelector = sel => ({
     '[data-ingredient-controls]': ingControls,
     '[data-ingredient-progress]': ingProgress,
     '[data-ingredient-reset]': ingReset,
     '[data-ingredient-hint]': ingHint,
+    '[data-servings-control]': servingsControl,
+    '[data-servings-static]': servingsStatic,
   })[sel] || null;
   ingredientsSection.querySelectorAll = sel => (sel === 'ul > li' ? ingItems : []);
 
@@ -346,6 +364,7 @@ test('interactive recipe checklist, step tracker, and Wake Lock cook mode toggle
 
   const wrap = createMockElement('div');
   wrap.dataset = {
+    publicationLocale: 'en',
     ingredientsTpl: '{done} / {total} checked',
     cookIdle: 'Cook mode',
     cookActive: 'Screen awake',
@@ -356,6 +375,7 @@ test('interactive recipe checklist, step tracker, and Wake Lock cook mode toggle
     '[data-wake-lock]': wakeBtn,
     '[data-ingredient-checklist]': ingredientsSection,
     '[data-step-checklist]': stepsSection,
+    '[data-servings-display]': headerServingsDisplay,
   })[sel] || null;
   wrap.querySelectorAll = () => [];
 
@@ -381,19 +401,43 @@ test('interactive recipe checklist, step tracker, and Wake Lock cook mode toggle
 
   // Ingredients checklist
   assert.equal(ingControls.hidden, false);
-  assert.equal(ingProgress.textContent, '0 / 2 checked');
+  assert.equal(ingProgress.textContent, '0 / 3 checked');
   assert.equal(ingReset.hidden, true);
   assert.equal(ingItems[0].getAttribute('role'), 'checkbox');
+
+  // Configurable servings stepper scales metric, countable fractions, and "half a lemon"
+  assert.equal(servingsControl.hidden, false);
+  assert.equal(servingsStatic.hidden, true);
+  assert.equal(servingsValue.textContent, '2 people');
+
+  servingsInc.dispatch('click');
+  assert.equal(servingsValue.textContent, '3 people');
+  assert.equal(headerServingsDisplay.textContent, '3 people');
+  assert.equal(servingsControl.classList.contains('is-scaled'), true);
+  assert.ok(ingItems[0].innerHTML.includes('225 g plain plant-based yogurt'), 'scales 150 g to 225 g for 3 people');
+  assert.ok(ingItems[1].innerHTML.includes('1½ large fresh cucumber'), 'scales 1 cucumber to 1½ for 3 people');
+  assert.ok(ingItems[2].innerHTML.includes('¾ lemon'), 'scales half a lemon to ¾ lemon for 3 people');
+
+  servingsDec.dispatch('click');
+  servingsDec.dispatch('click');
+  assert.equal(servingsValue.textContent, '1 person');
+  assert.equal(servingsDec.disabled, true);
+  assert.ok(ingItems[0].innerHTML.includes('75 g plain plant-based yogurt'), 'scales 150 g to 75 g for 1 person');
+  assert.ok(ingItems[1].innerHTML.includes('½ large fresh cucumber'), 'scales 1 cucumber to ½ for 1 person');
+
+  servingsInc.dispatch('click');
+  assert.equal(servingsValue.textContent, '2 people');
+  assert.equal(servingsControl.classList.contains('is-scaled'), false);
 
   ingItems[0].dispatch('click');
   assert.equal(ingItems[0].getAttribute('aria-checked'), 'true');
   assert.equal(ingItems[0].classList.contains('is-checked'), true);
-  assert.equal(ingProgress.textContent, '1 / 2 checked');
+  assert.equal(ingProgress.textContent, '1 / 3 checked');
   assert.equal(ingReset.hidden, false);
 
   ingReset.dispatch('click');
   assert.equal(ingItems[0].getAttribute('aria-checked'), 'false');
-  assert.equal(ingProgress.textContent, '0 / 2 checked');
+  assert.equal(ingProgress.textContent, '0 / 3 checked');
   assert.equal(ingReset.hidden, true);
 
   // Step completion tracking

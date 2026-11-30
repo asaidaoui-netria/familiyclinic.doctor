@@ -23,67 +23,8 @@
 }
 
 /* ============================================================================
-   READER COMFORT THEMES (light = Warm Linen default, warm = Pure Paper/Ivory,
-   dark = Deep Forest Night)
+   READER COMFORT THEMES (light = Warm Linen default, dark = Deep Forest Night)
    ============================================================================ */
-
-html[data-reader-theme="warm"] {
-  --surface: #FCFBF7;
-  --surface-elevated: #FFFFFF;
-  --surface-soft: #F3EFE5;
-  --surface-warm: #F3EFE5;
-  --surface-tint: rgba(29, 71, 53, 0.07);
-  --hairline: #E3DED0;
-  --hairline-strong: #C9C2B2;
-
-  --pub-bg: #FCFBF7;
-  --pub-surface: #FFFFFF;
-  --pub-soft: #F3EFE5;
-  --pub-warm: #F3EFE5;
-  --pub-tint: rgba(29, 71, 53, 0.07);
-  --pub-ink: #1C231E;
-  --pub-ink-soft: #48534B;
-  --pub-ink-faint: #717D74;
-  --pub-accent: #1D4735;
-  --pub-accent-hover: #143527;
-  --pub-accent-ink: #FCFBF7;
-  --pub-brass: #9A7228;
-  --pub-brass-soft: rgba(154, 114, 40, 0.12);
-  --pub-border: #E3DED0;
-  --pub-border-strong: #C9C2B2;
-  --pub-check-bg: rgba(29, 71, 53, 0.09);
-  --pub-check-ink: #1D4735;
-}
-
-html[data-reader-theme="warm"] body,
-html[data-reader-theme="warm"] .main {
-  background-color: #FCFBF7;
-}
-
-html[data-reader-theme="warm"] .header {
-  background-color: rgba(252, 251, 247, 0.94);
-  border-bottom-color: #E3DED0;
-}
-
-html[data-reader-theme="warm"] .header--scrolled {
-  background-color: rgba(252, 251, 247, 0.98);
-  border-bottom-color: #E3DED0;
-}
-
-html[data-reader-theme="warm"] .footer {
-  background-color: #F3EFE5;
-  border-top-color: #E3DED0;
-  color: #48534B;
-}
-
-html[data-reader-theme="warm"] .footer__bottom {
-  border-top-color: #E3DED0;
-}
-
-html[data-reader-theme="warm"] .footer__languages {
-  border-top-color: #E3DED0;
-  color: #717D74;
-}
 
 /* Deep Forest Night — Botanical Apothecary Dark Theme */
 html[data-reader-theme="dark"] {
@@ -308,21 +249,6 @@ html[data-reader-theme="dark"] .publication-book-heading__cover img {
     background-color: #111714;
     border-color: #2A3730;
     color: #EDEAE2;
-  }
-
-  html[data-reader-theme="warm"] .nav,
-  html[data-reader-theme="warm"] .nav--open {
-    background-color: #FFFFFF;
-    border-bottom-color: #E3DED0;
-  }
-
-  html[data-reader-theme="warm"] .nav--open .language-switcher {
-    border-top-color: #E3DED0;
-  }
-
-  html[data-reader-theme="warm"] .nav--open .language-switcher__toggle {
-    background-color: #FCFBF7;
-    border-color: #E3DED0;
   }
 }
 
@@ -2694,16 +2620,39 @@ html[data-reader-theme="dark"] .publication-figure img {
   border-radius: var(--radius-card);
   background: var(--pub-surface);
   border: 1px solid var(--pub-border);
-  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+
+.publication-recipe-card:active {
+  transform: scale(0.988);
+}
+
+.publication-recipe-card:focus-visible {
+  outline: 2px solid var(--pub-accent);
+  outline-offset: 2px;
+  border-color: var(--pub-accent);
+  text-decoration: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .publication-recipe-card:hover {
     border-color: var(--pub-accent);
     background: var(--pub-surface);
+    box-shadow: var(--shadow-xs);
+    text-decoration: none;
   }
 
-  .publication-recipe-card:hover h3 a {
+  .publication-recipe-card:hover .publication-recipe-card__title,
+  .publication-recipe-card:hover h3 {
     color: var(--pub-accent);
   }
 
@@ -2739,22 +2688,21 @@ html[data-reader-theme="dark"] .publication-figure img {
   font-size: 0.82rem;
 }
 
-.publication-recipe-card h3 {
+.publication-recipe-card h3,
+.publication-recipe-card__title {
   font-family: var(--font-display);
   font-size: 1.35rem;
   font-weight: 500;
   line-height: 1.25;
+  color: var(--pub-ink);
   margin: 0;
+  transition: color var(--duration-fast) ease;
 }
 
-[lang="ar"] .publication-recipe-card h3 {
+[lang="ar"] .publication-recipe-card h3,
+[lang="ar"] .publication-recipe-card__title {
   font-weight: 700;
   line-height: 1.48;
-}
-
-.publication-recipe-card h3 a {
-  color: var(--pub-ink);
-  text-decoration: none;
 }
 
 .publication-recipe-card__meta {
@@ -2862,6 +2810,106 @@ html[data-reader-theme="dark"] .publication-figure img {
   font-size: 0.8125rem;
   color: var(--pub-ink-faint);
   margin: 0;
+}
+
+/* Configurable Servings Stepper */
+.publication-servings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0 14px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--pub-border);
+}
+
+.publication-servings[hidden] {
+  display: none;
+}
+
+.publication-servings__label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pub-ink-faint);
+}
+
+[lang="ar"] .publication-servings__label {
+  letter-spacing: normal;
+  text-transform: none;
+  font-size: 0.82rem;
+}
+
+.publication-servings__stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  background: var(--pub-surface);
+  border: 1px solid var(--pub-border-strong);
+  border-radius: var(--radius-pill);
+}
+
+.publication-servings__btn {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--pub-ink);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.publication-servings__btn:active:not(:disabled) {
+  transform: scale(0.9);
+}
+
+.publication-servings__btn:disabled {
+  opacity: 0.34;
+  cursor: not-allowed;
+}
+
+.publication-servings__btn:focus-visible {
+  outline: 2px solid var(--pub-accent);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .publication-servings__btn:not(:disabled):hover {
+    background: var(--pub-tint);
+    color: var(--pub-accent);
+  }
+}
+
+.publication-servings__value {
+  min-width: 78px;
+  padding: 0 6px;
+  text-align: center;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--pub-ink);
+  white-space: nowrap;
+  transition: color var(--duration-fast) ease;
+}
+
+.publication-servings.is-scaled .publication-servings__value {
+  color: var(--pub-accent);
+  font-weight: 600;
 }
 
 .publication-ingredients__controls {
@@ -2979,7 +3027,7 @@ html[data-reader-theme="dark"] .publication-figure img {
   color: var(--pub-ink-faint);
 }
 
-/* Interactive Preparation Steps (Forest Numbering + Subtle Brass Active Step) */
+/* Interactive Preparation Steps (Editorial Numbered Rows — Clean Elevated Focus) */
 .publication-steps-header {
   display: flex;
   align-items: baseline;
@@ -2997,22 +3045,55 @@ html[data-reader-theme="dark"] .publication-figure img {
   margin: 0;
 }
 
+.publication-prose .publication-steps,
 .publication-steps {
-  padding-inline-start: 24px;
+  list-style: none;
+  padding-inline-start: 0;
+  margin: 0;
+  counter-reset: recipe-step;
 }
 
 .publication-steps li {
-  padding: 13px 16px;
-  margin-bottom: 12px;
-  border-radius: 6px;
-  border-inline-start: 2px solid transparent;
-  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease, opacity var(--duration-fast) ease;
+  counter-increment: recipe-step;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 15px 16px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-card);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--pub-ink-soft);
+  transition:
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    color 180ms var(--ease-out),
+    opacity 180ms ease;
 }
 
-.publication-steps li::marker {
-  color: var(--pub-accent);
+.publication-steps li::before {
+  content: counter(recipe-step);
+  width: 28px;
+  height: 28px;
+  margin-top: -1px;
+  border-radius: 50%;
+  border: 1px solid var(--pub-border-strong);
+  background: transparent;
+  color: var(--pub-ink-faint);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    color 180ms var(--ease-out);
 }
 
 .publication-step-item {
@@ -3021,27 +3102,45 @@ html[data-reader-theme="dark"] .publication-figure img {
 }
 
 .publication-step-item.is-current {
-  background: var(--pub-brass-soft);
-  border-inline-start-color: var(--pub-brass);
+  background: var(--pub-surface);
+  border-color: var(--pub-border-strong);
+  box-shadow: var(--shadow-xs);
+  color: var(--pub-ink);
+}
+
+.publication-step-item.is-current::before {
+  background: var(--pub-accent);
+  border-color: var(--pub-accent);
+  color: var(--pub-accent-ink);
 }
 
 .publication-step-item.is-done {
-  opacity: 0.54;
+  opacity: 0.56;
   text-decoration: line-through;
   background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.publication-step-item.is-done::before {
+  content: '✓';
+  background: var(--pub-soft);
+  border-color: var(--pub-border);
+  color: var(--pub-accent);
+  text-decoration: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .publication-step-item:not(.is-current):hover {
     background: var(--pub-tint);
+    color: var(--pub-ink);
   }
 }
 
 /* Recipe Tip & Nutrition Notes */
 .publication-tip {
-  background: var(--pub-soft);
+  background: var(--pub-surface);
   border: 1px solid var(--pub-border);
-  border-inline-start: 3px solid var(--pub-brass);
   border-radius: var(--radius-card);
   padding: 24px 26px;
   font-size: 0.96875rem;
@@ -3049,9 +3148,19 @@ html[data-reader-theme="dark"] .publication-figure img {
 }
 
 .publication-tip h2 {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pub-brass);
   margin: 20px 0 8px;
+}
+
+[lang="ar"] .publication-tip h2 {
+  letter-spacing: normal;
+  text-transform: none;
+  font-size: 0.875rem;
 }
 
 .publication-tip h2:first-child {
@@ -3484,6 +3593,7 @@ html[data-reader-theme="dark"] .publication-figure img {
   .publication-contents,
   .publication-recipe-actions,
   .publication-ingredients__controls,
+  .publication-servings__btn,
   .publication-interactive-hint,
   .publication-print,
   .publication-care,
@@ -3496,8 +3606,7 @@ html[data-reader-theme="dark"] .publication-figure img {
   }
 
   html,
-  html[data-reader-theme="dark"],
-  html[data-reader-theme="warm"] {
+  html[data-reader-theme="dark"] {
     --pub-bg: #ffffff;
     --pub-surface: #ffffff;
     --pub-soft: #f5f5f5;
@@ -3514,9 +3623,7 @@ html[data-reader-theme="dark"] .publication-figure img {
   body,
   .main,
   html[data-reader-theme="dark"] body,
-  html[data-reader-theme="dark"] .main,
-  html[data-reader-theme="warm"] body,
-  html[data-reader-theme="warm"] .main {
+  html[data-reader-theme="dark"] .main {
     background: #ffffff !important;
     color: #000000 !important;
   }

@@ -45,20 +45,24 @@ test("hero booking CTAs call the clinic instead of promising online booking", as
     const html = await readOutput(route);
     assert.doesNotMatch(html, /Book Appointment|Prendre rendez-vous|احجز موعداً/, `${route} keeps no false booking label`);
     const heroActions = html.match(/<div class="hero__actions">[\s\S]*?<\/div>/);
-    assert.ok(heroActions, `${route} renders hero actions`);
-    assert.match(heroActions[0], PHONE_HREF_PATTERN, `${route} hero CTA dials the clinic`);
+    if (HOME_ROUTES.includes(route)) {
+      assert.equal(heroActions, null, `${route} omits redundant homepage hero action buttons`);
+    } else {
+      assert.ok(heroActions, `${route} renders hero actions`);
+      assert.match(heroActions[0], PHONE_HREF_PATTERN, `${route} hero CTA dials the clinic`);
+    }
   }
 });
 
-test("the homepage surfaces address, phone, and hours directly below the hero", async () => {
+test("the homepage surfaces location and opening hours directly in the hero without a separate info band", async () => {
   const addressFragments = { "index.html": "Ouled Oujih", "fr/index.html": "Ouled Oujih", "ar/index.html": "أولاد أوجيه" };
   for (const route of HOME_ROUTES) {
     const html = await readOutput(route);
-    const band = html.match(/<section class="info-band"[\s\S]*?<\/section>/);
-    assert.ok(band, `${route} renders an info band`);
-    assert.match(band[0], PHONE_HREF_PATTERN, `${route} info band exposes the phone number`);
-    assert.ok(band[0].includes(addressFragments[route]), `${route} info band shows the address`);
-    assert.ok(band[0].includes("9:00"), `${route} info band shows opening hours`);
+    const hero = html.match(/<section class="hero"[\s\S]*?<\/section>/);
+    assert.ok(hero, `${route} renders a hero`);
+    assert.ok(hero[0].includes(addressFragments[route]), `${route} hero shows the clinic address`);
+    assert.ok(hero[0].includes("9:00"), `${route} hero status pill exposes opening hours`);
+    assert.doesNotMatch(html, /<section class="info-band"/, `${route} omits separate info band below hero`);
   }
 });
 

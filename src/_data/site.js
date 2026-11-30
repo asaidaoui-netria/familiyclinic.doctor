@@ -55,8 +55,10 @@ const locales = {
       copiedShort: "Copied",
       copyPhone: "Copy phone number",
       copyAddress: "Copy clinic address",
+      copyEmail: "Copy email address",
       phoneCopied: "Phone number copied",
       addressCopied: "Clinic address copied",
+      emailCopied: "Email address copied",
       closeMenu: "Close navigation menu"
     },
     mobileBar: {
@@ -113,7 +115,7 @@ const locales = {
       ],
       footerHours: ["Mon-Thu: 9:00 - 17:00", "Fri: 9:00 - 13:00, 15:00 - 18:00", "Sat: 9:00 - 13:00"]
     },
-    services: ["Family Medicine", "Holistic Consultations", "Quantum Scan", "Naturopathy", "Hijamah", "Physiotherapy", "Dermatology & Surgery", "Judiciary Medical Expertise", "Weight Loss"]
+    services: ["Family Medicine", "Holistic Consultations", "Quantum Scan", "Naturopathy", "Hijamah", "Physiotherapy", "Dermatology & Integrative Surgery", "Judiciary Medical Expertise", "Weight Loss"]
   },
   fr: {
     clinicName: "Family Clinic",
@@ -141,8 +143,10 @@ const locales = {
       copiedShort: "Copié",
       copyPhone: "Copier le numéro de téléphone",
       copyAddress: "Copier l'adresse de la clinique",
+      copyEmail: "Copier l'adresse email",
       phoneCopied: "Numéro de téléphone copié",
       addressCopied: "Adresse de la clinique copiée",
+      emailCopied: "Adresse email copiée",
       closeMenu: "Fermer le menu de navigation"
     },
     mobileBar: {
@@ -199,7 +203,7 @@ const locales = {
       ],
       footerHours: ["Lun-Jeu : 9:00 - 17:00", "Ven : 9:00 - 13:00, 15:00 - 18:00", "Sam : 9:00 - 13:00"]
     },
-    services: ["Médecine de famille", "Consultations holistiques", "Quantum Scan", "Naturopathie", "Hijamah", "Physiothérapie", "Dermatologie & chirurgie", "Expertise médicale judiciaire", "Perte de poids"]
+    services: ["Médecine Familiale", "Consultations Holistiques", "Quantum Scan", "Naturopathie", "Hijamah", "Physiothérapie", "Dermatologie & Chirurgie Intégrative", "Expertise Médicale Judiciaire", "Perte de Poids"]
   },
   ar: {
     clinicName: "عيادة الأسرة",
@@ -227,8 +231,10 @@ const locales = {
       copiedShort: "تم النسخ",
       copyPhone: "نسخ رقم الهاتف",
       copyAddress: "نسخ عنوان العيادة",
+      copyEmail: "نسخ البريد الإلكتروني",
       phoneCopied: "تم نسخ رقم الهاتف",
       addressCopied: "تم نسخ عنوان العيادة",
+      emailCopied: "تم نسخ البريد الإلكتروني",
       closeMenu: "إغلاق قائمة التنقل"
     },
     mobileBar: {

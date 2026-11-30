@@ -4,8 +4,7 @@
   {{ author(p) }}
   <ul class="publication-pill-strip publication-pill-strip--recipe">
     <li>{{ p.recipe.time | publicationText(p.locale) | safe }}</li>
-    <li>{{ p.recipe.servings | publicationText(p.locale) | safe }}</li>
-    {% if p.recipe.nutrition %}<li>{{ pc.dietaryPill }}</li>{% endif %}
+    <li data-servings-display>{{ p.recipe.servings | publicationText(p.locale) | safe }}</li>
   </ul>
   <div class="publication-recipe-actions">
     <button type="button" class="publication-print" data-wake-lock hidden aria-pressed="false">
@@ -28,15 +27,23 @@
 </header>
 
 <div class="publication-recipe-layout">
-  <section class="publication-ingredients" aria-labelledby="ingredients" data-ingredient-checklist>
+  <section class="publication-ingredients" aria-labelledby="ingredients" data-ingredient-checklist data-base-servings="{{ p.recipe.baseServings }}" data-servings-original="{{ p.recipe.servings }}">
     <div class="publication-ingredients__header">
       <div>
         <h2 id="ingredients">{{ pc.ingredients }}</h2>
-        <p class="publication-ingredients__servings">{{ p.recipe.servings | publicationText(p.locale) | safe }}</p>
+        <p class="publication-ingredients__servings" data-servings-static>{{ p.recipe.servings | publicationText(p.locale) | safe }}</p>
       </div>
       <div class="publication-ingredients__controls" data-ingredient-controls hidden>
         <span class="publication-ingredients__counter" data-ingredient-progress role="status" aria-live="polite"></span>
         <button type="button" class="publication-ingredients__reset" data-ingredient-reset hidden>{{ pc.ingredientsReset }}</button>
+      </div>
+    </div>
+    <div class="publication-servings" data-servings-control hidden>
+      <span class="publication-servings__label">{{ pc.servings }}</span>
+      <div class="publication-servings__stepper" role="group" aria-label="{{ pc.servingsAdjust }}">
+        <button type="button" class="publication-servings__btn" data-servings-dec aria-label="{{ pc.servingsDecrease }}">−</button>
+        <span class="publication-servings__value" data-servings-value aria-live="polite">{{ p.recipe.servings | publicationText(p.locale) | safe }}</span>
+        <button type="button" class="publication-servings__btn" data-servings-inc aria-label="{{ pc.servingsIncrease }}">+</button>
       </div>
     </div>
     <p class="publication-interactive-hint" data-ingredient-hint hidden>{{ pc.ingredientsHint }}</p>

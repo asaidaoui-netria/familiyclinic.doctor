@@ -184,7 +184,7 @@
     text-align: right;
 }
 
-[dir="rtl"] .hero-courtyard__svg {
+[dir="rtl"] .hero-art__fallback {
     transform: scaleX(-1);
 }
 

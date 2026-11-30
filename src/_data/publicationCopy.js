@@ -85,7 +85,6 @@ export default {
     "fontSizes": ["Comfortable", "Large", "Extra-large"],
     "themeLabel": "Reading theme",
     "themeLight": "Light",
-    "themeWarm": "Warm",
     "themeDark": "Dark",
     "share": "Share",
     "shareLabel": "Share or copy link",
@@ -97,7 +96,10 @@ export default {
     "ingredientsChecked": "{done} / {total} gathered",
     "ingredientsReset": "Reset",
     "ingredientsHint": "Tap ingredients to check them off",
-    "stepsHint": "Tap a step when finished"
+    "stepsHint": "Tap a step when finished",
+    "servingsAdjust": "Adjust number of people",
+    "servingsDecrease": "Decrease servings",
+    "servingsIncrease": "Increase servings"
   },
   "fr": {
     "title": "Publications santé",
@@ -184,7 +186,6 @@ export default {
     "fontSizes": ["Confort", "Grand", "Très grand"],
     "themeLabel": "Thème de lecture",
     "themeLight": "Clair",
-    "themeWarm": "Papier",
     "themeDark": "Sombre",
     "share": "Partager",
     "shareLabel": "Partager ou copier le lien",
@@ -196,7 +197,10 @@ export default {
     "ingredientsChecked": "{done} / {total} prêts",
     "ingredientsReset": "Réinitialiser",
     "ingredientsHint": "Touchez un ingrédient pour le cocher",
-    "stepsHint": "Touchez une étape terminée"
+    "stepsHint": "Touchez une étape terminée",
+    "servingsAdjust": "Ajuster le nombre de personnes",
+    "servingsDecrease": "Réduire les portions",
+    "servingsIncrease": "Augmenter les portions"
   },
   "ar": {
     "title": "المنشورات الصحية",
@@ -281,7 +285,6 @@ export default {
     "fontSizes": ["مريح", "كبير", "كبير جداً"],
     "themeLabel": "مظهر القراءة",
     "themeLight": "فاتح",
-    "themeWarm": "ورقي",
     "themeDark": "داكن",
     "share": "مشاركة",
     "shareLabel": "مشاركة أو نسخ الرابط",
@@ -293,6 +296,9 @@ export default {
     "ingredientsChecked": "تم تجهيز {done} من {total}",
     "ingredientsReset": "إعادة ضبط",
     "ingredientsHint": "اضغط على المكوّن لتحديده",
-    "stepsHint": "اضغط على الخطوة عند إنجازها"
+    "stepsHint": "اضغط على الخطوة عند إنجازها",
+    "servingsAdjust": "تعديل عدد الأشخاص",
+    "servingsDecrease": "تقليل العدد",
+    "servingsIncrease": "زيادة العدد"
   }
 };

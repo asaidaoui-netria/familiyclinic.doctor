@@ -233,6 +233,20 @@ export function buildLibrary(records) {
       localizedRoutes: {}, availableRoutes: readable?.localizedRoutes || {}, indexable: false, copy: copy.ar,
     });
   }
+function parseBaseServings(servingsText, fallbackText) {
+  const tryParse = (txt) => {
+    const clean = String(txt || '').trim();
+    const numMatch = clean.match(/\d+/);
+    if (numMatch) {
+      const n = parseInt(numMatch[0], 10);
+      if (n > 0) return n;
+    }
+    if (/شخصان|كوبان/.test(clean)) return 2;
+    return null;
+  };
+  return tryParse(servingsText) || tryParse(fallbackText) || 2;
+}
+
   for (const [locale, book] of Object.entries(BOOKS)) {
     pages.push({
       kind: 'book', locale, title: book.title, description: book.description, permalink: book.url,
@@ -240,15 +254,19 @@ export function buildLibrary(records) {
       indexable: true, copy: copy[locale], book, image: book.image,
       categories: catalogs[locale].categories, introduction: renderBlocks(book.introduction.blocks, locale).html,
     });
-    for (const recipe of book.recipes) pages.push({
-      kind: 'recipe', locale, title: recipe.title, description: recipe.description,
-      permalink: recipe.url,
-      localizedRoutes: Object.fromEntries(Object.entries(BOOKS).flatMap(([language, edition]) => {
-        const translation = edition.recipes.find(item => item.number === recipe.number);
-        return translation ? [[language, translation.url]] : [];
-      })),
-      indexable: true, copy: copy[locale], book, recipe, categories: catalogs[locale].categories,
-    });
+    for (const recipe of book.recipes) {
+      const enRecipe = englishBook.recipes.find(item => item.number === recipe.number);
+      const baseServings = parseBaseServings(recipe.servings, enRecipe?.servings);
+      pages.push({
+        kind: 'recipe', locale, title: recipe.title, description: recipe.description,
+        permalink: recipe.url,
+        localizedRoutes: Object.fromEntries(Object.entries(BOOKS).flatMap(([language, edition]) => {
+          const translation = edition.recipes.find(item => item.number === recipe.number);
+          return translation ? [[language, translation.url]] : [];
+        })),
+        indexable: true, copy: copy[locale], book, recipe: { ...recipe, baseServings }, categories: catalogs[locale].categories,
+      });
+    }
   }
 
   const urls = new Set();

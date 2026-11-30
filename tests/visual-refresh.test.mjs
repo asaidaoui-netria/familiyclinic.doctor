@@ -72,18 +72,18 @@ test("publication reading layouts retain mobile, focus, table and print styles",
   assert.doesNotMatch(css,/publication-viewer/);
 });
 
-test("the homepage hero renders the full-bleed animated courtyard illustration and live status without redundant address", async () => {
+test("the homepage hero renders the full-bleed programmatic entrance artwork and live status without redundant address", async () => {
   for (const route of HOME_ROUTES) {
     const html = await readOutput(route);
     const hero = html.match(/<section class="hero"[\s\S]*?<\/section>/);
     assert.ok(hero, `${route} renders a hero`);
     assert.match(hero[0], /class="hero__grid"/, `${route} uses hero grid`);
-    assert.match(hero[0], /data-hero-courtyard/, `${route} hero renders animated courtyard vector backdrop`);
-    assert.match(hero[0], /id="hc-cat"/, `${route} hero includes courtyard cat illustration`);
-    assert.match(hero[0], /id="hc-bird-1"/, `${route} hero includes songbird illustration`);
+    assert.match(hero[0], /data-hero-art/, `${route} hero renders programmatic entrance artwork container`);
+    assert.match(hero[0], /data-hero-canvas/, `${route} hero renders WebGL canvas`);
+    assert.match(hero[0], /clinic_entrance_hero\.jpg/, `${route} hero references high-res clinic entrance photo`);
     assert.match(hero[0], /data-clinic-status/, `${route} hero displays live clinic status`);
     assert.doesNotMatch(hero[0], /class="hero__caption"/, `${route} hero omits redundant address caption`);
-    assert.match(html, /\/assets\/hero-courtyard\.js/, `${route} loads courtyard animation script`);
+    assert.match(html, /\/assets\/hero-art\.js/, `${route} loads programmatic hero art script`);
   }
 });
 

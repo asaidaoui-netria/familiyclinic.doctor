@@ -1,0 +1,39 @@
+{% macro serviceEmblem(key) %}
+<span class="service-detail__header-backdrop" data-discipline="{{ key }}" aria-hidden="true">
+    <img src="/assets/images/optimized/clinic/featured-{{ key }}.webp" width="1200" height="675" alt="" class="service-detail__header-art" loading="lazy" decoding="async">
+    <span class="service-detail__header-scrim"></span>
+</span>
+{% endmacro %}
+
+{% macro serviceMeta(idx, svc, mediaList) %}
+<div class="service-detail__meta">
+    <span class="service-detail__num">{{ mediaList[idx].num }}</span>
+    <span class="service-detail__sep" aria-hidden="true">·</span>
+    <span class="service-detail__category">{{ svc.categoryLabels[mediaList[idx].category] }}</span>
+</div>
+{% endmacro %}
+
+{% macro serviceFacts(idx, svc) %}
+{% set facts = svc.facts[idx] %}
+<dl class="service-detail__facts">
+    <div class="service-detail__fact">
+        <dt>{{ svc.factLabels.audience }}</dt>
+        <dd>{{ facts.audience }}</dd>
+    </div>
+    <div class="service-detail__fact">
+        <dt>{{ svc.factLabels.focus }}</dt>
+        <dd>{{ facts.focus }}</dd>
+    </div>
+</dl>
+{% endmacro %}
+
+{% macro serviceFooterActions(idx, svc) %}
+{% set pub = svc.pubLinks[idx] %}
+<div class="service-detail__actions">
+    <span class="service-detail__reading-label">{{ svc.furtherReadingLabel }}</span>
+    <a href="{{ pub.url }}" class="btn btn--text service-detail__link">
+        <span>{{ pub.label }}</span>
+        <span class="service-detail__arrow" aria-hidden="true">→</span>
+    </a>
+</div>
+{% endmacro %}

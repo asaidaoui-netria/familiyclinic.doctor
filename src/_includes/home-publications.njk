@@ -12,24 +12,41 @@
             <a href="{{ 'publications' | localizedUrl(locale) }}" class="btn btn--text">{{ home.publicationsCta }}</a>
         </div>
 
+        {% set featuredPubArt = {
+            "nutrition-key-health": "/assets/images/optimized/clinic/featured-pub-nutrition.webp",
+            "hypotoxic-nutrition": "/assets/images/optimized/clinic/featured-pub-hypotoxic.webp",
+            "nature-to-factory": "/assets/images/optimized/clinic/featured-pub-diets.webp"
+        } %}
         <div class="publications-spotlight">
             <div class="publications-spotlight__articles">
                 {% for slug in site.featuredPublicationSlugs %}
                 {% set targetUrl = pubPrefix + slug + "/" %}
                 {% set revealStep = loop.index %}
+                {% set backdropSrc = featuredPubArt[slug] %}
                 {% for article in publicationPages %}
                 {% if article.permalink == targetUrl %}
-                <a class="pub-card" href="{{ article.permalink }}" data-reveal data-reveal-delay="{{ revealStep }}">
-                    {% if article.image %}
-                    <span class="pub-card__media">
-                        <img src="{{ article.image.small }}"
-                            srcset="{{ article.image.small }} 240w, {{ article.image.src }} 640w"
-                            sizes="76px"
+                <a class="pub-card" href="{{ article.permalink }}" data-art-card data-pub-slug="{{ slug }}" data-reveal data-reveal-delay="{{ revealStep }}">
+                    {% if backdropSrc %}
+                    <span class="pub-card__backdrop" aria-hidden="true">
+                        <img src="{{ backdropSrc }}"
+                            width="1200"
+                            height="675"
+                            alt=""
+                            class="pub-card__art"
+                            loading="lazy"
+                            decoding="async">
+                        <span class="pub-card__scrim"></span>
+                    </span>
+                    {% elif article.image %}
+                    <span class="pub-card__backdrop" aria-hidden="true">
+                        <img src="{{ article.image.src }}"
                             width="{{ article.image.width }}"
                             height="{{ article.image.height }}"
                             alt=""
-                            class="pub-card__img"
-                            loading="lazy">
+                            class="pub-card__art"
+                            loading="lazy"
+                            decoding="async">
+                        <span class="pub-card__scrim"></span>
                     </span>
                     {% endif %}
                     <span class="pub-card__body">
@@ -66,7 +83,6 @@
                 </div>
                 <div class="book-spotlight__actions">
                     <a href="{{ home.bookUrl }}" class="btn btn--primary">{{ home.bookCta }}</a>
-                    <a href="{{ 'publications' | localizedUrl(locale) }}" class="btn btn--text">{{ home.publicationsCta }}</a>
                 </div>
             </aside>
         </div>

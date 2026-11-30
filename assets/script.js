@@ -437,6 +437,172 @@
         });
     }
 
+    function setupHeroHoursPill() {
+        const widgets = document.querySelectorAll('[data-hero-hours]');
+        if (!widgets.length) return;
+
+        const hoverMedia = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+        widgets.forEach(widget => {
+            const trigger = widget.querySelector('.hero-hours__trigger');
+            const panel = widget.querySelector('.hero-hours__panel');
+            if (!trigger || !panel) return;
+
+            let isPinned = false;
+            let isHovered = false;
+
+            function sync() {
+                const isOpen = isPinned || isHovered;
+                widget.classList.toggle('hero-hours--open', isOpen);
+                trigger.setAttribute('aria-expanded', String(isOpen));
+                panel.setAttribute('aria-hidden', String(!isOpen));
+            }
+
+            trigger.addEventListener('click', () => {
+                if (hoverMedia.matches && isHovered && !isPinned) {
+                    isPinned = true;
+                } else {
+                    isPinned = !isPinned;
+                    if (!isPinned) isHovered = false;
+                }
+                sync();
+            });
+
+            widget.addEventListener('mouseenter', () => {
+                if (!hoverMedia.matches) return;
+                isHovered = true;
+                sync();
+            });
+
+            widget.addEventListener('mouseleave', () => {
+                if (!hoverMedia.matches) return;
+                isHovered = false;
+                sync();
+            });
+
+            widget.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && (isPinned || isHovered)) {
+                    isPinned = false;
+                    isHovered = false;
+                    sync();
+                    trigger.focus();
+                }
+            });
+
+            document.addEventListener('click', (event) => {
+                if (isPinned && !widget.contains(event.target)) {
+                    isPinned = false;
+                    isHovered = false;
+                    sync();
+                }
+            });
+        });
+    }
+
+    function setupFeaturedArtShowcase() {
+        const cards = [...document.querySelectorAll('.featured-card[data-art-card], .pub-card[data-art-card]')];
+        if (!cards.length || typeof window.matchMedia !== 'function') return;
+
+        const touchQuery = window.matchMedia('(hover: none), (pointer: coarse)');
+        let active = false;
+        let rafPending = false;
+        let observer = null;
+        const visible = new Set();
+
+        const clearFocus = () => {
+            cards.forEach(card => card.classList.remove('is-in-focus'));
+        };
+
+        const updateActiveCard = () => {
+            rafPending = false;
+            if (!active) return;
+
+            const vh = window.innerHeight || (document.documentElement && document.documentElement.clientHeight) || 800;
+            const scrollY = window.scrollY || window.pageYOffset || 0;
+            const docHeight = document.documentElement ? document.documentElement.scrollHeight : 0;
+            const nearBottom = docHeight > 0 && scrollY + vh >= docHeight - 40;
+
+            const focalY = nearBottom ? vh * 0.62 : vh * 0.46;
+            const bandTop = vh * 0.12;
+            const bandBottom = nearBottom ? vh : vh * 0.86;
+
+            const candidates = observer && visible.size ? [...visible] : cards;
+            let best = null;
+            let bestDistance = Infinity;
+
+            for (const card of candidates) {
+                if (typeof card.getBoundingClientRect !== 'function') continue;
+                const rect = card.getBoundingClientRect();
+                if (!rect || rect.height <= 0) continue;
+                if (rect.bottom <= bandTop || rect.top >= bandBottom) continue;
+                const centerY = rect.top + rect.height / 2;
+                const distance = Math.abs(centerY - focalY);
+                if (distance < bestDistance) {
+                    bestDistance = distance;
+                    best = card;
+                }
+            }
+
+            cards.forEach(card => {
+                card.classList.toggle('is-in-focus', card === best);
+            });
+        };
+
+        const scheduleUpdate = () => {
+            if (!active || rafPending) return;
+            rafPending = true;
+            if (typeof window.requestAnimationFrame === 'function') {
+                window.requestAnimationFrame(updateActiveCard);
+            } else {
+                updateActiveCard();
+            }
+        };
+
+        const enable = () => {
+            if (active) return;
+            active = true;
+            if ('IntersectionObserver' in window) {
+                observer = new IntersectionObserver(entries => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting) visible.add(entry.target);
+                        else visible.delete(entry.target);
+                    }
+                    scheduleUpdate();
+                }, { rootMargin: '80px 0px 80px 0px' });
+                cards.forEach(card => observer.observe(card));
+            }
+            window.addEventListener('scroll', scheduleUpdate, { passive: true });
+            window.addEventListener('resize', scheduleUpdate, { passive: true });
+            updateActiveCard();
+        };
+
+        const disable = () => {
+            if (!active) return;
+            active = false;
+            rafPending = false;
+            if (observer) {
+                observer.disconnect();
+                observer = null;
+            }
+            visible.clear();
+            if (typeof window.removeEventListener === 'function') {
+                window.removeEventListener('scroll', scheduleUpdate);
+                window.removeEventListener('resize', scheduleUpdate);
+            }
+            clearFocus();
+        };
+
+        const syncMode = () => {
+            if (touchQuery.matches) enable();
+            else disable();
+        };
+
+        syncMode();
+        if (typeof touchQuery.addEventListener === 'function') {
+            touchQuery.addEventListener('change', syncMode);
+        }
+    }
+
     function setupImageFallbacks() {
         const images = document.querySelectorAll('img');
         images.forEach(img => {
@@ -466,8 +632,10 @@
         setupMobileNavigation();
         updateClinicStatusBadges();
         highlightInfoBandTodayHours();
+        setupHeroHoursPill();
         setupCopyButtons();
         setupScrollReveal();
+        setupFeaturedArtShowcase();
         setupSmoothAnchors();
         setupImageFallbacks();
 

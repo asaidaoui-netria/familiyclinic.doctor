@@ -5,74 +5,90 @@
 {% set fullAddress = contact.addressLines | join(addressSep) %}
 {% set dayGroups = ["1,2,3,4", "5", "6", "0"] %}
 <div class="contact-details">
-  <div class="contact-details__header">
-    <span class="section-eyebrow">{{ contactExtra.detailsEyebrow }}</span>
-    <h2 class="contact-details__title">{{ contact.title }}</h2>
-  </div>
-  <div class="contact-details__grid">
-    <div class="contact-details__card contact-details__left">
-      <div class="contact-details__item">
-        <div class="contact-details__content">
-          <h3 class="contact-details__label">{{ contact.addressLabel }}</h3>
-          <div class="contact-details__row">
-            <p class="contact-details__text"><a href="{{ site.contact.mapUrl }}" class="contact-details__link" target="_blank" rel="noopener noreferrer">{% for line in contact.addressLines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</a></p>
-            <button type="button" class="copy-btn" data-copy="{{ fullAddress }}" data-copy-message="{{ copy.ui.addressCopied }}" aria-label="{{ copy.ui.copyAddress }}" title="{{ copy.ui.copyAddress }}">
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="7" y="7" width="9.5" height="9.5" rx="2"/>
-                <path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/>
-              </svg>
-            </button>
-          </div>
-        </div>
+  <div class="contact-details__sheet">
+    <div class="contact-details__col contact-details__col--channels">
+      <div class="contact-details__col-header">
+        <h2 class="contact-details__col-title">{{ contactExtra.detailsEyebrow }}</h2>
       </div>
 
-      <div class="contact-details__item contact-details__item--featured">
-        <div class="contact-details__content">
-          <h3 class="contact-details__label">{{ contact.phoneLabel }}</h3>
-          <div class="contact-details__row">
-            <p class="contact-details__text"><a href="tel:{{ site.contact.phone }}" class="contact-details__link contact-details__link--phone"{% if locale == "ar" %} dir="ltr"{% endif %}>{{ site.contact.phone }}</a></p>
-            <button type="button" class="copy-btn" data-copy="{{ site.contact.phone }}" data-copy-message="{{ copy.ui.phoneCopied }}" aria-label="{{ copy.ui.copyPhone }}" title="{{ copy.ui.copyPhone }}">
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="7" y="7" width="9.5" height="9.5" rx="2"/>
-                <path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/>
-              </svg>
-            </button>
-          </div>
+      <dl class="contact-details__list">
+        <div class="contact-details__item contact-details__item--featured">
+          <dt class="contact-details__label">{{ contact.phoneLabel }}</dt>
+          <dd class="contact-details__value">
+            <div class="contact-details__row">
+              <div class="contact-details__primary">
+                <a href="tel:{{ site.contact.phone }}" class="contact-details__link contact-details__link--phone"{% if locale == "ar" %} dir="ltr"{% endif %}>{{ site.contact.phone }}</a>
+                <span class="contact-details__hint">{{ contactExtra.phoneHint }}</span>
+              </div>
+              <button type="button" class="copy-btn" data-copy="{{ site.contact.phone }}" data-copy-message="{{ copy.ui.phoneCopied }}" aria-label="{{ copy.ui.copyPhone }}" title="{{ copy.ui.copyPhone }}">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="7" y="7" width="9.5" height="9.5" rx="2"/>
+                  <path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/>
+                </svg>
+              </button>
+            </div>
+          </dd>
         </div>
-      </div>
 
-      <div class="contact-details__item">
-        <div class="contact-details__content">
-          <h3 class="contact-details__label">{{ contact.emailLabel }}</h3>
-          <p class="contact-details__text"><a href="mailto:{{ site.contact.email }}" class="contact-details__link">{{ site.contact.email }}</a></p>
+        <div class="contact-details__item">
+          <dt class="contact-details__label">{{ contact.addressLabel }}</dt>
+          <dd class="contact-details__value">
+            <div class="contact-details__row">
+              <a href="{{ site.contact.mapUrl }}" class="contact-details__link contact-details__link--address" target="_blank" rel="noopener noreferrer">{% for line in contact.addressLines %}<span class="contact-details__address-line">{{ line }}</span>{% endfor %}</a>
+              <button type="button" class="copy-btn" data-copy="{{ fullAddress }}" data-copy-message="{{ copy.ui.addressCopied }}" aria-label="{{ copy.ui.copyAddress }}" title="{{ copy.ui.copyAddress }}">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="7" y="7" width="9.5" height="9.5" rx="2"/>
+                  <path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/>
+                </svg>
+              </button>
+            </div>
+          </dd>
         </div>
-      </div>
 
-      <div class="contact-details__item">
-        <div class="contact-details__content">
-          <h3 class="contact-details__label">{{ contact.languagesLabel }}</h3>
-          <p class="contact-details__text">{{ contact.languages }}</p>
+        <div class="contact-details__item">
+          <dt class="contact-details__label">{{ contact.emailLabel }}</dt>
+          <dd class="contact-details__value">
+            <div class="contact-details__row">
+              <a href="mailto:{{ site.contact.email }}" class="contact-details__link contact-details__link--email" dir="ltr">{{ site.contact.email }}</a>
+              <button type="button" class="copy-btn" data-copy="{{ site.contact.email }}" data-copy-message="{{ copy.ui.emailCopied }}" aria-label="{{ copy.ui.copyEmail }}" title="{{ copy.ui.copyEmail }}">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="7" y="7" width="9.5" height="9.5" rx="2"/>
+                  <path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/>
+                </svg>
+              </button>
+            </div>
+          </dd>
         </div>
-      </div>
+
+        <div class="contact-details__item">
+          <dt class="contact-details__label">{{ contact.languagesLabel }}</dt>
+          <dd class="contact-details__value">
+            <p class="contact-details__text">{{ contact.languages }}</p>
+          </dd>
+        </div>
+      </dl>
     </div>
 
-    <div class="contact-details__card contact-details__right">
-      <div class="contact-details__hours-header">
-        <h3 class="contact-details__label">{{ contact.hoursLabel }}</h3>
+    <div class="contact-details__col contact-details__col--hours">
+      <div class="contact-details__col-header contact-details__col-header--hours">
+        <h2 class="contact-details__col-title">{{ contact.hoursLabel }}</h2>
         {% include "clinic-status.njk" %}
       </div>
 
       <div class="contact-details__hours" data-clinic-hours>
         {% for hour in contact.hours %}
-        <div class="contact-details__day" data-days="{{ dayGroups[loop.index0] }}">
+        {% set isClosedRow = loop.last %}
+        <div class="contact-details__day{% if isClosedRow %} contact-details__day--closed{% endif %}" data-days="{{ dayGroups[loop.index0] }}">
           <span class="contact-details__day-name">
-            {{ hour.day }}
+            <span>{{ hour.day }}</span>
             <span class="contact-details__today-badge" hidden>{{ contactExtra.todayLabel }}</span>
           </span>
-          <span class="contact-details__day-time">{% for time in hour.time %}{{ time }}{% if not loop.last %}<br>{% endif %}{% endfor %}</span>
+          <span class="contact-details__day-time">{% for time in hour.time %}<span class="contact-details__time-slot"{% if locale == "ar" and not isClosedRow %} dir="ltr"{% endif %}>{{ time }}</span>{% endfor %}</span>
         </div>
         {% endfor %}
       </div>
+
+      <p class="contact-details__hours-note">{{ contactExtra.hoursNote }}</p>
     </div>
   </div>
 </div>

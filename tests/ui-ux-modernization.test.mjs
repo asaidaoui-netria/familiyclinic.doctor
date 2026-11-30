@@ -73,7 +73,7 @@ test("shared shell CSS & JS enforce progressive enhancement without runtime styl
   const publicationsCss = await readOutput("assets/publications.css");
   assert.match(publicationsCss, /html\[data-reader-theme="dark"\]\s+\.language-switcher__menu\s+a/, "dark theme styles actual language switcher links");
   assert.match(publicationsCss, /html\[data-reader-theme="dark"\]\s+\.footer\s*{/, "dark theme styles footer");
-  assert.match(publicationsCss, /html\[data-reader-theme="warm"\]\s+\.footer\s*{/, "warm theme styles footer");
+  assert.doesNotMatch(publicationsCss, /data-reader-theme="warm"/, "omits removed warm reader theme");
   assert.match(publicationsCss, /body\.pub-search-open\s*{[^}]*overflow:\s*hidden/s, "publications.css locks scroll when search dialog is open");
 });
 
@@ -173,25 +173,30 @@ test("EN/FR/AR homepages render Botanical Apothecary split hero, numbered servic
   for (const { route, bookCover } of HOME_ROUTES) {
     const html = await readOutput(route);
 
-    // Full-bleed living courtyard hero + live status (no vanity KPI boxes, no redundant address)
-    assert.match(html, /class="hero__grid"/, `${route} has hero layout grid`);
-    assert.match(html, /data-hero-courtyard/, `${route} renders full-bleed courtyard vector art`);
-    assert.match(html, /data-clinic-status/, `${route} renders live clinic status`);
-    assert.doesNotMatch(html, /class="hero__caption"/, `${route} omits redundant hero address caption`);
-    assert.doesNotMatch(html, /class="hero__trust"/, `${route} omits vanity hero KPI strip`);
+    // Full-bleed programmatic entrance hero + integrated location + expandable live status & opening hours pill
+    const heroSection = html.match(/<section class="hero"[\s\S]*?<\/section>/)?.[0] ?? "";
+    assert.match(heroSection, /class="hero__grid"/, `${route} has hero layout grid`);
+    assert.match(heroSection, /data-hero-art/, `${route} renders programmatic entrance hero art`);
+    assert.match(heroSection, /data-hero-location/, `${route} integrates clinic location inside hero`);
+    assert.doesNotMatch(heroSection, /N\*47/, `${route} uses proper degree sign instead of N*47 typo`);
+    assert.match(heroSection, /class="info-band__meta-link/, `${route} exposes explicit Google Maps link in hero`);
+    assert.match(heroSection, /class="copy-btn copy-btn--quiet"/, `${route} renders inline address copy control in hero`);
+    assert.match(heroSection, /data-clinic-status/, `${route} renders live clinic status`);
+    assert.match(heroSection, /data-hero-hours/, `${route} renders expandable opening hours pill`);
+    assert.match(heroSection, /data-info-band-hours/, `${route} renders structured opening hours table inside hero pill`);
+    assert.equal((heroSection.match(/class="info-band__hours-row/g) ?? []).length, 4, `${route} renders 4 day groups including Sunday inside hero pill`);
+    assert.doesNotMatch(heroSection, /class="hero__caption"/, `${route} omits redundant hero address caption`);
+    assert.doesNotMatch(heroSection, /class="hero__trust"/, `${route} omits vanity hero KPI strip`);
+    assert.doesNotMatch(html, /<section class="info-band"/, `${route} omits separate below-hero info band`);
 
-    // Refined practical info band (proportional ledger with inline copy & aligned hours)
-    const infoBand = html.match(/<section class="info-band"[\s\S]*?<\/section>/)?.[0] ?? "";
-    assert.ok(infoBand, `${route} renders practical info band`);
-    assert.doesNotMatch(infoBand, /N\*47/, `${route} uses proper degree sign instead of N*47 typo`);
-    assert.match(infoBand, /class="info-band__meta-link"/, `${route} exposes explicit Google Maps link`);
-    assert.match(infoBand, /class="copy-btn copy-btn--text"/, `${route} renders inline address copy control`);
-    assert.match(infoBand, /class="info-band__phone"/, `${route} emphasizes clinic phone number`);
-    assert.match(infoBand, /data-info-band-hours/, `${route} renders structured info-band hours ledger`);
-    assert.equal((infoBand.match(/class="info-band__hours-row/g) ?? []).length, 4, `${route} renders 4 day groups including Sunday`);
-
-    // 3 numbered editorial service rows (no decorative icon boxes)
-    assert.equal((html.match(/class="featured-card"/g) ?? []).length, 3, `${route} has 3 featured service rows`);
+    // 3 editorial service artwork showcase cards (no decorative icon boxes)
+    assert.equal((html.match(/class="featured-card"/g) ?? []).length, 3, `${route} has 3 featured service cards`);
+    assert.equal((html.match(/class="featured-card__backdrop"/g) ?? []).length, 3, `${route} renders hover/focus artwork backdrop on all 3 featured service cards`);
+    for (const slug of ["featured-family-medicine.webp", "featured-holistic-consultations.webp", "featured-quantum-scan.webp"]) {
+      const assetUrl = `/assets/images/optimized/clinic/${slug}`;
+      assert.ok(html.includes(assetUrl), `${route} references ${slug} artwork`);
+      assert.ok(existsSync(resolveOutputUrl(assetUrl)), `${route} featured card artwork resolves: ${assetUrl}`);
+    }
     assert.doesNotMatch(html, /class="featured-card__chip"/, `${route} has no square icon chips on service rows`);
 
     // Studio portrait frames for team & Hippocrates editorial quote
@@ -206,6 +211,12 @@ test("EN/FR/AR homepages render Botanical Apothecary split hero, numbered servic
 
     const pubCards = [...pubSection.matchAll(/<a class="pub-card" href="([^"]+)"/g)].map(m => m[1]);
     assert.equal(pubCards.length, 3, `${route} spotlights 3 health articles`);
+    assert.equal((pubSection.match(/class="pub-card__backdrop"/g) ?? []).length, 3, `${route} renders hover/focus artwork backdrop on all 3 spotlight articles`);
+    for (const slug of ["featured-pub-nutrition.webp", "featured-pub-hypotoxic.webp", "featured-pub-diets.webp"]) {
+      const assetUrl = `/assets/images/optimized/clinic/${slug}`;
+      assert.ok(pubSection.includes(assetUrl), `${route} spotlight references ${slug}`);
+      assert.ok(existsSync(resolveOutputUrl(assetUrl)), `${route} spotlight artwork resolves: ${assetUrl}`);
+    }
     for (const url of pubCards) {
       assert.ok(existsSync(resolveOutputUrl(url)), `${route} spotlight article resolves: ${url}`);
     }
@@ -226,12 +237,30 @@ test("EN/FR/AR services pages render numbered editorial directory without stock 
   assert.match(servicesJs, /services-nav__link--active/, "services.js toggles active scroll-spy link");
   assert.match(servicesJs, /lockScrollSpyUntil/, "services.js prevents mid-scroll scroll-spy drift on click");
 
+  const serviceArtSlugs = [
+    "family-medicine",
+    "holistic-consultations",
+    "quantum-scan",
+    "naturopathy",
+    "hijamah",
+    "physiotherapy",
+    "dermatology",
+    "judiciary-medical-expertise",
+    "weight-loss"
+  ];
+
   for (const route of SERVICES_ROUTES) {
     const html = await readOutput(route);
 
     // Zero mismatched stock photo banners on services
     assert.doesNotMatch(html, /assets\/images\/optimized\/services\//, `${route} omits mismatched stock service banners`);
     assert.equal((html.match(/<article class="service-detail"/g) ?? []).length, 9, `${route} renders all 9 numbered editorial service entries`);
+    assert.equal((html.match(/class="service-detail__header-backdrop"/g) ?? []).length, 9, `${route} renders chapter header plate backdrop on all 9 service entries`);
+    for (const slug of serviceArtSlugs) {
+      const assetUrl = `/assets/images/optimized/clinic/featured-${slug}.webp`;
+      assert.ok(html.includes(assetUrl), `${route} references ${slug} chapter header artwork`);
+      assert.ok(existsSync(resolveOutputUrl(assetUrl)), `${route} chapter header artwork resolves: ${assetUrl}`);
+    }
 
     // Category filter tabs
     for (const cat of ["all", "medical", "holistic", "wellness"]) {
@@ -349,7 +378,7 @@ test("EN/FR/AR publication articles and recipes render reader comfort, care brid
     assert.match(html, /data-reader-size-dec/, `${route} includes font decrease control`);
     assert.match(html, /data-reader-size-inc/, `${route} includes font increase control`);
     assert.match(html, /data-reader-theme-btn="light"/, `${route} includes light theme toggle`);
-    assert.match(html, /data-reader-theme-btn="warm"/, `${route} includes warm paper theme toggle`);
+    assert.doesNotMatch(html, /data-reader-theme-btn="warm"/, `${route} omits removed warm theme toggle`);
     assert.match(html, /data-reader-theme-btn="dark"/, `${route} includes dark theme toggle`);
     assert.match(html, /data-share-publication/, `${route} includes share/copy link button`);
     assert.match(html, /id="fc-pub-search-dialog"/, `${route} includes command-palette search dialog`);
@@ -367,6 +396,9 @@ test("EN/FR/AR publication articles and recipes render reader comfort, care brid
     const recipeOutputRel = firstRecipe.url.replace(/^\//, "") + "index.html";
     const html = await readOutput(recipeOutputRel);
     assert.match(html, /data-ingredient-checklist/, `${recipeOutputRel} includes interactive ingredient checklist`);
+    assert.match(html, /data-servings-control/, `${recipeOutputRel} includes configurable servings stepper`);
+    assert.match(html, /data-base-servings="\d+"/, `${recipeOutputRel} declares numeric base servings`);
+    assert.doesNotMatch(html, /Hypotoxic · Gluten-free|Hypotoxique · Sans gluten|منخفضة السمية · خالية من الغلوتين/, `${recipeOutputRel} omits dietary tags from recipe header`);
     assert.match(html, /data-ingredient-progress/, `${recipeOutputRel} includes ingredient progress counter`);
     assert.match(html, /data-ingredient-reset/, `${recipeOutputRel} includes ingredient reset button`);
     assert.match(html, /data-step-checklist/, `${recipeOutputRel} includes interactive step container`);

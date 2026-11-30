@@ -6,6 +6,7 @@
         const filterStatus = document.querySelector('[data-filter-status]');
         const navLinks = Array.from(document.querySelectorAll('.services-nav__link'));
         const serviceCards = Array.from(document.querySelectorAll('.service-detail'));
+        const scrollFadeWraps = Array.from(document.querySelectorAll('[data-scroll-fade]'));
 
         if (!serviceCards.length) return;
 
@@ -15,6 +16,7 @@
         let lockScrollSpyUntil = 0;
 
         const motionOK = () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const isRTL = () => document.documentElement.getAttribute('dir') === 'rtl';
 
         function getScrollOffset() {
             const header = document.querySelector('.header');
@@ -23,6 +25,30 @@
             const mobileNavHeight = mobileNav ? mobileNav.offsetHeight : 0;
             return headerHeight + mobileNavHeight + 24;
         }
+
+        function updateScrollFades() {
+            const rtl = isRTL();
+            scrollFadeWraps.forEach(wrap => {
+                const scroller = wrap.firstElementChild;
+                if (!scroller) return;
+                const maxScroll = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+                if (maxScroll <= 4) {
+                    wrap.setAttribute('data-overflow-start', 'false');
+                    wrap.setAttribute('data-overflow-end', 'false');
+                    return;
+                }
+                const offset = rtl ? Math.abs(scroller.scrollLeft) : scroller.scrollLeft;
+                wrap.setAttribute('data-overflow-start', offset > 6 ? 'true' : 'false');
+                wrap.setAttribute('data-overflow-end', offset < maxScroll - 6 ? 'true' : 'false');
+            });
+        }
+
+        scrollFadeWraps.forEach(wrap => {
+            const scroller = wrap.firstElementChild;
+            if (!scroller) return;
+            scroller.addEventListener('scroll', updateScrollFades, { passive: true });
+        });
+        window.addEventListener('resize', updateScrollFades, { passive: true });
 
         function updateStatusText(visibleCount) {
             if (!filterStatus) return;
@@ -52,7 +78,7 @@
                                 (stripRect.width - linkRect.width) / 2;
                             strip.scrollTo({
                                 left: targetScrollLeft,
-                                behavior: motionOK() ? 'smooth' : 'auto'
+                                behavior: options.instant || !motionOK() ? 'auto' : 'smooth'
                             });
                         }
                     }
@@ -100,12 +126,23 @@
                 link.classList.toggle('services-nav__link--dimmed', !matches);
             });
 
+            // Clear stale URL hash when the active hash target is filtered out
+            if (window.location.hash && window.history && window.history.replaceState) {
+                const hashedId = decodeURIComponent(window.location.hash.slice(1));
+                const hashedTarget = hashedId ? document.getElementById(hashedId) : null;
+                if (hashedTarget && hashedTarget.hidden) {
+                    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+                }
+            }
+
             updateStatusText(visibleCount);
 
             if (firstVisibleId && !options.preserveActive) {
                 activeServiceId = '';
                 setActiveNavLink(firstVisibleId, { scrollStrip: false });
             }
+
+            window.requestAnimationFrame(updateScrollFades);
         }
 
         function scrollToService(targetId, options = {}) {
@@ -116,14 +153,15 @@
                 applyFilter('all', { animate: false, preserveActive: true });
             }
 
+            const useInstant = Boolean(options.instant) || !motionOK();
             const top = target.getBoundingClientRect().top + window.scrollY - getScrollOffset();
-            lockScrollSpyUntil = Date.now() + (motionOK() ? 750 : 120);
+            lockScrollSpyUntil = Date.now() + (useInstant ? 120 : 750);
             window.scrollTo({
                 top: Math.max(0, top),
-                behavior: motionOK() ? 'smooth' : 'auto'
+                behavior: useInstant ? 'auto' : 'smooth'
             });
 
-            setActiveNavLink(targetId, { scrollStrip: true });
+            setActiveNavLink(targetId, { scrollStrip: true, instant: useInstant });
 
             if (options.updateHash && window.history && window.history.replaceState) {
                 window.history.replaceState(null, '', `#${targetId}`);
@@ -139,7 +177,7 @@
             });
         });
 
-        // Sidebar / pill-strip navigation links (capture phase so we override script.js generic anchor scroll)
+        // Sidebar / strip navigation links (capture phase so we override script.js generic anchor scroll)
         navLinks.forEach(link => {
             link.addEventListener('click', (event) => {
                 const href = link.getAttribute('href');
@@ -161,15 +199,23 @@
             const visibleCards = serviceCards.filter(card => !card.hidden);
             if (!visibleCards.length) return;
 
-            const probeY = getScrollOffset() + 36;
-            let current = visibleCards[0];
+            const scrollY = window.scrollY || window.pageYOffset || 0;
+            const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+            const docHeight = document.documentElement ? document.documentElement.scrollHeight : 0;
+            const nearBottom = docHeight > 0 && scrollY + vh >= docHeight - 40;
 
-            for (let i = 0; i < visibleCards.length; i++) {
-                const rect = visibleCards[i].getBoundingClientRect();
-                if (rect.top <= probeY) {
-                    current = visibleCards[i];
-                } else {
-                    break;
+            let current = visibleCards[0];
+            if (nearBottom) {
+                current = visibleCards[visibleCards.length - 1];
+            } else {
+                const probeY = getScrollOffset() + 36;
+                for (let i = 0; i < visibleCards.length; i++) {
+                    const rect = visibleCards[i].getBoundingClientRect();
+                    if (rect.top <= probeY) {
+                        current = visibleCards[i];
+                    } else {
+                        break;
+                    }
                 }
             }
 
@@ -191,15 +237,17 @@
             }
         }, { passive: true });
 
-        // Handle initial URL hash cleanly
+        // Handle initial URL hash crisply without a delayed double-scroll jolt
         const initialHash = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : '';
         if (initialHash && document.getElementById(initialHash)) {
-            setActiveNavLink(initialHash, { scrollStrip: true });
-            window.setTimeout(() => {
-                scrollToService(initialHash, { updateHash: false });
-            }, 80);
+            setActiveNavLink(initialHash, { scrollStrip: true, instant: true });
+            window.requestAnimationFrame(() => {
+                scrollToService(initialHash, { updateHash: false, instant: true });
+            });
         } else {
             updateScrollSpy();
         }
+
+        updateScrollFades();
     });
 })();

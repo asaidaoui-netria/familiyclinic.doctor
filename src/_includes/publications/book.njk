@@ -7,11 +7,6 @@
     <h1>{{ p.title | publicationText(p.locale) | safe }}</h1>
     <p class="publication-intro">{{ pc.bookIntro }}</p>
     {{ author(p) }}
-    <ul class="publication-pill-strip">
-      <li>{{ pc.bookStatRecipes }}</li>
-      <li>{{ pc.bookStatDietary }}</li>
-      <li>{{ pc.bookStatPreface }}</li>
-    </ul>
   </div>
 </header>
 <div class="publication-layout">
@@ -30,17 +25,16 @@
     </div>
     <div class="publication-recipe-grid">
       {% for r in p.book.recipes %}
-      <article class="publication-recipe-card">
-        <div class="publication-recipe-card__top">
+      <a class="publication-recipe-card" href="{{ r.url }}">
+        <span class="publication-recipe-card__top">
           <span class="publication-recipe-badge">{{ pc.recipe }} {{ r.number }}</span>
           <span class="publication-arrow" aria-hidden="true">{{ pc.forwardArrow }}</span>
-        </div>
-        <h3><a href="{{ r.url }}">{{ r.title | publicationText(p.locale) | safe }}</a></h3>
-        <div class="publication-recipe-card__meta">
+        </span>
+        <h3 class="publication-recipe-card__title">{{ r.title | publicationText(p.locale) | safe }}</h3>
+        <span class="publication-recipe-card__meta">
           <span>{{ r.time | publicationText(p.locale) | safe }}</span>
-          <span>{{ r.servings | publicationText(p.locale) | safe }}</span>
-        </div>
-      </article>
+        </span>
+      </a>
       {% endfor %}
     </div>
     <p class="publication-care publication-care--note">{{ pc.disclaimer }}</p>

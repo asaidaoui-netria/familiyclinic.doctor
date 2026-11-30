@@ -12,41 +12,39 @@ description: "Joignez Family Clinic à Ouled Oujih, Kénitra par téléphone ou 
 ---
 {% set contactExtra = clinicPages.locales[locale].contact %}
 
-        <!-- Editorial Contact Header -->
+        <!-- Unified Contact Opening & Ledger -->
         <section class="contact-hero">
             <div class="container">
-                <div class="contact-hero__content">
-                    <span class="hero__eyebrow">{{ contactExtra.heroEyebrow }}</span>
-                    <h1 class="contact-hero__title">Prendre Contact</h1>
-                    <p class="contact-hero__description">
-                        Qu’il s’agisse d’une première consultation, d’un suivi familial ou d’un renseignement sur l’une de nos neuf disciplines, notre accueil se tient à votre écoute par téléphone comme au cabinet.
-                    </p>
-                    <div class="contact-hero__status">
-                        {% include "clinic-status.njk" %}
+                <div class="contact-hero__header">
+                    <div class="contact-hero__intro">
+                        <span class="hero__eyebrow">{{ contactExtra.heroEyebrow }}</span>
+                        <h1 class="contact-hero__title">Prendre Contact</h1>
+                        <p class="contact-hero__description">
+                            Qu’il s’agisse d’une première consultation, d’un suivi familial ou d’un renseignement sur l’une de nos neuf disciplines, notre accueil se tient à votre écoute par téléphone comme au cabinet.
+                        </p>
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <!-- Typographic Contact Ledger -->
-        <section class="contact-info">
-            <div class="container">
                 {% include "contact-details.njk" %}
             </div>
         </section>
 
-        <!-- Find Us / Map Section -->
+        <!-- Find Us / Location & Access -->
         <section class="map-section section--warm" id="map-section">
             <div class="container">
                 <div class="map-section__header" data-reveal>
-                    <span class="section-eyebrow">{{ contactExtra.mapEyebrow }}</span>
-                    <h2 class="map-section__title">Nous Trouver</h2>
+                    <div class="map-section__header-copy">
+                        <span class="section-eyebrow">{{ contactExtra.mapEyebrow }}</span>
+                        <h2 class="map-section__title">Nous Trouver</h2>
+                        <p class="map-section__subtitle">{{ contactExtra.mapSubtitle }}</p>
+                    </div>
                 </div>
+
                 <div class="map-section__content">
                     <div class="map-section__map" data-reveal>
                         <iframe
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d401.43216058873656!2d-6.621467983204455!3d34.26471722551217!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda7590b1fc37cd3%3A0x7ce3ec2840772cca!2z2LnZitin2K_YqSDYp9mE2KPYs9ix2Kk!5e0!3m2!1sfr!2sma!4v1754830762622!5m2!1sfr!2sma"
-                            width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
+                            width="100%" height="440" style="border:0;" allowfullscreen="" loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade" title="Carte de localisation Family Clinic">
                         </iframe>
                     </div>
@@ -62,116 +60,116 @@ description: "Joignez Family Clinic à Ouled Oujih, Kénitra par téléphone ou 
                                 loading="lazy">
                         </div>
                         <div class="map-section__info-body">
-                            <h3 class="map-section__info-title">Comment Nous Rejoindre</h3>
-                            <p class="map-section__info-text">
-                                Le cabinet vous accueille au cœur du quartier calme d’Ouled Oujih à Kénitra, à quelques pas de la mosquée Ar-Rayan. Il est aisément accessible en voiture, en bus ou à pied.
-                            </p>
-                            <div class="map-section__directions">
-                                <h4 class="map-section__directions-title">Repères d’accès</h4>
-                                <ul class="map-section__directions-list">
-                                    <li>Depuis la gare de Kénitra : environ 14 minutes en voiture</li>
-                                    <li>Bus urbains : lignes 5, 12, 14 et 16</li>
-                                    <li>Stationnement : gratuit dans la rue à proximité (places parfois limitées aux heures d’affluence)</li>
-                                </ul>
-                            </div>
-                            <div class="map-section__actions">
-                                <a href="{{ site.contact.mapUrl }}" class="btn btn--primary" target="_blank" rel="noopener noreferrer">
-                                    <span>{{ contactExtra.openInMaps }}</span>
-                                </a>
-                            </div>
+                            <h3 class="map-section__directions-title">{{ contactExtra.accessTitle }}</h3>
+                            <dl class="map-section__access-list">
+                                {% for item in contactExtra.accessItems %}
+                                <div class="map-section__access-item">
+                                    <dt class="map-section__access-label">{{ item.label }}</dt>
+                                    <dd class="map-section__access-value">{{ item.value }}</dd>
+                                </div>
+                                {% endfor %}
+                            </dl>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Minimal Hairline FAQ Accordion -->
+        <!-- Editorial FAQ Split -->
         <section class="faq-section">
-            <div class="faq-section__container">
-                <div class="faq-section__header" data-reveal>
-                    <span class="section-eyebrow">{{ contactExtra.faqEyebrow }}</span>
-                    <h2 class="faq-section__title">Questions Fréquemment Posées</h2>
-                </div>
-                <div class="faq-section__list">
-                    <div class="faq-item">
-                        <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-fr-1">
-                            <span>Comment puis-je prendre un rendez-vous ?</span>
-                            <span class="faq-item__icon" aria-hidden="true">+</span>
-                        </button>
-                        <div class="faq-item__answer" id="faq-fr-1">
-                            <div class="faq-item__answer-inner">
-                                <div class="faq-item__answer-content">
-                                    <p>Il vous suffit d’appeler notre accueil au {{ site.contact.phone }} ou de passer au cabinet pendant nos horaires d’ouverture ; nous conviendrons ensemble du créneau qui vous convient.</p>
-                                </div>
-                            </div>
+            <div class="container">
+                <div class="faq-section__layout">
+                    <div class="faq-section__intro" data-reveal>
+                        <span class="section-eyebrow">{{ contactExtra.faqEyebrow }}</span>
+                        <h2 class="faq-section__title">Questions Fréquemment Posées</h2>
+                        <p class="faq-section__subtitle">{{ contactExtra.faqSubtitle }}</p>
+                        <div class="faq-section__prompt">
+                            <span class="faq-section__prompt-label">{{ contactExtra.faqPromptLabel }}</span>
+                            <a href="tel:{{ site.contact.phone }}" class="faq-section__phone">{{ site.contact.phone }}</a>
                         </div>
                     </div>
 
-                    <div class="faq-item">
-                        <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-fr-2">
-                            <span>Quels documents dois-je apporter à ma première visite ?</span>
-                            <span class="faq-item__icon" aria-hidden="true">+</span>
-                        </button>
-                        <div class="faq-item__answer" id="faq-fr-2">
-                            <div class="faq-item__answer-inner">
-                                <div class="faq-item__answer-content">
-                                    <p>Merci de vous munir d’une pièce d’identité, de vos anciens comptes rendus ou bilans médicaux, de la liste de vos traitements en cours ainsi que de votre attestation d’assurance le cas échéant.</p>
+                    <div class="faq-section__list" data-reveal data-reveal-delay="1">
+                        <div class="faq-item">
+                            <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-fr-1">
+                                <span>Comment puis-je prendre un rendez-vous ?</span>
+                                <span class="faq-item__icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="faq-item__answer" id="faq-fr-1">
+                                <div class="faq-item__answer-inner">
+                                    <div class="faq-item__answer-content">
+                                        <p>Il vous suffit d’appeler notre accueil au {{ site.contact.phone }} ou de passer au cabinet pendant nos horaires d’ouverture ; nous conviendrons ensemble du créneau qui vous convient.</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="faq-item">
-                        <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-fr-3">
-                            <span>Acceptez-vous les patients sans rendez-vous ?</span>
-                            <span class="faq-item__icon" aria-hidden="true">+</span>
-                        </button>
-                        <div class="faq-item__answer" id="faq-fr-3">
-                            <div class="faq-item__answer-inner">
-                                <div class="faq-item__answer-content">
-                                    <p>Oui, nous accueillons volontiers les patients sans rendez-vous. Un appel préalable reste toutefois conseillé afin que nous puissions vous réserver un temps d’écoute sans hâte.</p>
+                        <div class="faq-item">
+                            <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-fr-2">
+                                <span>Quels documents dois-je apporter à ma première visite ?</span>
+                                <span class="faq-item__icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="faq-item__answer" id="faq-fr-2">
+                                <div class="faq-item__answer-inner">
+                                    <div class="faq-item__answer-content">
+                                        <p>Merci de vous munir d’une pièce d’identité, de vos anciens comptes rendus ou bilans médicaux, de la liste de vos traitements en cours ainsi que de votre attestation d’assurance le cas échéant.</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="faq-item">
-                        <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-fr-4">
-                            <span>Quelles langues parlez-vous ?</span>
-                            <span class="faq-item__icon" aria-hidden="true">+</span>
-                        </button>
-                        <div class="faq-item__answer" id="faq-fr-4">
-                            <div class="faq-item__answer-inner">
-                                <div class="faq-item__answer-content">
-                                    <p>L’accueil et les consultations se déroulent couramment en français, en arabe et en anglais, afin que chaque nuance de votre santé soit exprimée et comprise avec clarté.</p>
+                        <div class="faq-item">
+                            <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-fr-3">
+                                <span>Acceptez-vous les patients sans rendez-vous ?</span>
+                                <span class="faq-item__icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="faq-item__answer" id="faq-fr-3">
+                                <div class="faq-item__answer-inner">
+                                    <div class="faq-item__answer-content">
+                                        <p>Oui, nous accueillons volontiers les patients sans rendez-vous. Un appel préalable reste toutefois conseillé afin que nous puissions vous réserver un temps d’écoute sans hâte.</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="faq-item">
-                        <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-fr-5">
-                            <span>Y a-t-il un parking disponible ?</span>
-                            <span class="faq-item__icon" aria-hidden="true">+</span>
-                        </button>
-                        <div class="faq-item__answer" id="faq-fr-5">
-                            <div class="faq-item__answer-inner">
-                                <div class="faq-item__answer-content">
-                                    <p>Oui, le stationnement dans les rues adjacentes est gratuit. Les places pouvant être plus rares aux heures de pointe, nous vous conseillons d’arriver quelques minutes en avance.</p>
+                        <div class="faq-item">
+                            <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-fr-4">
+                                <span>Quelles langues parlez-vous ?</span>
+                                <span class="faq-item__icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="faq-item__answer" id="faq-fr-4">
+                                <div class="faq-item__answer-inner">
+                                    <div class="faq-item__answer-content">
+                                        <p>L’accueil et les consultations se déroulent couramment en français, en arabe et en anglais, afin que chaque nuance de votre santé soit exprimée et comprise avec clarté.</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="faq-item">
-                        <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-fr-6">
-                            <span>La clinique est-elle accessible en fauteuil roulant ?</span>
-                            <span class="faq-item__icon" aria-hidden="true">+</span>
-                        </button>
-                        <div class="faq-item__answer" id="faq-fr-6">
-                            <div class="faq-item__answer-inner">
-                                <div class="faq-item__answer-content">
-                                    <p>Oui, le cabinet est entièrement accessible en fauteuil roulant, et notre équipe se tient toujours prête à vous aider dès votre arrivée.</p>
+                        <div class="faq-item">
+                            <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-fr-5">
+                                <span>Y a-t-il un parking disponible ?</span>
+                                <span class="faq-item__icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="faq-item__answer" id="faq-fr-5">
+                                <div class="faq-item__answer-inner">
+                                    <div class="faq-item__answer-content">
+                                        <p>Oui, le stationnement dans les rues adjacentes est gratuit. Les places pouvant être plus rares aux heures de pointe, nous vous conseillons d’arriver quelques minutes en avance.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-fr-6">
+                                <span>La clinique est-elle accessible en fauteuil roulant ?</span>
+                                <span class="faq-item__icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="faq-item__answer" id="faq-fr-6">
+                                <div class="faq-item__answer-inner">
+                                    <div class="faq-item__answer-content">
+                                        <p>Oui, le cabinet est entièrement accessible en fauteuil roulant, et notre équipe se tient toujours prête à vous aider dès votre arrivée.</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>

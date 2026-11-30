@@ -10,26 +10,9 @@ scripts: [script.js, localization.js, services.js]
 title: "Nos Services | Neuf Disciplines Médicales & Intégratives | Family Clinic"
 description: "Découvrez les neuf disciplines de Family Clinic à Kénitra : médecine familiale, consultations holistiques, Quantum Scan, naturopathie, hijamah, physiothérapie, dermatologie intégrative, expertise médicale judiciaire et gestion durable du poids."
 ---
+{% from "services-macros.njk" import serviceEmblem, serviceMeta, serviceFacts, serviceFooterActions %}
 {% set svc = clinicPages.locales[locale].services %}
 {% set mediaList = clinicPages.serviceMedia %}
-{% macro serviceMeta(idx) %}
-<div class="service-detail__meta">
-    <span class="service-detail__category">{{ svc.categoryLabels[mediaList[idx].category] }}</span>
-</div>
-{% endmacro %}
-{% macro serviceFooterActions(idx) %}
-{% set pub = svc.pubLinks[idx] %}
-<div class="service-detail__actions">
-    <a href="tel:{{ site.contact.phone }}" class="btn btn--text service-detail__link">
-        <span>{{ svc.callToInquire }}</span>
-        <span class="service-detail__phone" dir="ltr">({{ site.contact.phone }})</span>
-    </a>
-    <a href="{{ pub.url }}" class="btn btn--text service-detail__link">
-        <span>{{ pub.label }}</span>
-        <span class="service-detail__arrow" aria-hidden="true">→</span>
-    </a>
-</div>
-{% endmacro %}
 
         <!-- Editorial Page Header -->
         <section class="services-hero">
@@ -46,12 +29,7 @@ description: "Découvrez les neuf disciplines de Family Clinic à Kénitra : mé
                     </div>
                     <div class="services-hero__aside">
                         {% include "clinic-status.njk" %}
-                        <a href="tel:{{ site.contact.phone }}" class="btn btn--primary">
-                            <svg class="btn__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M2.5 4.25a1.75 1.75 0 0 1 1.75-1.75h2.15c.78 0 1.47.52 1.68 1.27l.72 2.52a1.75 1.75 0 0 1-.46 1.72l-1.1 1.1a12.5 12.5 0 0 0 3.65 3.65l1.1-1.1a1.75 1.75 0 0 1 1.72-.46l2.52.72c.75.21 1.27.9 1.27 1.68v2.15a1.75 1.75 0 0 1-1.75 1.75h-.75C7.92 17.5 2.5 12.08 2.5 5v-.75Z"/>
-                            </svg>
-                            <span>{{ svc.callToInquire }}</span>
-                        </a>
+                        <a href="tel:{{ site.contact.phone }}" class="services-hero__phone" dir="ltr">{{ site.contact.phone }}</a>
                     </div>
                 </div>
             </div>
@@ -61,15 +39,17 @@ description: "Découvrez les neuf disciplines de Family Clinic à Kénitra : mé
         <div class="services-filter-bar">
             <div class="container">
                 <div class="services-filter-bar__inner">
-                    <div class="services-filter__pills" role="group" aria-label="{{ svc.filterAriaLabel }}">
-                        {% for cat in svc.categories %}
-                        <button type="button"
-                            class="services-filter__btn"
-                            data-service-filter="{{ cat.id }}"
-                            aria-pressed="{% if loop.first %}true{% else %}false{% endif %}">
-                            <span>{{ cat.label }}</span><sup class="services-filter__count">{{ cat.count }}</sup>
-                        </button>
-                        {% endfor %}
+                    <div class="services-filter__scroll-wrap" data-scroll-fade>
+                        <div class="services-filter__pills" role="group" aria-label="{{ svc.filterAriaLabel }}">
+                            {% for cat in svc.categories %}
+                            <button type="button"
+                                class="services-filter__btn"
+                                data-service-filter="{{ cat.id }}"
+                                aria-pressed="{% if loop.first %}true{% else %}false{% endif %}">
+                                <span>{{ cat.label }}</span><sup class="services-filter__count">{{ cat.count }}</sup>
+                            </button>
+                            {% endfor %}
+                        </div>
                     </div>
                     <p class="services-filter__status" data-filter-status data-template="{{ svc.statusTemplate }}" aria-live="polite">
                         {{ svc.statusTemplate | replace("{count}", "9") | replace("{total}", "9") }}
@@ -84,16 +64,24 @@ description: "Découvrez les neuf disciplines de Family Clinic à Kénitra : mé
             <nav class="services-nav" aria-label="{{ svc.navAriaLabel }}">
                 <div class="services-nav__container">
                     <h2 class="services-nav__title">{{ svc.indexLabel }}</h2>
-                    <div class="services-nav__links">
-                        <a href="#{{ site.serviceAnchors[locale][0] }}" class="services-nav__link" data-category="{{ mediaList[0].category }}"><span>Médecine Familiale</span></a>
-                        <a href="#{{ site.serviceAnchors[locale][1] }}" class="services-nav__link" data-category="{{ mediaList[1].category }}"><span>Consultations Holistiques</span></a>
-                        <a href="#{{ site.serviceAnchors[locale][2] }}" class="services-nav__link" data-category="{{ mediaList[2].category }}"><span>Quantum Scan</span></a>
-                        <a href="#{{ site.serviceAnchors[locale][3] }}" class="services-nav__link" data-category="{{ mediaList[3].category }}"><span>Naturopathie</span></a>
-                        <a href="#{{ site.serviceAnchors[locale][4] }}" class="services-nav__link" data-category="{{ mediaList[4].category }}"><span>Hijamah</span></a>
-                        <a href="#{{ site.serviceAnchors[locale][5] }}" class="services-nav__link" data-category="{{ mediaList[5].category }}"><span>Physiothérapie</span></a>
-                        <a href="#{{ site.serviceAnchors[locale][6] }}" class="services-nav__link" data-category="{{ mediaList[6].category }}"><span>Dermatologie</span></a>
-                        <a href="#{{ site.serviceAnchors[locale][7] }}" class="services-nav__link" data-category="{{ mediaList[7].category }}"><span>Expertise Médicale Judiciaire</span></a>
-                        <a href="#{{ site.serviceAnchors[locale][8] }}" class="services-nav__link" data-category="{{ mediaList[8].category }}"><span>Perte de Poids</span></a>
+                    <div class="services-nav__scroll-wrap" data-scroll-fade>
+                        <div class="services-nav__links">
+                            <a href="#{{ site.serviceAnchors[locale][0] }}" class="services-nav__link" data-category="{{ mediaList[0].category }}"><span class="services-nav__num" aria-hidden="true">{{ mediaList[0].num }}</span><span>Médecine Familiale</span></a>
+                            <a href="#{{ site.serviceAnchors[locale][1] }}" class="services-nav__link" data-category="{{ mediaList[1].category }}"><span class="services-nav__num" aria-hidden="true">{{ mediaList[1].num }}</span><span>Consultations Holistiques</span></a>
+                            <a href="#{{ site.serviceAnchors[locale][2] }}" class="services-nav__link" data-category="{{ mediaList[2].category }}"><span class="services-nav__num" aria-hidden="true">{{ mediaList[2].num }}</span><span>Quantum Scan</span></a>
+                            <a href="#{{ site.serviceAnchors[locale][3] }}" class="services-nav__link" data-category="{{ mediaList[3].category }}"><span class="services-nav__num" aria-hidden="true">{{ mediaList[3].num }}</span><span>Naturopathie</span></a>
+                            <a href="#{{ site.serviceAnchors[locale][4] }}" class="services-nav__link" data-category="{{ mediaList[4].category }}"><span class="services-nav__num" aria-hidden="true">{{ mediaList[4].num }}</span><span>Hijamah</span></a>
+                            <a href="#{{ site.serviceAnchors[locale][5] }}" class="services-nav__link" data-category="{{ mediaList[5].category }}"><span class="services-nav__num" aria-hidden="true">{{ mediaList[5].num }}</span><span>Physiothérapie</span></a>
+                            <a href="#{{ site.serviceAnchors[locale][6] }}" class="services-nav__link" data-category="{{ mediaList[6].category }}"><span class="services-nav__num" aria-hidden="true">{{ mediaList[6].num }}</span><span>Dermatologie &amp; Chirurgie Intégrative</span></a>
+                            <a href="#{{ site.serviceAnchors[locale][7] }}" class="services-nav__link" data-category="{{ mediaList[7].category }}"><span class="services-nav__num" aria-hidden="true">{{ mediaList[7].num }}</span><span>Expertise Médicale Judiciaire</span></a>
+                            <a href="#{{ site.serviceAnchors[locale][8] }}" class="services-nav__link" data-category="{{ mediaList[8].category }}"><span class="services-nav__num" aria-hidden="true">{{ mediaList[8].num }}</span><span>Perte de Poids</span></a>
+                        </div>
+                    </div>
+                    <div class="services-nav__aside">
+                        <span class="services-nav__aside-label">{{ svc.sidebarReceptionLabel }}</span>
+                        {% include "clinic-status.njk" %}
+                        <a href="tel:{{ site.contact.phone }}" class="services-nav__phone" dir="ltr">{{ site.contact.phone }}</a>
+                        <p class="services-nav__note">{{ svc.sidebarNote }}</p>
                     </div>
                 </div>
             </nav>
@@ -106,51 +94,55 @@ description: "Découvrez les neuf disciplines de Family Clinic à Kénitra : mé
                         <article class="service-detail" id="{{ site.serviceAnchors[locale][0] }}" data-category="{{ mediaList[0].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][0] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    {{ serviceMeta(0) }}
-                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][0] }}">Médecine Familiale</h2>
-                                    <p class="service-detail__subtitle">Au cœur de chaque foyer, la santé est un lien partagé.</p>
+                                    <div class="service-detail__header-copy">
+                                        {{ serviceMeta(0, svc, mediaList) }}
+                                        <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][0] }}">Médecine Familiale</h2>
+                                        <p class="service-detail__subtitle">Au cœur de chaque foyer, la santé est un lien partagé.</p>
+                                    </div>
+                                    {{ serviceEmblem(mediaList[0].key) }}
                                 </div>
                                 <div class="service-detail__body">
-                                    <p class="service-detail__description">
-                                        La médecine familiale est la pierre angulaire de notre cabinet : un accompagnement
-                                        attentif et fidèle à chaque saison de la vie. Des premiers mois du nourrisson aux
-                                        besoins délicats des aînés, nous suivons toutes les générations sous un même toit,
-                                        en construisant au fil des années une véritable mémoire médicale.
-                                    </p>
-                                    <div class="service-detail__mission">
-                                        <h3>Notre approche de la médecine familiale</h3>
-                                        <p>Nul ne vit détaché de la table qu’il partage ni du foyer qu’il habite. Nous accueillons
-                                            chaque patient dans le rythme vivant de sa famille, en alliant quarante ans
-                                            d’expérience clinique, une écoute posée, des conseils préventifs clairs et un suivi
-                                            respectueux de vos valeurs.</p>
+                                    <div class="service-detail__lead">
+                                        <p class="service-detail__description">
+                                            La médecine familiale est la pierre angulaire de notre cabinet : un accompagnement
+                                            attentif et fidèle à chaque saison de la vie. Des premiers mois du nourrisson aux
+                                            besoins délicats des aînés, nous suivons toutes les générations sous un même toit,
+                                            en construisant au fil des années une véritable mémoire médicale.
+                                        </p>
+                                        {{ serviceFacts(0, svc) }}
                                     </div>
                                     <div class="service-detail__services">
                                         <h3>Champ de notre suivi familial</h3>
                                         <ul class="service-detail__list">
-                                            <li>Bilans préventifs et examens de santé périodiques pour tous les âges</li>
-                                            <li>Diagnostic des affections aiguës et suivi rigoureux des maladies chroniques</li>
-                                            <li>Suivi pédiatrique et accompagnement de la croissance de l’enfant</li>
-                                            <li>Santé féminine et accompagnement prénatal attentif</li>
-                                            <li>Santé masculine et dépistages adaptés à chaque étape de la vie</li>
-                                            <li>Santé des seniors et suivi gériatrique respectueux</li>
-                                            <li>Éducation nutritionnelle familiale et conseils d’hygiène de vie</li>
-                                            <li>Calendrier vaccinal et suivi d’immunisation</li>
-                                            <li>Dépistage du mal-être psychique et soutien bienveillant</li>
-                                            <li>Orientation vers des spécialistes et coordination du parcours de soins</li>
+                                            <li><strong class="service-detail__item-lead">Bilans préventifs</strong> — examens de santé périodiques pour tous les âges</li>
+                                            <li><strong class="service-detail__item-lead">Soins aigus &amp; chroniques</strong> — diagnostic rapide et suivi au long cours</li>
+                                            <li><strong class="service-detail__item-lead">Suivi pédiatrique</strong> — accompagnement attentif de la croissance de l’enfant</li>
+                                            <li><strong class="service-detail__item-lead">Santé féminine &amp; prénatale</strong> — suivi dédié à chaque étape de la vie</li>
+                                            <li><strong class="service-detail__item-lead">Santé masculine</strong> — dépistages préventifs adaptés à chaque âge</li>
+                                            <li><strong class="service-detail__item-lead">Suivi des seniors</strong> — accompagnement gériatrique attentif et respectueux</li>
+                                            <li><strong class="service-detail__item-lead">Nutrition familiale</strong> — éducation alimentaire et hygiène de vie pratique</li>
+                                            <li><strong class="service-detail__item-lead">Vaccinations</strong> — calendrier vaccinal et conseils d’immunisation</li>
+                                            <li><strong class="service-detail__item-lead">Équilibre psychique</strong> — dépistage du mal-être et soutien bienveillant</li>
+                                            <li><strong class="service-detail__item-lead">Coordination des soins</strong> — orientation choisie vers des spécialistes</li>
                                         </ul>
                                     </div>
-                                    <div class="service-detail__approach">
-                                        <h3>La force de la continuité</h3>
-                                        <p>La médecine familiale offre le privilège d’un médecin qui connaît non seulement votre
-                                            dossier, mais aussi votre histoire. Au fil des années et des générations, cette
-                                            proximité affine le discernement clinique, permet de déceler plus tôt les signaux
-                                            discrets et adapte les soins à mesure que votre famille évolue.</p>
+                                    <div class="service-detail__notes">
+                                        <div class="service-detail__mission">
+                                            <h3>Notre approche de la médecine familiale</h3>
+                                            <p>Nul ne vit détaché de la table qu’il partage ni du foyer qu’il habite. Nous accueillons
+                                                chaque patient dans le rythme vivant de sa famille, en alliant quarante ans
+                                                d’expérience clinique, une écoute posée, des conseils préventifs clairs et un suivi
+                                                respectueux de vos valeurs.</p>
+                                        </div>
+                                        <div class="service-detail__approach">
+                                            <h3>La force de la continuité</h3>
+                                            <p>La médecine familiale offre le privilège d’un médecin qui connaît non seulement votre
+                                                dossier, mais aussi votre histoire. Au fil des années et des générations, cette
+                                                proximité affine le discernement clinique, permet de déceler plus tôt les signaux
+                                                discrets et adapte les soins à mesure que votre famille évolue.</p>
+                                        </div>
                                     </div>
-                                    <p class="service-detail__cta-text">
-                                        Confiez la santé de votre foyer à un médecin de famille qui écoute avec attention et
-                                        demeure à vos côtés dans la durée.
-                                    </p>
-                                    {{ serviceFooterActions(0) }}
+                                    {{ serviceFooterActions(0, svc) }}
                                 </div>
                             </div>
                         </article>
@@ -159,49 +151,53 @@ description: "Découvrez les neuf disciplines de Family Clinic à Kénitra : mé
                         <article class="service-detail" id="{{ site.serviceAnchors[locale][1] }}" data-category="{{ mediaList[1].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][1] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    {{ serviceMeta(1) }}
-                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][1] }}">Consultations Holistiques</h2>
-                                    <p class="service-detail__subtitle">Prendre du recul pour embrasser tout le paysage de votre santé.</p>
+                                    <div class="service-detail__header-copy">
+                                        {{ serviceMeta(1, svc, mediaList) }}
+                                        <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][1] }}">Consultations Holistiques</h2>
+                                        <p class="service-detail__subtitle">Prendre du recul pour embrasser tout le paysage de votre santé.</p>
+                                    </div>
+                                    {{ serviceEmblem(mediaList[1].key) }}
                                 </div>
                                 <div class="service-detail__body">
-                                    <p class="service-detail__description">
-                                        Lorsque des troubles persistent ou échappent aux réponses trop étroites, le corps
-                                        invite souvent à une lecture plus vaste. Nos consultations holistiques offrent un
-                                        temps calme pour examiner comment votre constitution, votre alimentation, votre charge
-                                        émotionnelle et votre rythme quotidien se répondent.
-                                    </p>
-                                    <div class="service-detail__mission">
-                                        <h3>Notre philosophie holistique</h3>
-                                        <p>Chaque personne arrive avec un terrain singulier, un vécu et un rythme de guérison
-                                            qui lui sont propres. Plutôt que d’appliquer des protocoles figés, nous prenons le
-                                            temps d’écouter, de relier les observations cliniques aux réalités du quotidien et
-                                            d’élaborer un plan progressif qui restaure l’équilibre de l’intérieur.</p>
+                                    <div class="service-detail__lead">
+                                        <p class="service-detail__description">
+                                            Lorsque des troubles persistent ou échappent aux réponses trop étroites, le corps
+                                            invite souvent à une lecture plus vaste. Nos consultations holistiques offrent un
+                                            temps calme pour examiner comment votre constitution, votre alimentation, votre charge
+                                            émotionnelle et votre rythme quotidien se répondent.
+                                        </p>
+                                        {{ serviceFacts(1, svc) }}
                                     </div>
                                     <div class="service-detail__services">
                                         <h3>Ce que recouvre une consultation holistique</h3>
                                         <ul class="service-detail__list">
-                                            <li>Bilan approfondi de votre histoire de santé et de votre hygiène de vie</li>
-                                            <li>Analyse des liens corps-esprit et régulation concrète du stress</li>
-                                            <li>Équilibre émotionnel et accompagnement attentif de la santé mentale</li>
-                                            <li>Feuille de route personnalisée, réaliste et jalonnée d’objectifs clairs</li>
-                                            <li>Restauration de la vitalité et rééquilibrage du terrain biologique</li>
-                                            <li>Réflexion sur le repos, le sens et l’harmonie intérieure</li>
-                                            <li>Recommandations intégratives et orientation spécialisée au besoin</li>
-                                            <li>Suivi régulier pour observer les progrès et affiner l’accompagnement</li>
+                                            <li><strong class="service-detail__item-lead">Bilan global</strong> — étude approfondie de votre histoire et mode de vie</li>
+                                            <li><strong class="service-detail__item-lead">Liens corps-esprit</strong> — lecture du stress et régulation concrète</li>
+                                            <li><strong class="service-detail__item-lead">Équilibre émotionnel</strong> — accompagnement attentif de la santé mentale</li>
+                                            <li><strong class="service-detail__item-lead">Feuille de route</strong> — objectifs réalistes jalonnés étape par étape</li>
+                                            <li><strong class="service-detail__item-lead">Terrain biologique</strong> — restauration de la vitalité et de l’équilibre</li>
+                                            <li><strong class="service-detail__item-lead">Repos &amp; rythme</strong> — réflexion sur le sommeil et l’harmonie intérieure</li>
+                                            <li><strong class="service-detail__item-lead">Orientation intégrative</strong> — coordination spécialisée lorsque nécessaire</li>
+                                            <li><strong class="service-detail__item-lead">Suivi régulier</strong> — observer les progrès et ajuster la démarche</li>
                                         </ul>
                                     </div>
-                                    <div class="service-detail__approach">
-                                        <h3>Voir au-delà du symptôme</h3>
-                                        <p>Faire taire un symptôme sans interroger sa cause apporte rarement un apaisement
-                                            durable. En remontant à l’origine d’une fatigue chronique, d’un inconfort digestif
-                                            ou de douleurs récurrentes, nous vous aidons à installer des habitudes pérennes qui
-                                            apaisent le terrain et ravivent votre vitalité.</p>
+                                    <div class="service-detail__notes">
+                                        <div class="service-detail__mission">
+                                            <h3>Notre philosophie holistique</h3>
+                                            <p>Chaque personne arrive avec un terrain singulier, un vécu et un rythme de guérison
+                                                qui lui sont propres. Plutôt que d’appliquer des protocoles figés, nous prenons le
+                                                temps d’écouter, de relier les observations cliniques aux réalités du quotidien et
+                                                d’élaborer un plan progressif qui restaure l’équilibre de l’intérieur.</p>
+                                        </div>
+                                        <div class="service-detail__approach">
+                                            <h3>Voir au-delà du symptôme</h3>
+                                            <p>Faire taire un symptôme sans interroger sa cause apporte rarement un apaisement
+                                                durable. En remontant à l’origine d’une fatigue chronique, d’un inconfort digestif
+                                                ou de douleurs récurrentes, nous vous aidons à installer des habitudes pérennes qui
+                                                apaisent le terrain et ravivent votre vitalité.</p>
+                                        </div>
                                     </div>
-                                    <p class="service-detail__cta-text">
-                                        Offrez-vous le temps d’une consultation posée pour comprendre ce que votre corps
-                                        cherche à vous dire.
-                                    </p>
-                                    {{ serviceFooterActions(1) }}
+                                    {{ serviceFooterActions(1, svc) }}
                                 </div>
                             </div>
                         </article>
@@ -210,45 +206,49 @@ description: "Découvrez les neuf disciplines de Family Clinic à Kénitra : mé
                         <article class="service-detail" id="{{ site.serviceAnchors[locale][2] }}" data-category="{{ mediaList[2].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][2] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    {{ serviceMeta(2) }}
-                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][2] }}">Quantum Scan – Lecture Énergétique Personnalisée</h2>
-                                    <p class="service-detail__subtitle">Le corps s’exprime par des signaux subtils : sachons l’écouter.</p>
+                                    <div class="service-detail__header-copy">
+                                        {{ serviceMeta(2, svc, mediaList) }}
+                                        <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][2] }}">Quantum Scan – Lecture Énergétique Personnalisée</h2>
+                                        <p class="service-detail__subtitle">Le corps s’exprime par des signaux subtils : sachons l’écouter.</p>
+                                    </div>
+                                    {{ serviceEmblem(mediaList[2].key) }}
                                 </div>
                                 <div class="service-detail__body">
-                                    <p class="service-detail__description">
-                                        Le Quantum Scan propose une lecture bioénergétique douce et indolore, conçue pour
-                                        mettre en lumière les tendances fonctionnelles et les zones de fragilité avant qu’elles
-                                        ne s’installent, en complément éclairant de l’examen clinique et des analyses
-                                        biologiques.
-                                    </p>
-                                    <div class="service-detail__mission">
-                                        <h3>Notre regard clinique sur le Quantum Scan</h3>
-                                        <p>Un outil technologique ne prend tout son sens qu’entre des mains averties. À Family
-                                            Clinic, chaque relevé bioénergétique est interprété par le médecin à la lumière de
-                                            votre histoire clinique, afin d’orienter les ajustements nutritionnels et les soins
-                                            préventifs avec discernement.</p>
+                                    <div class="service-detail__lead">
+                                        <p class="service-detail__description">
+                                            Le Quantum Scan propose une lecture bioénergétique douce et indolore, conçue pour
+                                            mettre en lumière les tendances fonctionnelles et les zones de fragilité avant qu’elles
+                                            ne s’installent, en complément éclairant de l’examen clinique et des analyses
+                                            biologiques.
+                                        </p>
+                                        {{ serviceFacts(2, svc) }}
                                     </div>
                                     <div class="service-detail__scan-reveals">
                                         <h3>Ce que la lecture éclaire</h3>
                                         <ul class="service-detail__list">
-                                            <li>La vitalité bioénergétique globale et l’équilibre fonctionnel</li>
-                                            <li>Les déficits micronutritionnels ou fonctionnels discrets</li>
-                                            <li>Les foyers de stress oxydatif ou de surcharge tissulaire</li>
-                                            <li>Les prédispositions liées à votre terrain biologique</li>
+                                            <li><strong class="service-detail__item-lead">Vitalité bioénergétique</strong> — équilibre fonctionnel et réserves globales</li>
+                                            <li><strong class="service-detail__item-lead">Signaux micronutritionnels</strong> — déficits discrets et besoins ciblés</li>
+                                            <li><strong class="service-detail__item-lead">Stress oxydatif</strong> — foyers de surcharge ou de fatigue tissulaire</li>
+                                            <li><strong class="service-detail__item-lead">Terrain biologique</strong> — prédispositions constitutionnelles à surveiller</li>
                                         </ul>
                                     </div>
-                                    <div class="service-detail__approach">
-                                        <h3>Une boussole au service de la prévention</h3>
-                                        <p>En révélant tôt certains points de vulnérabilité, souvent bien avant qu’un symptôme
-                                            manifeste n’impose une intervention, cette évaluation non invasive vous donne,
-                                            ainsi qu’à votre médecin, des repères précieux pour ajuster alimentation, repos et
-                                            prévention.</p>
+                                    <div class="service-detail__notes">
+                                        <div class="service-detail__mission">
+                                            <h3>Notre regard clinique sur le Quantum Scan</h3>
+                                            <p>Un outil technologique ne prend tout son sens qu’entre des mains averties. À Family
+                                                Clinic, chaque relevé bioénergétique est interprété par le médecin à la lumière de
+                                                votre histoire clinique, afin d’orienter les ajustements nutritionnels et les soins
+                                                préventifs avec discernement.</p>
+                                        </div>
+                                        <div class="service-detail__approach">
+                                            <h3>Une boussole au service de la prévention</h3>
+                                            <p>En révélant tôt certains points de vulnérabilité, souvent bien avant qu’un symptôme
+                                                manifeste n’impose une intervention, cette évaluation non invasive vous donne,
+                                                ainsi qu’à votre médecin, des repères précieux pour ajuster alimentation, repos et
+                                                prévention.</p>
+                                        </div>
                                     </div>
-                                    <p class="service-detail__cta-text">
-                                        Appelez notre accueil pour convenir de votre bilan Quantum Scan et disposer d’une
-                                        cartographie plus claire de votre santé préventive.
-                                    </p>
-                                    {{ serviceFooterActions(2) }}
+                                    {{ serviceFooterActions(2, svc) }}
                                 </div>
                             </div>
                         </article>
@@ -257,47 +257,51 @@ description: "Découvrez les neuf disciplines de Family Clinic à Kénitra : mé
                         <article class="service-detail" id="{{ site.serviceAnchors[locale][3] }}" data-category="{{ mediaList[3].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][3] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    {{ serviceMeta(3) }}
-                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][3] }}">Naturopathie</h2>
-                                    <p class="service-detail__subtitle">S’appuyer sur l’intelligence discrète du corps pour retrouver l’équilibre.</p>
+                                    <div class="service-detail__header-copy">
+                                        {{ serviceMeta(3, svc, mediaList) }}
+                                        <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][3] }}">Naturopathie</h2>
+                                        <p class="service-detail__subtitle">S’appuyer sur l’intelligence discrète du corps pour retrouver l’équilibre.</p>
+                                    </div>
+                                    {{ serviceEmblem(mediaList[3].key) }}
                                 </div>
                                 <div class="service-detail__body">
-                                    <p class="service-detail__description">
-                                        Lorsque l’on offre à l’organisme une nourriture juste et des conditions favorables, il
-                                        déploie une remarquable capacité d’autoréparation. Notre approche naturopathique
-                                        mobilise l’alimentation hypotoxique, la phytothérapie et l’hygiène de vie pour soutenir
-                                        cette force vivante.
-                                    </p>
-                                    <div class="service-detail__mission">
-                                        <h3>Notre pratique de la naturopathie</h3>
-                                        <p>Nourrie à la fois par la sagesse des soins naturels et par l’expérience médicale du
-                                            Dr Said-Alaoui, notre naturopathie n’oppose jamais la nature à la science. Elle fait
-                                            de l’alimentation, des plantes et du rythme quotidien des alliés mesurés, toujours
-                                            encadrés par un regard clinique sûr.</p>
+                                    <div class="service-detail__lead">
+                                        <p class="service-detail__description">
+                                            Lorsque l’on offre à l’organisme une nourriture juste et des conditions favorables, il
+                                            déploie une remarquable capacité d’autoréparation. Notre approche naturopathique
+                                            mobilise l’alimentation hypotoxique, la phytothérapie et l’hygiène de vie pour soutenir
+                                            cette force vivante.
+                                        </p>
+                                        {{ serviceFacts(3, svc) }}
                                     </div>
                                     <div class="service-detail__services">
                                         <h3>Les piliers de notre accompagnement</h3>
                                         <ul class="service-detail__list">
-                                            <li>Nutrition hypotoxique personnalisée et conseils culinaires thérapeutiques</li>
-                                            <li>Phytothérapie raisonnée et complémentation naturelle ciblée</li>
-                                            <li>Hygiène du sommeil, gestion du stress et rééquilibrage du rythme de vie</li>
-                                            <li>Cures douces de drainage saisonnier et de soutien des organes émonctoires</li>
-                                            <li>Accompagnement naturel et non agressif des troubles fonctionnels récurrents</li>
-                                            <li>Stratégies préventives durables ancrées dans les gestes du quotidien</li>
+                                            <li><strong class="service-detail__item-lead">Nutrition hypotoxique</strong> — repères culinaires thérapeutiques personnalisés</li>
+                                            <li><strong class="service-detail__item-lead">Phytothérapie raisonnée</strong> — plantes médicinales et compléments ciblés</li>
+                                            <li><strong class="service-detail__item-lead">Rythme &amp; sommeil</strong> — hygiène de vie et gestion du stress</li>
+                                            <li><strong class="service-detail__item-lead">Drainage saisonnier</strong> — cures douces soutenant les organes émonctoires</li>
+                                            <li><strong class="service-detail__item-lead">Troubles fonctionnels</strong> — soutien naturel et non agressif au quotidien</li>
+                                            <li><strong class="service-detail__item-lead">Prévention durable</strong> — habitudes simples ancrées dans votre routine</li>
                                         </ul>
                                     </div>
-                                    <div class="service-detail__approach">
-                                        <h3>Respecter votre rythme biologique</h3>
-                                        <p>La naturopathie vous invite à devenir acteur éclairé de votre vitalité. En allégeant
-                                            la charge toxique, en apaisant l’inflammation silencieuse et en nourrissant les
-                                            systèmes épuisés, elle bâtit une résistance profonde plutôt qu’un soulagement
-                                            éphémère.</p>
+                                    <div class="service-detail__notes">
+                                        <div class="service-detail__mission">
+                                            <h3>Notre pratique de la naturopathie</h3>
+                                            <p>Nourrie à la fois par la sagesse des soins naturels et par l’expérience médicale du
+                                                Dr Said-Alaoui, notre naturopathie n’oppose jamais la nature à la science. Elle fait
+                                                de l’alimentation, des plantes et du rythme quotidien des alliés mesurés, toujours
+                                                encadrés par un regard clinique sûr.</p>
+                                        </div>
+                                        <div class="service-detail__approach">
+                                            <h3>Respecter votre rythme biologique</h3>
+                                            <p>La naturopathie vous invite à devenir acteur éclairé de votre vitalité. En allégeant
+                                                la charge toxique, en apaisant l’inflammation silencieuse et en nourrissant les
+                                                systèmes épuisés, elle bâtit une résistance profonde plutôt qu’un soulagement
+                                                éphémère.</p>
+                                        </div>
                                     </div>
-                                    <p class="service-detail__cta-text">
-                                        Découvrez comment une alimentation juste et des soins naturels mesurés peuvent éveiller
-                                        en douceur les ressources de votre organisme.
-                                    </p>
-                                    {{ serviceFooterActions(3) }}
+                                    {{ serviceFooterActions(3, svc) }}
                                 </div>
                             </div>
                         </article>
@@ -306,47 +310,51 @@ description: "Découvrez les neuf disciplines de Family Clinic à Kénitra : mé
                         <article class="service-detail" id="{{ site.serviceAnchors[locale][4] }}" data-category="{{ mediaList[4].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][4] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    {{ serviceMeta(4) }}
-                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][4] }}">Hijamah</h2>
-                                    <p class="service-detail__subtitle">Un art ancestral de purification, exercé avec rigueur médicale.</p>
+                                    <div class="service-detail__header-copy">
+                                        {{ serviceMeta(4, svc, mediaList) }}
+                                        <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][4] }}">Hijamah</h2>
+                                        <p class="service-detail__subtitle">Un art ancestral de purification, exercé avec rigueur médicale.</p>
+                                    </div>
+                                    {{ serviceEmblem(mediaList[4].key) }}
                                 </div>
                                 <div class="service-detail__body">
-                                    <p class="service-detail__description">
-                                        Transmise depuis des siècles au cœur des traditions thérapeutiques méditerranéennes et
-                                        islamiques, la hijamah (thérapie par ventouses) est reconnue pour lever les stases,
-                                        dénouer les tensions profondes et relancer en douceur la circulation et l’élan vital.
-                                    </p>
-                                    <div class="service-detail__mission">
-                                        <h3>La tradition au niveau d’exigence d’un cabinet médical</h3>
-                                        <p>À Family Clinic, la hijamah ne laisse aucune place à l’improvisation. Chaque séance
-                                            est précédée d’une évaluation médicale et réalisée dans le calme avec du matériel
-                                            stérile à usage unique et une asepsie stricte, honorant un savoir millénaire dans
-                                            le respect absolu de la sécurité clinique.</p>
+                                    <div class="service-detail__lead">
+                                        <p class="service-detail__description">
+                                            Transmise depuis des siècles au cœur des traditions thérapeutiques méditerranéennes et
+                                            islamiques, la hijamah (thérapie par ventouses) est reconnue pour lever les stases,
+                                            dénouer les tensions profondes et relancer en douceur la circulation et l’élan vital.
+                                        </p>
+                                        {{ serviceFacts(4, svc) }}
                                     </div>
                                     <div class="service-detail__services">
                                         <h3>Bienfaits thérapeutiques reconnus</h3>
                                         <ul class="service-detail__list">
-                                            <li>Stimule la microcirculation et favorise l’oxygénation tissulaire</li>
-                                            <li>Soulage les contractures musculaires, dorsalgies et raideurs articulaires</li>
-                                            <li>Soutient les défenses immunitaires naturelles et ravive l’énergie</li>
-                                            <li>Accompagne l’élimination naturelle des congestions métaboliques</li>
-                                            <li>Contribue à apaiser les inflammations localisées et les douleurs</li>
-                                            <li>Favorise un teint plus clair et une peau revitalisée</li>
-                                            <li>Procure une sensation de légèreté mentale et de relâchement profond</li>
-                                            <li>Soutient le confort digestif et l’équilibre métabolique</li>
+                                            <li><strong class="service-detail__item-lead">Microcirculation</strong> — stimule l’oxygénation et le flux tissulaire</li>
+                                            <li><strong class="service-detail__item-lead">Détente musculaire</strong> — soulage contractures, dorsalgies et raideurs</li>
+                                            <li><strong class="service-detail__item-lead">Élan immunitaire</strong> — soutient les défenses naturelles et la vitalité</li>
+                                            <li><strong class="service-detail__item-lead">Drainage métabolique</strong> — accompagne l’élimination des congestions</li>
+                                            <li><strong class="service-detail__item-lead">Apaisement local</strong> — aide à calmer inflammations et douleurs</li>
+                                            <li><strong class="service-detail__item-lead">Éclat cutané</strong> — favorise un teint plus clair et revitalisé</li>
+                                            <li><strong class="service-detail__item-lead">Légèreté mentale</strong> — libère les tensions nerveuses accumulées</li>
+                                            <li><strong class="service-detail__item-lead">Confort digestif</strong> — soutient un meilleur équilibre métabolique</li>
                                         </ul>
                                     </div>
-                                    <div class="service-detail__approach">
-                                        <h3>Un complément réfléchi aux soins modernes</h3>
-                                        <p>Pratiquée sous supervision médicale, la hijamah s’intègre harmonieusement à un suivi
-                                            classique ou nutritionnel, en respectant chaque contre-indication et en adaptant
-                                            les points d’application à votre constitution.</p>
+                                    <div class="service-detail__notes">
+                                        <div class="service-detail__mission">
+                                            <h3>La tradition au niveau d’exigence d’un cabinet médical</h3>
+                                            <p>À Family Clinic, la hijamah ne laisse aucune place à l’improvisation. Chaque séance
+                                                est précédée d’une évaluation médicale et réalisée dans le calme avec du matériel
+                                                stérile à usage unique et une asepsie stricte, honorant un savoir millénaire dans
+                                                le respect absolu de la sécurité clinique.</p>
+                                        </div>
+                                        <div class="service-detail__approach">
+                                            <h3>Un complément réfléchi aux soins modernes</h3>
+                                            <p>Pratiquée sous supervision médicale, la hijamah s’intègre harmonieusement à un suivi
+                                                classique ou nutritionnel, en respectant chaque contre-indication et en adaptant
+                                                les points d’application à votre constitution.</p>
+                                        </div>
                                     </div>
-                                    <p class="service-detail__cta-text">
-                                        Bénéficiez de la sagesse éprouvée de la hijamah dans l’hygiène, la sécurité et la
-                                        sérénité d’un cabinet médical.
-                                    </p>
-                                    {{ serviceFooterActions(4) }}
+                                    {{ serviceFooterActions(4, svc) }}
                                 </div>
                             </div>
                         </article>
@@ -355,102 +363,110 @@ description: "Découvrez les neuf disciplines de Family Clinic à Kénitra : mé
                         <article class="service-detail" id="{{ site.serviceAnchors[locale][5] }}" data-category="{{ mediaList[5].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][5] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    {{ serviceMeta(5) }}
-                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][5] }}">Physiothérapie</h2>
-                                    <p class="service-detail__subtitle">Apaiser la douleur, rendre au mouvement son aisance.</p>
+                                    <div class="service-detail__header-copy">
+                                        {{ serviceMeta(5, svc, mediaList) }}
+                                        <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][5] }}">Physiothérapie</h2>
+                                        <p class="service-detail__subtitle">Apaiser la douleur, rendre au mouvement son aisance.</p>
+                                    </div>
+                                    {{ serviceEmblem(mediaList[5].key) }}
                                 </div>
                                 <div class="service-detail__body">
-                                    <p class="service-detail__description">
-                                        La douleur finit silencieusement par rétrécir l’espace du quotidien. Notre service de
-                                        physiothérapie vous aide à reconquérir la liberté du geste, qu’il s’agisse de récupérer
-                                        après une blessure ou une intervention, d’apaiser des douleurs chroniques ou de
-                                        préserver votre mobilité au fil des ans.
-                                    </p>
-                                    <div class="service-detail__mission">
-                                        <h3>Notre approche de la rééducation</h3>
-                                        <p>Aucun corps ne porte ses tensions de la même manière. Nous associons thérapie
-                                            manuelle soignée et protocoles de rééducation validés, adaptés à votre posture, à
-                                            vos gestes professionnels et à votre rythme de récupération, pour soulager
-                                            aujourd’hui et prévenir les récidives demain.</p>
+                                    <div class="service-detail__lead">
+                                        <p class="service-detail__description">
+                                            La douleur finit silencieusement par rétrécir l’espace du quotidien. Notre service de
+                                            physiothérapie vous aide à reconquérir la liberté du geste, qu’il s’agisse de récupérer
+                                            après une blessure ou une intervention, d’apaiser des douleurs chroniques ou de
+                                            préserver votre mobilité au fil des ans.
+                                        </p>
+                                        {{ serviceFacts(5, svc) }}
                                     </div>
                                     <div class="service-detail__services">
                                         <h3>Soins de physiothérapie et rééducation</h3>
                                         <ul class="service-detail__list">
-                                            <li>Prise en charge et soulagement des douleurs articulaires et rachidiennes chroniques</li>
-                                            <li>Rééducation post-opératoire structurée et récupération fonctionnelle</li>
-                                            <li>Traitement des blessures sportives et reprise progressive de l’effort</li>
-                                            <li>Renforcement musculaire adapté et assouplissement en douceur</li>
-                                            <li>Mobilisation articulaire et gain d’amplitude de mouvement</li>
-                                            <li>Rééquilibrage postural et conseils ergonomiques du quotidien</li>
-                                            <li>Rééducation neurologique et accompagnement post-AVC</li>
-                                            <li>Physiothérapie gériatrique, travail de l’équilibre et prévention des chutes</li>
-                                            <li>Réadaptation après troubles musculo-squelettiques liés au travail</li>
-                                            <li>Coaching préventif du mouvement pour un confort corporel durable</li>
+                                            <li><strong class="service-detail__item-lead">Douleurs chroniques</strong> — soins ciblés des articulations et du rachis</li>
+                                            <li><strong class="service-detail__item-lead">Suivi post-opératoire</strong> — rééducation structurée et récupération fonctionnelle</li>
+                                            <li><strong class="service-detail__item-lead">Blessures sportives</strong> — réadaptation et reprise sûre de l’effort</li>
+                                            <li><strong class="service-detail__item-lead">Force &amp; souplesse</strong> — renforcement progressif et mobilité douce</li>
+                                            <li><strong class="service-detail__item-lead">Mobilisation articulaire</strong> — retrouver toute l’amplitude de mouvement</li>
+                                            <li><strong class="service-detail__item-lead">Posture &amp; ergonomie</strong> — rééquilibrage des gestes du quotidien</li>
+                                            <li><strong class="service-detail__item-lead">Rééducation neurologique</strong> — accompagnement moteur post-AVC</li>
+                                            <li><strong class="service-detail__item-lead">Mobilité des seniors</strong> — travail de l’équilibre et prévention des chutes</li>
+                                            <li><strong class="service-detail__item-lead">Troubles professionnels</strong> — réadaptation après gestes répétitifs</li>
+                                            <li><strong class="service-detail__item-lead">Prévention du geste</strong> — coaching durable pour le confort corporel</li>
                                         </ul>
                                     </div>
-                                    <div class="service-detail__approach">
-                                        <h3>Guérir par le mouvement juste</h3>
-                                        <p>Sans médicament et profondément concrète, la physiothérapie agit sur l’origine
-                                            mécanique de la gêne tout en vous transmettant des exercices simples et des repères
-                                            posturaux pour conserver durablement votre autonomie.</p>
+                                    <div class="service-detail__notes">
+                                        <div class="service-detail__mission">
+                                            <h3>Notre approche de la rééducation</h3>
+                                            <p>Aucun corps ne porte ses tensions de la même manière. Nous associons thérapie
+                                                manuelle soignée et protocoles de rééducation validés, adaptés à votre posture, à
+                                                vos gestes professionnels et à votre rythme de récupération, pour soulager
+                                                aujourd’hui et prévenir les récidives demain.</p>
+                                        </div>
+                                        <div class="service-detail__approach">
+                                            <h3>Guérir par le mouvement juste</h3>
+                                            <p>Sans médicament et profondément concrète, la physiothérapie agit sur l’origine
+                                                mécanique de la gêne tout en vous transmettant des exercices simples et des repères
+                                                posturaux pour conserver durablement votre autonomie.</p>
+                                        </div>
                                     </div>
-                                    <p class="service-detail__cta-text">
-                                        Retrouvez le plaisir d’un mouvement fluide et sans appréhension grâce à une rééducation
-                                        attentive à votre corps.
-                                    </p>
-                                    {{ serviceFooterActions(5) }}
+                                    {{ serviceFooterActions(5, svc) }}
                                 </div>
                             </div>
                         </article>
 
-                        <!-- 07 Dermatologie et Chirurgie Intégrative -->
+                        <!-- 07 Dermatologie & Chirurgie Intégrative -->
                         <article class="service-detail" id="{{ site.serviceAnchors[locale][6] }}" data-category="{{ mediaList[6].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][6] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    {{ serviceMeta(6) }}
-                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][6] }}">Dermatologie et Chirurgie Intégrative</h2>
-                                    <p class="service-detail__subtitle">Lire ce que la peau exprime, en profondeur et au naturel.</p>
+                                    <div class="service-detail__header-copy">
+                                        {{ serviceMeta(6, svc, mediaList) }}
+                                        <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][6] }}">Dermatologie &amp; Chirurgie Intégrative</h2>
+                                        <p class="service-detail__subtitle">Lire ce que la peau exprime, en profondeur et au naturel.</p>
+                                    </div>
+                                    {{ serviceEmblem(mediaList[6].key) }}
                                 </div>
                                 <div class="service-detail__body">
-                                    <p class="service-detail__description">
-                                        La peau n’est pas une simple enveloppe : elle reflète avec finesse l’état de notre
-                                        immunité, de notre digestion et de notre équilibre intérieur. À Family Clinic, nous
-                                        unissons dermatologie classique, petite chirurgie ciblée et approche naturopathique
-                                        pour soigner la peau en respectant sa nature.
-                                    </p>
-                                    <div class="service-detail__mission">
-                                        <h3>Notre approche en dermatologie intégrative</h3>
-                                        <p>Traiter une affection cutanée uniquement en surface expose souvent aux rechutes. Nous
-                                            associons un diagnostic dermatologique précis et des gestes cliniques maîtrisés à
-                                            un travail nutritionnel et de terrain, afin d’apaiser la lésion visible tout en
-                                            tarissant ses racines inflammatoires.</p>
+                                    <div class="service-detail__lead">
+                                        <p class="service-detail__description">
+                                            La peau n’est pas une simple enveloppe : elle reflète avec finesse l’état de notre
+                                            immunité, de notre digestion et de notre équilibre intérieur. À Family Clinic, nous
+                                            unissons dermatologie classique, petite chirurgie ciblée et approche naturopathique
+                                            pour soigner la peau en respectant sa nature.
+                                        </p>
+                                        {{ serviceFacts(6, svc) }}
                                     </div>
                                     <div class="service-detail__services">
                                         <h3>Soins dermatologiques et petite chirurgie</h3>
                                         <ul class="service-detail__list">
-                                            <li>Prise en charge de l’acné, de l’eczéma, du psoriasis et des dermatoses inflammatoires</li>
-                                            <li>Soins des cicatrices et protocoles doux de régénération cutanée</li>
-                                            <li>Prévention du vieillissement cutané et accompagnement de la vitalité de la peau</li>
-                                            <li>Surveillance dermatologique et dépistage précoce des lésions suspectes</li>
-                                            <li>Dermatologie esthétique mesurée et respectueuse de la barrière cutanée</li>
-                                            <li>Protocoles naturels et intégratifs adaptés aux peaux sensibles</li>
-                                            <li>Petite chirurgie dermatologique ciblée en conditions d’asepsie rigoureuse</li>
-                                            <li>Éducation cutanée et identification des facteurs déclenchants</li>
-                                            <li>Diagnostic et prise en charge des affections du cuir chevelu et des cheveux</li>
-                                            <li>Soins des ongles et traitement des mycoses résistantes</li>
+                                            <li><strong class="service-detail__item-lead">Dermatoses chroniques</strong> — acné, eczéma, psoriasis et inflammations</li>
+                                            <li><strong class="service-detail__item-lead">Soins des cicatrices</strong> — protocoles doux de régénération cutanée</li>
+                                            <li><strong class="service-detail__item-lead">Prévention cutanée</strong> — vitalité de la peau et protection barrière</li>
+                                            <li><strong class="service-detail__item-lead">Dépistage des lésions</strong> — surveillance attentive des grains suspects</li>
+                                            <li><strong class="service-detail__item-lead">Esthétique mesurée</strong> — soins restaurateurs respectueux de la peau</li>
+                                            <li><strong class="service-detail__item-lead">Protocoles intégratifs</strong> — approches naturelles pour peaux sensibles</li>
+                                            <li><strong class="service-detail__item-lead">Petite chirurgie</strong> — gestes ciblés sous asepsie rigoureuse</li>
+                                            <li><strong class="service-detail__item-lead">Facteurs déclenchants</strong> — éducation cutanée et prévention des poussées</li>
+                                            <li><strong class="service-detail__item-lead">Cuir chevelu &amp; cheveux</strong> — diagnostic et soins des chutes capillaires</li>
+                                            <li><strong class="service-detail__item-lead">Ongles &amp; mycoses</strong> — traitement des atteintes résistantes</li>
                                         </ul>
                                     </div>
-                                    <div class="service-detail__approach">
-                                        <h3>La précision clinique alliée au soin du terrain</h3>
-                                        <p>En mariant la sûreté de la dermatologie médicale à un soutien interne naturel, nous
-                                            visons des résultats qui tiennent dans le temps, rendant à votre peau apaisement,
-                                            netteté et éclat authentique.</p>
+                                    <div class="service-detail__notes">
+                                        <div class="service-detail__mission">
+                                            <h3>Notre approche en dermatologie intégrative</h3>
+                                            <p>Traiter une affection cutanée uniquement en surface expose souvent aux rechutes. Nous
+                                                associons un diagnostic dermatologique précis et des gestes cliniques maîtrisés à
+                                                un travail nutritionnel et de terrain, afin d’apaiser la lésion visible tout en
+                                                tarissant ses racines inflammatoires.</p>
+                                        </div>
+                                        <div class="service-detail__approach">
+                                            <h3>La précision clinique alliée au soin du terrain</h3>
+                                            <p>En mariant la sûreté de la dermatologie médicale à un soutien interne naturel, nous
+                                                visons des résultats qui tiennent dans le temps, rendant à votre peau apaisement,
+                                                netteté et éclat authentique.</p>
+                                        </div>
                                     </div>
-                                    <p class="service-detail__cta-text">
-                                        Prenez soin de votre peau avec justesse clinique et respect profond de son équilibre
-                                        intérieur.
-                                    </p>
-                                    {{ serviceFooterActions(6) }}
+                                    {{ serviceFooterActions(6, svc) }}
                                 </div>
                             </div>
                         </article>
@@ -459,51 +475,55 @@ description: "Découvrez les neuf disciplines de Family Clinic à Kénitra : mé
                         <article class="service-detail" id="{{ site.serviceAnchors[locale][7] }}" data-category="{{ mediaList[7].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][7] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    {{ serviceMeta(7) }}
-                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][7] }}">Expertise Médicale Judiciaire</h2>
-                                    <p class="service-detail__subtitle">La clarté clinique indépendante au service de la justice.</p>
+                                    <div class="service-detail__header-copy">
+                                        {{ serviceMeta(7, svc, mediaList) }}
+                                        <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][7] }}">Expertise Médicale Judiciaire</h2>
+                                        <p class="service-detail__subtitle">La clarté clinique indépendante au service de la justice.</p>
+                                    </div>
+                                    {{ serviceEmblem(mediaList[7].key) }}
                                 </div>
                                 <div class="service-detail__body">
-                                    <p class="service-detail__description">
-                                        Les procédures judiciaires exigent des constats médicaux établis avec une impartialité
-                                        scrupuleuse et une précision irréprochable. Notre service d’expertise médicale
-                                        judiciaire réalise des examens approfondis, des rapports médico-légaux circonstanciés
-                                        et des avis autorisés nourris par plus de quarante ans d’exercice.
-                                    </p>
-                                    <div class="service-detail__mission">
-                                        <h3>Objectivité et rigueur médico-légale</h3>
-                                        <p>Chaque dossier est étudié avec méthode, indépendance et retenue. En conjuguant vaste
-                                            expérience clinique et principes de médecine légale, nous traduisons des réalités
-                                            médicales complexes en conclusions limpides et solidement étayées, à la hauteur des
-                                            exigences des juridictions.</p>
+                                    <div class="service-detail__lead">
+                                        <p class="service-detail__description">
+                                            Les procédures judiciaires exigent des constats médicaux établis avec une impartialité
+                                            scrupuleuse et une précision irréprochable. Notre service d’expertise médicale
+                                            judiciaire réalise des examens approfondis, des rapports médico-légaux circonstanciés
+                                            et des avis autorisés nourris par plus de quarante ans d’exercice.
+                                        </p>
+                                        {{ serviceFacts(7, svc) }}
                                     </div>
                                     <div class="service-detail__services">
                                         <h3>Prestations médico-légales</h3>
                                         <ul class="service-detail__list">
-                                            <li>Avis d’expert médical et éclairage clinique dans le cadre de procédures judiciaires</li>
-                                            <li>Rédaction de rapports médico-légaux complets et structurés</li>
-                                            <li>Évaluation du dommage corporel et analyse en responsabilité médicale</li>
-                                            <li>Expertises liées aux accidents du travail et aux maladies professionnelles</li>
-                                            <li>Évaluation de l’incapacité, de l’invalidité et dossiers d’assurance</li>
-                                            <li>Examens cliniques médico-légaux et constatations documentées</li>
-                                            <li>Relecture critique et synthèse de dossiers médicaux complexes</li>
-                                            <li>Examens médicaux indépendants et contre-expertises</li>
-                                            <li>Appréciation du lien de causalité, de la consolidation et du pronostic</li>
-                                            <li>Conseil technique préparatoire et appui à la constitution du dossier</li>
+                                            <li><strong class="service-detail__item-lead">Avis d’expert</strong> — éclairage clinique indépendant devant les juridictions</li>
+                                            <li><strong class="service-detail__item-lead">Rapports médico-légaux</strong> — rédactions complètes, structurées et étayées</li>
+                                            <li><strong class="service-detail__item-lead">Dommage corporel</strong> — évaluation des préjudices et responsabilité</li>
+                                            <li><strong class="service-detail__item-lead">Accidents du travail</strong> — expertises professionnelles et indemnisations</li>
+                                            <li><strong class="service-detail__item-lead">Incapacité &amp; assurance</strong> — évaluation de l’invalidité et litiges</li>
+                                            <li><strong class="service-detail__item-lead">Examens médico-légaux</strong> — constatations cliniques rigoureusement documentées</li>
+                                            <li><strong class="service-detail__item-lead">Synthèse de dossiers</strong> — relecture critique de dossiers complexes</li>
+                                            <li><strong class="service-detail__item-lead">Contre-expertises</strong> — examens médicaux indépendants et impartiaux</li>
+                                            <li><strong class="service-detail__item-lead">Causalité &amp; pronostic</strong> — appréciation du lien médical et consolidation</li>
+                                            <li><strong class="service-detail__item-lead">Conseil préparatoire</strong> — appui technique à la constitution du dossier</li>
                                         </ul>
                                     </div>
-                                    <div class="service-detail__approach">
-                                        <h3>Une crédibilité forgée en quatre décennies</h3>
-                                        <p>Magistrats, avocats, assureurs et familles attendent une parole médicale ni hâtive ni
-                                            partisane. Plus de quarante ans de responsabilités cliniques nationales et
-                                            internationales fondent des rapports reconnus pour leur mesure, leur équité et leur
-                                            clarté.</p>
+                                    <div class="service-detail__notes">
+                                        <div class="service-detail__mission">
+                                            <h3>Objectivité et rigueur médico-légale</h3>
+                                            <p>Chaque dossier est étudié avec méthode, indépendance et retenue. En conjuguant vaste
+                                                expérience clinique et principes de médecine légale, nous traduisons des réalités
+                                                médicales complexes en conclusions limpides et solidement étayées, à la hauteur des
+                                                exigences des juridictions.</p>
+                                        </div>
+                                        <div class="service-detail__approach">
+                                            <h3>Une crédibilité forgée en quatre décennies</h3>
+                                            <p>Magistrats, avocats, assureurs et familles attendent une parole médicale ni hâtive ni
+                                                partisane. Plus de quarante ans de responsabilités cliniques nationales et
+                                                internationales fondent des rapports reconnus pour leur mesure, leur équité et leur
+                                                clarté.</p>
+                                        </div>
                                     </div>
-                                    <p class="service-detail__cta-text">
-                                        Contactez notre cabinet en toute confidentialité pour évoquer vos besoins d’expertise
-                                        ou d’évaluation médico-légale.
-                                    </p>
-                                    {{ serviceFooterActions(7) }}
+                                    {{ serviceFooterActions(7, svc) }}
                                 </div>
                             </div>
                         </article>
@@ -512,55 +532,60 @@ description: "Découvrez les neuf disciplines de Family Clinic à Kénitra : mé
                         <article class="service-detail" id="{{ site.serviceAnchors[locale][8] }}" data-category="{{ mediaList[8].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][8] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    {{ serviceMeta(8) }}
-                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][8] }}">Perte de Poids</h2>
-                                    <p class="service-detail__subtitle">Retrouver une harmonie métabolique durable, sans privations ni promesses hâtives.</p>
+                                    <div class="service-detail__header-copy">
+                                        {{ serviceMeta(8, svc, mediaList) }}
+                                        <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][8] }}">Perte de Poids</h2>
+                                        <p class="service-detail__subtitle">Retrouver une harmonie métabolique durable, sans privations ni promesses hâtives.</p>
+                                    </div>
+                                    {{ serviceEmblem(mediaList[8].key) }}
                                 </div>
                                 <div class="service-detail__body">
-                                    <p class="service-detail__description">
-                                        Perdre du poids durablement relève rarement de la seule volonté : c’est un dialogue
-                                        avec le métabolisme, l’inflammation, l’équilibre hormonal et les rythmes quotidiens.
-                                        Notre accompagnement médical remplace les régimes épuisants par une nutrition
-                                        thérapeutique juste et un suivi bienveillant.
-                                    </p>
-                                    <div class="service-detail__mission">
-                                        <h3>Une voie médicale et nutritionnelle vers l’équilibre</h3>
-                                        <p>Nous cherchons d’abord à comprendre pourquoi l’organisme stocke ou résiste, en
-                                            observant bilan métabolique, terrain hormonal, rythme des repas et charge
-                                            émotionnelle. À partir de ce constat, nous bâtissons une démarche nourrissante et
-                                            réaliste qui restaure l’énergie et stabilise le poids dans la durée.</p>
+                                    <div class="service-detail__lead">
+                                        <p class="service-detail__description">
+                                            Perdre du poids durablement relève rarement de la seule volonté : c’est un dialogue
+                                            avec le métabolisme, l’inflammation, l’équilibre hormonal et les rythmes quotidiens.
+                                            Notre accompagnement médical remplace les régimes épuisants par une nutrition
+                                            thérapeutique juste et un suivi bienveillant.
+                                        </p>
+                                        {{ serviceFacts(8, svc) }}
                                     </div>
                                     <div class="service-detail__services">
                                         <h3>Ce que comprend notre suivi médical</h3>
                                         <ul class="service-detail__list">
-                                            <li>Bilan médical complet des déterminants métaboliques du poids</li>
-                                            <li>Plan alimentaire hypotoxique personnalisé et repères culinaires concrets</li>
-                                            <li>Évaluation métabolique et suivi de la composition corporelle</li>
-                                            <li>Reprise d’une activité physique douce, adaptée et tenable au quotidien</li>
-                                            <li>Accompagnement comportemental vers une relation apaisée à l’alimentation</li>
-                                            <li>Suivi thérapeutique encadré, avec recours médicamenteux uniquement si justifié</li>
-                                            <li>Points d’étape réguliers pour observer l’évolution et ajuster la démarche</li>
-                                            <li>Pédagogie nutritionnelle claire pour comprendre l’impact de chaque choix</li>
-                                            <li>Phase de stabilisation pour ancrer durablement les résultats obtenus</li>
-                                            <li>Exploration thyroïdienne et hormonale en cas de déséquilibre suspecté</li>
+                                            <li><strong class="service-detail__item-lead">Bilan métabolique</strong> — étude médicale complète des causes du surpoids</li>
+                                            <li><strong class="service-detail__item-lead">Plan hypotoxique</strong> — nutrition personnalisée et repères culinaires</li>
+                                            <li><strong class="service-detail__item-lead">Composition corporelle</strong> — suivi régulier des indicateurs métaboliques</li>
+                                            <li><strong class="service-detail__item-lead">Activité douce</strong> — reprise physique adaptée et tenable au quotidien</li>
+                                            <li><strong class="service-detail__item-lead">Relation à l’alimentation</strong> — accompagnement comportemental apaisé</li>
+                                            <li><strong class="service-detail__item-lead">Suivi médical mesuré</strong> — recours médicamenteux uniquement si justifié</li>
+                                            <li><strong class="service-detail__item-lead">Points d’étape</strong> — ajustements attentifs au fil de votre évolution</li>
+                                            <li><strong class="service-detail__item-lead">Pédagogie nutritionnelle</strong> — comprendre l’impact réel de chaque choix</li>
+                                            <li><strong class="service-detail__item-lead">Phase de stabilisation</strong> — ancrer durablement les résultats obtenus</li>
+                                            <li><strong class="service-detail__item-lead">Bilan hormonal</strong> — exploration thyroïdienne et endocrinienne ciblée</li>
                                         </ul>
                                     </div>
-                                    <div class="service-detail__approach">
-                                        <h3>Conçu pour durer</h3>
-                                        <p>Les régimes restrictifs fatiguent l’organisme et finissent presque toujours par rendre
-                                            ce qu’ils ont pris. En agissant sur l’inflammation, la régulation glycémique et les
-                                            causes médicales profondes sous regard médical, l’allègement devient plus serein, plus
-                                            sain et véritablement durable.</p>
+                                    <div class="service-detail__notes">
+                                        <div class="service-detail__mission">
+                                            <h3>Une voie médicale et nutritionnelle vers l’équilibre</h3>
+                                            <p>Nous cherchons d’abord à comprendre pourquoi l’organisme stocke ou résiste, en
+                                                observant bilan métabolique, terrain hormonal, rythme des repas et charge
+                                                émotionnelle. À partir de ce constat, nous bâtissons une démarche nourrissante et
+                                                réaliste qui restaure l’énergie et stabilise le poids dans la durée.</p>
+                                        </div>
+                                        <div class="service-detail__approach">
+                                            <h3>Conçu pour durer</h3>
+                                            <p>Les régimes restrictifs fatiguent l’organisme et finissent presque toujours par rendre
+                                                ce qu’ils ont pris. En agissant sur l’inflammation, la régulation glycémique et les
+                                                causes médicales profondes sous regard médical, l’allègement devient plus serein, plus
+                                                sain et véritablement durable.</p>
+                                        </div>
                                     </div>
-                                    <p class="service-detail__cta-text">
-                                        Sortez des cycles épuisants et retrouvez, sous accompagnement médical, un équilibre
-                                        corporel plus léger et plus stable.
-                                    </p>
-                                    {{ serviceFooterActions(8) }}
+                                    {{ serviceFooterActions(8, svc) }}
                                 </div>
                             </div>
                         </article>
                     </div>
                 </section>
+                            {% include "services-closing.njk" %}
             </div>
         </div>

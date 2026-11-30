@@ -6,16 +6,16 @@ permalink: /fr/index.html
 activeNav: home
 indexable: true
 stylesheets: [styles.css, localization.css]
-scripts: [script.js, localization.js, hero-courtyard.js]
+scripts: [script.js, localization.js, hero-art.js]
 title: "Family Clinic | Médecine familiale intégrative à Kénitra"
 description: "Médecine familiale intégrative à Ouled Oujih, Kénitra. Plus de quarante ans d’expérience clinique alliant médecine générale, prévention et nutrition thérapeutique pour chaque génération."
 ---
 {% set copy = site.locales[locale] %}
 {% set home = copy.home %}
 
-        <!-- Full-Bleed Living Courtyard Hero -->
+        <!-- Full-Bleed Artistic Living Hero -->
         <section class="hero">
-            {% include "hero-courtyard.njk" %}
+            {% include "hero-art.njk" %}
             <div class="hero__container">
                 <div class="hero__grid">
                     <div class="hero__content">
@@ -24,28 +24,14 @@ description: "Médecine familiale intégrative à Ouled Oujih, Kénitra. Plus de
                         <p class="hero__description">
                             Fort de plus de quarante ans de pratique clinique, le Dr Said-Alaoui Moulay Abdellah accueille les familles au sein d’un cabinet apaisé et intégratif, où médecine générale attentive, prévention et nutrition thérapeutique accompagnent chaque étape de la vie.
                         </p>
-                        <div class="hero__actions">
-                            <a href="tel:{{ site.contact.phone }}" class="btn btn--primary">
-                                <svg class="btn__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M2.5 4.25a1.75 1.75 0 0 1 1.75-1.75h2.15c.78 0 1.47.52 1.68 1.27l.72 2.52a1.75 1.75 0 0 1-.46 1.72l-1.1 1.1a12.5 12.5 0 0 0 3.65 3.65l1.1-1.1a1.75 1.75 0 0 1 1.72-.46l2.52.72c.75.21 1.27.9 1.27 1.68v2.15a1.75 1.75 0 0 1-1.75 1.75h-.75C7.92 17.5 2.5 12.08 2.5 5v-.75Z"/>
-                                </svg>
-                                <span>{{ copy.cta.heroCall }}</span>
-                            </a>
-                            <a href="{{ 'services' | localizedUrl(locale) }}" class="btn btn--text">{{ home.secondaryCta }}</a>
-                        </div>
                     </div>
 
                     <div class="hero__status-anchor">
-                        <div class="hero__status-pill">
-                            {% include "clinic-status.njk" %}
-                        </div>
+                        {% include "hero-hours.njk" %}
                     </div>
                 </div>
             </div>
         </section>
-
-        <!-- Practical Information Ledger -->
-        {% include "home-info-band.njk" %}
 
         <!-- 01 — Services -->
         <section class="section" data-section="services">
@@ -60,17 +46,29 @@ description: "Médecine familiale intégrative à Ouled Oujih, Kénitra. Plus de
                 </div>
 
                 <div class="featured-grid">
-                    <a class="featured-card" href="{{ 'services' | localizedUrl(locale) }}#{{ site.serviceAnchors[locale][0] }}" data-reveal data-reveal-delay="1">
+                    <a class="featured-card" href="{{ 'services' | localizedUrl(locale) }}#{{ site.serviceAnchors[locale][0] }}" data-art-card data-discipline="family-medicine" data-reveal data-reveal-delay="1">
+                        <span class="featured-card__backdrop" aria-hidden="true">
+                            <img src="/assets/images/optimized/clinic/featured-family-medicine.webp" width="1200" height="675" alt="" class="featured-card__art" loading="lazy" decoding="async">
+                            <span class="featured-card__scrim"></span>
+                        </span>
                         <span class="featured-card__title">{{ copy.services[0] }}</span>
                         <span class="featured-card__desc">Un accompagnement fidèle à chaque âge de la vie, des premiers mois du nourrisson aux années de sagesse, fondé sur la prévention, l’écoute et la confiance.</span>
                         <span class="featured-card__arrow" aria-hidden="true">→</span>
                     </a>
-                    <a class="featured-card" href="{{ 'services' | localizedUrl(locale) }}#{{ site.serviceAnchors[locale][1] }}" data-reveal data-reveal-delay="2">
+                    <a class="featured-card" href="{{ 'services' | localizedUrl(locale) }}#{{ site.serviceAnchors[locale][1] }}" data-art-card data-discipline="holistic-consultations" data-reveal data-reveal-delay="2">
+                        <span class="featured-card__backdrop" aria-hidden="true">
+                            <img src="/assets/images/optimized/clinic/featured-holistic-consultations.webp" width="1200" height="675" alt="" class="featured-card__art" loading="lazy" decoding="async">
+                            <span class="featured-card__scrim"></span>
+                        </span>
                         <span class="featured-card__title">{{ copy.services[1] }}</span>
                         <span class="featured-card__desc">Des consultations posées qui remontent aux racines physiques, nutritionnelles et émotionnelles des déséquilibres chroniques, bien au-delà des seuls symptômes.</span>
                         <span class="featured-card__arrow" aria-hidden="true">→</span>
                     </a>
-                    <a class="featured-card" href="{{ 'services' | localizedUrl(locale) }}#{{ site.serviceAnchors[locale][2] }}" data-reveal data-reveal-delay="3">
+                    <a class="featured-card" href="{{ 'services' | localizedUrl(locale) }}#{{ site.serviceAnchors[locale][2] }}" data-art-card data-discipline="quantum-scan" data-reveal data-reveal-delay="3">
+                        <span class="featured-card__backdrop" aria-hidden="true">
+                            <img src="/assets/images/optimized/clinic/featured-quantum-scan.webp" width="1200" height="675" alt="" class="featured-card__art" loading="lazy" decoding="async">
+                            <span class="featured-card__scrim"></span>
+                        </span>
                         <span class="featured-card__title">{{ copy.services[2] }}</span>
                         <span class="featured-card__desc">Une lecture bioénergétique douce et indolore pour éclairer les carences, le stress oxydatif et le terrain biologique au service de la prévention.</span>
                         <span class="featured-card__arrow" aria-hidden="true">→</span>

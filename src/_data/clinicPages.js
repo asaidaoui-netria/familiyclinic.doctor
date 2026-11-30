@@ -69,6 +69,27 @@ const locales = {
       navAriaLabel: "Jump to a service",
       callToInquire: "Call to inquire",
       statusTemplate: "Showing {count} of {total} disciplines",
+      sidebarReceptionLabel: "Reception",
+      sidebarNote: "Walk-ins welcome · Calling ahead is appreciated",
+      furtherReadingLabel: "From the Reading Room",
+      closingEyebrow: "Need Guidance?",
+      closingTitle: "Unsure which discipline fits your needs?",
+      closingDesc: "Speak directly with our reception desk. Walk-in patients are welcome, and calling ahead helps us prepare time for you.",
+      factLabels: {
+        audience: "Who it’s for",
+        focus: "Clinical focus"
+      },
+      facts: [
+        { audience: "All ages · Newborns to seniors", focus: "Lifelong primary & preventive care" },
+        { audience: "Adults · Lingering or multi-system symptoms", focus: "Whole-person root-cause evaluation" },
+        { audience: "Preventive check-ups · Subtle imbalances", focus: "Non-invasive bioenergetic screening" },
+        { audience: "Chronic terrain · Preventive nutrition", focus: "Hypotoxic nutrition & phytotherapy" },
+        { audience: "Muscular tension · Circulation & renewal", focus: "Sterile, physician-supervised cupping" },
+        { audience: "Pain relief · Post-op & mobility care", focus: "Manual therapy & guided rehabilitation" },
+        { audience: "Skin, scalp & nails · Minor procedures", focus: "Clinical dermatology & terrain care" },
+        { audience: "Courts · Counsel, insurers & families", focus: "Impartial IME & medico-legal reports" },
+        { audience: "Metabolic weight · Hormonal balance", focus: "Medically guided sustainable nutrition" }
+      ],
       categories: [
         { id: "all", label: "All Disciplines", count: 9 },
         { id: "medical", label: "Medical Care", count: 3 },
@@ -109,14 +130,26 @@ const locales = {
       closingPublicationsCta: "Enter the Reading Room"
     },
     contact: {
-      heroEyebrow: "Ouled Oujih, Kenitra · Reception & Appointments",
-      detailsEyebrow: "Direct Information",
+      heroEyebrow: "Ouled Oujih, Kenitra · Reception",
+      heroDirectionsCta: "Find Us & Directions",
+      detailsEyebrow: "Direct Contact",
+      phoneHint: "Appointments & patient inquiries",
+      hoursNote: "Walk-in patients welcome · Calling ahead is appreciated",
       todayLabel: "Today",
       callDirectly: "Call the Clinic",
       openInMaps: "Open in Google Maps",
       entranceAlt: "Family Clinic storefront entrance in Ouled Oujih, Kenitra",
       mapEyebrow: "Location & Access",
-      faqEyebrow: "Patient Information"
+      mapSubtitle: "In the quiet Ouled Oujih neighborhood of Kenitra, just steps from Ar-Rayan Mosque.",
+      accessTitle: "Getting Here",
+      accessItems: [
+        { label: "From Train Station", value: "~14 minutes by car" },
+        { label: "City Bus", value: "Lines 5, 12, 14, and 16" },
+        { label: "Parking", value: "Free street parking nearby" }
+      ],
+      faqEyebrow: "Patient Information",
+      faqSubtitle: "Preparing for your first consultation? Here are answers to what patients ask most before visiting.",
+      faqPromptLabel: "Prefer to speak with reception?"
     }
   },
   fr: {
@@ -127,6 +160,27 @@ const locales = {
       navAriaLabel: "Accéder directement à un service",
       callToInquire: "Appeler pour renseignements",
       statusTemplate: "Affichage de {count} sur {total} disciplines",
+      sidebarReceptionLabel: "Accueil",
+      sidebarNote: "Sans rendez-vous bienvenu · Appel conseillé",
+      furtherReadingLabel: "Dans la bibliothèque",
+      closingEyebrow: "Besoin d’orientation ?",
+      closingTitle: "Vous hésitez sur la discipline la plus adaptée ?",
+      closingDesc: "Échangez directement avec notre accueil. Les visites sans rendez-vous sont bienvenues ; un appel préalable nous permet de vous réserver le temps juste.",
+      factLabels: {
+        audience: "Public",
+        focus: "Axe clinique"
+      },
+      facts: [
+        { audience: "Tous âges · Du nourrisson aux aînés", focus: "Suivi primaire et préventif au long cours" },
+        { audience: "Adultes · Troubles durables ou diffus", focus: "Lecture globale et recherche des causes" },
+        { audience: "Prévention · Déséquilibres discrets", focus: "Dépistage bioénergétique non invasif" },
+        { audience: "Terrain chronique · Nutrition préventive", focus: "Alimentation hypotoxique & phytothérapie" },
+        { audience: "Tensions musculaires · Circulation", focus: "Ventouses stériles sous contrôle médical" },
+        { audience: "Douleurs · Post-opératoire & mobilité", focus: "Thérapie manuelle & rééducation ciblée" },
+        { audience: "Peau, cuir chevelu · Petite chirurgie", focus: "Dermatologie clinique & soin du terrain" },
+        { audience: "Juridictions · Avocats, assureurs & familles", focus: "Examens indépendants & rapports médico-légaux" },
+        { audience: "Métabolisme · Équilibre pondéral", focus: "Nutrition thérapeutique sous suivi médical" }
+      ],
       categories: [
         { id: "all", label: "Toutes les disciplines", count: 9 },
         { id: "medical", label: "Soins Médicaux", count: 3 },
@@ -167,14 +221,26 @@ const locales = {
       closingPublicationsCta: "Entrer dans la bibliothèque"
     },
     contact: {
-      heroEyebrow: "Ouled Oujih, Kénitra · Accueil & Rendez-vous",
-      detailsEyebrow: "Coordonnées directes",
+      heroEyebrow: "Ouled Oujih, Kénitra · Accueil",
+      heroDirectionsCta: "Plan & Accès",
+      detailsEyebrow: "Coordonnées Directes",
+      phoneHint: "Rendez-vous & renseignements",
+      hoursNote: "Sans rendez-vous bienvenu · Appel préalable conseillé",
       todayLabel: "Aujourd'hui",
       callDirectly: "Appeler la clinique",
       openInMaps: "Ouvrir dans Google Maps",
       entranceAlt: "Entrée de Family Clinic à Ouled Oujih, Kénitra",
       mapEyebrow: "Localisation & Accès",
-      faqEyebrow: "Informations Pratiques"
+      mapSubtitle: "Au cœur du quartier calme d’Ouled Oujih à Kénitra, à quelques pas de la mosquée Ar-Rayan.",
+      accessTitle: "Repères d’accès",
+      accessItems: [
+        { label: "Depuis la gare", value: "Environ 14 minutes en voiture" },
+        { label: "Bus urbains", value: "Lignes 5, 12, 14 et 16" },
+        { label: "Stationnement", value: "Gratuit dans les rues voisines" }
+      ],
+      faqEyebrow: "Informations Pratiques",
+      faqSubtitle: "Vous préparez votre première consultation ? Voici les réponses aux questions les plus fréquentes avant votre venue.",
+      faqPromptLabel: "Une question pour notre accueil ?"
     }
   },
   ar: {
@@ -185,6 +251,27 @@ const locales = {
       navAriaLabel: "الانتقال السريع إلى خدمة",
       callToInquire: "اتصل للاستفسار",
       statusTemplate: "عرض {count} من {total} تخصصات",
+      sidebarReceptionLabel: "الاستقبال",
+      sidebarNote: "نستقبل بدون موعد · يُستحسن الاتصال مسبقاً",
+      furtherReadingLabel: "من قاعة القراءة",
+      closingEyebrow: "هل تحتاج إلى توجيه؟",
+      closingTitle: "غير متأكد من التخصص الأنسب لحالتك؟",
+      closingDesc: "تحدث مباشرةً مع مكتب الاستقبال. نرحب بالزيارات دون موعد، ويساعدنا الاتصال المسبق على تخصيص الوقت الملائم لكم.",
+      factLabels: {
+        audience: "الفئة المستفيدة",
+        focus: "المحور السريري"
+      },
+      facts: [
+        { audience: "جميع الأعمار · من الرضيع إلى كبار السن", focus: "رعاية أولية ووقائية ممتدة عبر العمر" },
+        { audience: "البالغون · الأعراض الممتدة والمتداخلة", focus: "قراءة شمولية وتتبّع لجذور الاختلال" },
+        { audience: "الوقاية · مؤشرات الاختلال المبكر", focus: "تقييم طاقي حيوي غير جراحي" },
+        { audience: "البنية المزمنة · التغذية الوقائية", focus: "تغذية منخفضة السمية وعلاج بالنباتات" },
+        { audience: "الشدّ العضلي · تنشيط الدورة الدموية", focus: "حجامة معقّمة تحت إشراف طبي مباشر" },
+        { audience: "الألم · التأهيل بعد الجراحة والحركة", focus: "علاج يدوي وتأهيل حركي موجّه" },
+        { audience: "الجلد والشعر · الجراحة الجلدية الصغرى", focus: "طب الجلدية السريري ورعاية العمق" },
+        { audience: "القضاء · المحامون وشركات التأمين والأسر", focus: "معاينات مستقلة وتقارير طبية شرعية" },
+        { audience: "التمثيل الغذائي · توازن الوزن", focus: "تغذية علاجية مستدامة بإشراف طبي" }
+      ],
       categories: [
         { id: "all", label: "جميع التخصصات", count: 9 },
         { id: "medical", label: "الرعاية الطبية", count: 3 },
@@ -225,14 +312,26 @@ const locales = {
       closingPublicationsCta: "دخول قاعة القراءة"
     },
     contact: {
-      heroEyebrow: "أولاد أوجيه، القنيطرة · الاستقبال والمواعيد",
-      detailsEyebrow: "معلومات الاتصال المباشر",
+      heroEyebrow: "أولاد أوجيه، القنيطرة · الاستقبال",
+      heroDirectionsCta: "الموقع والوصول",
+      detailsEyebrow: "الاتصال المباشر",
+      phoneHint: "للمواعيد والاستفسارات",
+      hoursNote: "نستقبل بدون موعد · يُستحسن الاتصال مسبقاً",
       todayLabel: "اليوم",
       callDirectly: "اتصل بالعيادة",
       openInMaps: "افتح في خرائط جوجل",
       entranceAlt: "واجهة ومدخل عيادة الأسرة في أولاد أوجيه، القنيطرة",
       mapEyebrow: "الموقع والوصول",
-      faqEyebrow: "معلومات للمرضى"
+      mapSubtitle: "في حي أولاد أوجيه الهادئ بمدينة القنيطرة، على بُعد خطوات من مسجد الريان.",
+      accessTitle: "معالم الوصول",
+      accessItems: [
+        { label: "من محطة القطار", value: "نحو 14 دقيقة بالسيارة" },
+        { label: "الحافلات العمومية", value: "الخطوط 5 و12 و14 و16" },
+        { label: "ركن السيارات", value: "مجاني في الشوارع المحيطة" }
+      ],
+      faqEyebrow: "معلومات للمرضى",
+      faqSubtitle: "تستعد لزيارتك الأولى؟ إليك إجابات واضحة عن أكثر الأسئلة التي يطرحها المرضى قبل الحضور.",
+      faqPromptLabel: "تفضّل التحدث مع الاستقبال مباشرة؟"
     }
   }
 };
