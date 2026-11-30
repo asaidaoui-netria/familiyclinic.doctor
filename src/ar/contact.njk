@@ -6,145 +6,176 @@ permalink: /ar/contact.html
 activeNav: contact
 indexable: true
 stylesheets: [styles.css, contact.css, localization.css]
-scripts: [script.js, contact.js, localization.js]
-title: "تواصل معنا - عيادة الأسرة | ابق على تواصل"
-description: "اتصل بعيادة الأسرة للمواعيد والاستفسارات أو الأسئلة العامة في القنيطرة، المغرب."
+scripts: [script.js, localization.js, contact.js]
+title: "تواصل مع عيادة الأسرة | المواعيد، ساعات العمل والموقع في القنيطرة"
+description: "تواصل مع عيادة الأسرة في أولاد أوجيه بالقنيطرة عبر الهاتف أو بالحضور المباشر. تعرّف على ساعات العمل، والوصول بالقرب من مسجد الريان، وإرشادات زيارتك الأولى."
 ---
+{% set contactExtra = clinicPages.locales[locale].contact %}
 
-        <!-- Contact Hero Section -->
+        <!-- Editorial Contact Header -->
         <section class="contact-hero">
             <div class="container">
                 <div class="contact-hero__content">
-                    <p class="hero__eyebrow">اتصل بنا</p>
-                    <h1 class="contact-hero__title">ابق على تواصل</h1>
+                    <span class="hero__eyebrow">{{ contactExtra.heroEyebrow }}</span>
+                    <h1 class="contact-hero__title">تواصل معنا</h1>
                     <p class="contact-hero__description">
-                        نحن هنا لمساعدتك وعائلتك. اتصل بنا للمواعيد أو الأسئلة أو لمعرفة المزيد عن خدمات الرعاية الصحية
-                        الشاملة لدينا.
+                        سواء كنت ترغب في ترتيب استشارتك الأولى، أو متابعة رعاية مستمرة، أو الاستفسار عن أحد تخصصاتنا التسعة، يسعد مكتب الاستقبال لدينا دائماً بتلقي اتصالك أو الترحيب بك في العيادة.
                     </p>
+                    <div class="contact-hero__status">
+                        {% include "clinic-status.njk" %}
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Notice Banner Section -->
-        <!-- <section class="notice-banner" id="notice-banner">
-            <div class="notice-banner__container">
-                <div class="notice-banner__content">
-                    <div class="notice-banner__text">
-                        <h3 class="notice-banner__title">إشعار مهم</h3>
-                        <p class="notice-banner__message">
-                            ستكون العيادة مغلقة من <strong>4 أغسطس</strong> حتى <strong>24 أغسطس</strong>
-                            لقضاء إجازة الصيف السنوية.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section> -->
-
-        <!-- Contact Information Section -->
+        <!-- Typographic Contact Ledger -->
         <section class="contact-info">
-            <div class="contact-info__container">
+            <div class="container">
                 {% include "contact-details.njk" %}
             </div>
         </section>
 
-        <!-- Map Section -->
-        <section class="map-section" id="map-section">
-            <div class="map-section__container">
-                <h3 class="map-section__title">ابحث عنا</h3>
+        <!-- Find Us / Map Section -->
+        <section class="map-section section--warm" id="map-section">
+            <div class="container">
+                <div class="map-section__header" data-reveal>
+                    <span class="section-eyebrow">{{ contactExtra.mapEyebrow }}</span>
+                    <h2 class="map-section__title">موقع العيادة</h2>
+                </div>
                 <div class="map-section__content">
-                    <div class="map-section__map">
+                    <div class="map-section__map" data-reveal>
                         <iframe
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d401.43216058873656!2d-6.621467983204455!3d34.26471722551217!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda7590b1fc37cd3%3A0x7ce3ec2840772cca!2z2LnZitin2K_YqSDYp9mE2KPYs9ix2Kk!5e0!3m2!1sen!2sma!4v1754830762622!5m2!1sen!2sma"
                             width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade" title="خريطة موقع عيادة الأسرة">
                         </iframe>
                     </div>
-                    <div class="map-section__info">
-                        <h4 class="map-section__info-title">الوصول إلى هنا</h4>
-                        <p class="map-section__info-text">
-                            نحن موجودون في حي أولاد أوجيه في القنيطرة، بالقرب من مسجد الريان، ويمكن الوصول إلينا بسهولة
-                            بالسيارة أو وسائل النقل العمومي أو سيراً على الأقدام.
-                        </p>
-                        <div class="map-section__directions">
-                            <h5 class="map-section__directions-title">الاتجاهات</h5>
-                            <ul class="map-section__directions-list">
-                                <li>من محطة قطار القنيطرة: 14 دقيقة بالسيارة</li>
-                                <li>الحافلة العمومية: الخطوط 5، 12، 14، و 16</li>
-                                <li>موقف السيارات: موقف مجاني في الشارع. مساحة محدودة متاحة.</li>
-                            </ul>
+                    <div class="map-section__info" data-reveal data-reveal-delay="1">
+                        <div class="map-section__photo-wrap">
+                            <img src="/assets/images/optimized/clinic/clinic_entrance_desktop_800x400.jpg"
+                                srcset="/assets/images/optimized/clinic/clinic_entrance_mobile_600x300.jpg 600w, /assets/images/optimized/clinic/clinic_entrance_desktop_800x400.jpg 800w"
+                                sizes="(max-width: 900px) 100vw, 440px"
+                                width="800"
+                                height="400"
+                                alt="{{ contactExtra.entranceAlt }}"
+                                class="map-section__photo"
+                                loading="lazy">
+                        </div>
+                        <div class="map-section__info-body">
+                            <h3 class="map-section__info-title">كيفية الوصول إلينا</h3>
+                            <p class="map-section__info-text">
+                                تقع العيادة في حي أولاد أوجيه الهادئ بمدينة القنيطرة، على مقربة من مسجد الريان، ويمكن الوصول إلينا بيسر بالسيارة أو بالحافلات العمومية أو سيراً على الأقدام.
+                            </p>
+                            <div class="map-section__directions">
+                                <h4 class="map-section__directions-title">معالم الوصول</h4>
+                                <ul class="map-section__directions-list">
+                                    <li>من محطة قطار القنيطرة: نحو 14 دقيقة بالسيارة</li>
+                                    <li>الحافلات العمومية: الخطوط 5 و12 و14 و16</li>
+                                    <li>ركن السيارات: مجاني في الشوارع المحيطة (قد تقل الأماكن في أوقات الذروة)</li>
+                                </ul>
+                            </div>
+                            <div class="map-section__actions">
+                                <a href="{{ site.contact.mapUrl }}" class="btn btn--primary" target="_blank" rel="noopener noreferrer">
+                                    <span>{{ contactExtra.openInMaps }}</span>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- FAQ Section -->
+        <!-- Minimal Hairline FAQ Accordion -->
         <section class="faq-section">
             <div class="faq-section__container">
-                <h3 class="faq-section__title">الأسئلة الشائعة</h3>
+                <div class="faq-section__header" data-reveal>
+                    <span class="section-eyebrow">{{ contactExtra.faqEyebrow }}</span>
+                    <h2 class="faq-section__title">الأسئلة الشائعة</h2>
+                </div>
                 <div class="faq-section__list">
                     <div class="faq-item">
-                        <button class="faq-item__question" aria-expanded="false" aria-controls="faq-ar-1">
-                            كيف يمكنني حجز موعد؟
+                        <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-ar-1">
+                            <span>كيف يمكنني حجز موعد؟</span>
                             <span class="faq-item__icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-item__answer" id="faq-ar-1">
-                            <p>يمكنك حجز موعد عن طريق الاتصال بنا على {{ site.contact.phone }} أو زيارتنا شخصياً خلال ساعات
-                                العمل.</p>
+                            <div class="faq-item__answer-inner">
+                                <div class="faq-item__answer-content">
+                                    <p>يكفي الاتصال بمكتب الاستقبال على الرقم {{ site.contact.phone }} أو التفضل بزيارتنا خلال ساعات العمل، وسنرتب معك بكل سرور الموعد الأنسب لك.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-item__question" aria-expanded="false" aria-controls="faq-ar-2">
-                            ما هي الوثائق التي يجب أن أحضرها في زيارتي الأولى؟
+                        <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-ar-2">
+                            <span>ما هي الوثائق التي يجب أن أحضرها في زيارتي الأولى؟</span>
                             <span class="faq-item__icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-item__answer" id="faq-ar-2">
-                            <p>يرجى إحضار بطاقة الهوية وأي سجلات طبية سابقة وقائمة الأدوية الحالية ومعلومات التأمين إن
-                                أمكن.</p>
+                            <div class="faq-item__answer-inner">
+                                <div class="faq-item__answer-content">
+                                    <p>نرجو إحضار بطاقة الهوية، وأي تقارير طبية أو تحاليل سابقة، وقائمة الأدوية التي تتناولها حالياً، إضافة إلى وثائق التأمين الصحي إن وجدت.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-item__question" aria-expanded="false" aria-controls="faq-ar-3">
-                            هل تقبلون المرضى بدون موعد؟
+                        <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-ar-3">
+                            <span>هل تقبلون المرضى بدون موعد؟</span>
                             <span class="faq-item__icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-item__answer" id="faq-ar-3">
-                            <p>نعم، نقبل المرضى بدون موعد. ومع ذلك، ننصح بحجز موعد لضمان التوفر.</p>
+                            <div class="faq-item__answer-inner">
+                                <div class="faq-item__answer-content">
+                                    <p>نعم، نرحب بالمرضى دون موعد مسبق. غير أن الاتصال المسبق يبقى مستحسناً حتى نخصّص لك وقتاً هادئاً ومتأنياً دون انتظار.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-item__question" aria-expanded="false" aria-controls="faq-ar-4">
-                            ما هي اللغات التي تتحدثون بها؟
+                        <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-ar-4">
+                            <span>ما هي اللغات التي تتحدثون بها؟</span>
                             <span class="faq-item__icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-item__answer" id="faq-ar-4">
-                            <p>فريقنا يتحدث العربية والفرنسية والإنجليزية لضمان التواصل الواضح مع جميع مرضانا.</p>
+                            <div class="faq-item__answer-inner">
+                                <div class="faq-item__answer-content">
+                                    <p>نستقبل المرضى ونجري الاستشارات بطلاقة بالعربية والفرنسية والإنجليزية، حتى تكون كل تفاصيل صحتك مفهومة بدقة ووضوح.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-item__question" aria-expanded="false" aria-controls="faq-ar-5">
-                            هل يتوفر موقف للسيارات؟
+                        <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-ar-5">
+                            <span>هل يتوفر موقف للسيارات؟</span>
                             <span class="faq-item__icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-item__answer" id="faq-ar-5">
-                            <p>نعم، لدينا موقف مجاني في الشارع. يرجى ملاحظة أن المواقف محدودة وقد تخضع للتوفر.</p>
+                            <div class="faq-item__answer-inner">
+                                <div class="faq-item__answer-content">
+                                    <p>نعم، يتوفر ركن مجاني للسيارات في الشوارع المجاورة. ولأن الأماكن قد تمتلئ في أوقات الذروة، يُستحسن الحضور قبل موعدك ببضع دقائق.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-item__question" aria-expanded="false" aria-controls="faq-ar-6">
-                            هل العيادة مناسبة للكراسي المتحركة؟
+                        <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-ar-6">
+                            <span>هل العيادة مناسبة للكراسي المتحركة؟</span>
                             <span class="faq-item__icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-item__answer" id="faq-ar-6">
-                            <p>نعم، العيادة مناسبة للكراسي المتحركة.</p>
+                            <div class="faq-item__answer-inner">
+                                <div class="faq-item__answer-content">
+                                    <p>نعم، العيادة مهيأة بالكامل لاستقبال مستخدمي الكراسي المتحركة، وفريقنا مستعد دائماً لتقديم المساعدة فور وصولكم.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-

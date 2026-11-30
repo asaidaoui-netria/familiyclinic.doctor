@@ -1,86 +1,82 @@
-// Contact Page JavaScript
+(function () {
+    'use strict';
 
-document.addEventListener('DOMContentLoaded', function () {
-    // Initialize all contact page functionality
-    initFAQ();
-    initNoticeBanner();
-});
+    const WEEKDAY_INDEX = {
+        Sun: 0,
+        Mon: 1,
+        Tue: 2,
+        Wed: 3,
+        Thu: 4,
+        Fri: 5,
+        Sat: 6
+    };
 
-// FAQ Functionality
-function initFAQ() {
-    const faqItems = document.querySelectorAll('.faq-item');
-
-    faqItems.forEach(item => {
-        const question = item.querySelector('.faq-item__question');
-        const answer = item.querySelector('.faq-item__answer');
-
-        if (question && answer) {
-            question.addEventListener('click', () => toggleFAQ(item, question, answer));
-
-            // Add keyboard support
-            question.addEventListener('keydown', (event) => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    toggleFAQ(item, question, answer);
-                }
+    function getCasablancaWeekday(date = new Date()) {
+        try {
+            const formatter = new Intl.DateTimeFormat('en-US', {
+                timeZone: 'Africa/Casablanca',
+                weekday: 'short'
             });
+            const dayName = formatter.format(date);
+            return typeof WEEKDAY_INDEX[dayName] === 'number' ? WEEKDAY_INDEX[dayName] : null;
+        } catch (error) {
+            return null;
         }
-    });
-}
-
-// Notice Banner Functionality
-function initNoticeBanner() {
-    // Notice banner functionality removed - no close button
-}
-
-function toggleFAQ(item, question, answer) {
-    const isExpanded = question.getAttribute('aria-expanded') === 'true';
-
-    // Close all other FAQ items
-    const allQuestions = document.querySelectorAll('.faq-item__question');
-    const allAnswers = document.querySelectorAll('.faq-item__answer');
-
-    allQuestions.forEach((q, index) => {
-        if (q !== question) {
-            q.setAttribute('aria-expanded', 'false');
-            allAnswers[index].classList.remove('active');
-        }
-    });
-
-    // Toggle current item
-    if (isExpanded) {
-        question.setAttribute('aria-expanded', 'false');
-        answer.classList.remove('active');
-    } else {
-        question.setAttribute('aria-expanded', 'true');
-        answer.classList.add('active');
     }
-}
 
-// Smooth scrolling for anchor links
-function initSmoothScrolling() {
-    const links = document.querySelectorAll('a[href^="#"]');
+    function highlightTodayHours() {
+        const todayIndex = getCasablancaWeekday();
+        if (todayIndex === null) return;
 
-    links.forEach(link => {
-        link.addEventListener('click', (event) => {
-            if (link.classList.contains('skip-link')) return;
-            const href = link.getAttribute('href');
-            if (href === '#') return;
+        const rows = document.querySelectorAll('[data-clinic-hours] .contact-details__day[data-days]');
+        rows.forEach(row => {
+            const days = (row.getAttribute('data-days') || '')
+                .split(',')
+                .map(value => parseInt(value.trim(), 10));
+            const isToday = days.includes(todayIndex);
 
-            const target = document.querySelector(href);
-            if (target) {
-                event.preventDefault();
-                const motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                target.scrollIntoView({
-                    behavior: motionOK ? 'smooth' : 'auto',
-                    block: 'start'
-                });
+            row.classList.toggle('contact-details__day--today', isToday);
+            const badge = row.querySelector('.contact-details__today-badge');
+            if (badge) {
+                badge.hidden = !isToday;
             }
         });
+    }
+
+    function initFAQ() {
+        const faqItems = Array.from(document.querySelectorAll('.faq-item'));
+        if (!faqItems.length) return;
+
+        function setItemState(item, expanded) {
+            const question = item.querySelector('.faq-item__question');
+            const answer = item.querySelector('.faq-item__answer');
+            if (!question || !answer) return;
+
+            question.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            answer.classList.toggle('active', expanded);
+            item.classList.toggle('faq-item--open', expanded);
+        }
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-item__question');
+            if (!question) return;
+
+            question.addEventListener('click', () => {
+                const isExpanded = question.getAttribute('aria-expanded') === 'true';
+
+                faqItems.forEach(other => {
+                    if (other !== item) {
+                        setItemState(other, false);
+                    }
+                });
+
+                setItemState(item, !isExpanded);
+            });
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        highlightTodayHours();
+        initFAQ();
     });
-}
-
-// Initialize smooth scrolling
-document.addEventListener('DOMContentLoaded', initSmoothScrolling);
-
-
+})();

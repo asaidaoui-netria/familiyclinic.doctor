@@ -30,9 +30,14 @@ test('the directory and categories expose ordinary links in architecture order',
       assert.ok(next>position,category.title);position=next;
       const categoryPage=await readOutput(category.url.slice(1)+'index.html');
       for(const a of category.articles)assert.ok(categoryPage.includes(`href="${a.url}"`));
+      assert.equal((categoryPage.match(/class="publication-article-card\b/g)||[]).length,category.articles.length,`${locale} ${category.id} renders article showcase cards`);
+      assert.equal((categoryPage.match(/class="publication-article-card__art"/g)||[]).length,category.articles.length,`${locale} ${category.id} includes background artwork for every article`);
     }
     const at=id=>html.indexOf(`href="${catalog.categories.find(c=>c.id===id).url}"`), book=html.indexOf(`href="${catalog.book.url}"`);
     assert.ok(at('F')<book&&book<at('B'),'The cookbook sits between Longevity and the disease groups');
+    assert.equal((html.match(/class="publication-category-card"/g)||[]).length,catalog.categories.length,`${locale} renders a full-card link for every category`);
+    assert.equal((html.match(/class="publication-category-card__art"/g)||[]).length,catalog.categories.length,`${locale} includes background artwork for every category card`);
+    assert.doesNotMatch(html,/publication-category-row__preview|publication-category-row__thumb/,`${locale} omits legacy quick-link previews and side thumbnails`);
     assert.doesNotMatch(html,/type="search"|data-publication-filter/);
   }
 });

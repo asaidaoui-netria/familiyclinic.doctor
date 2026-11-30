@@ -1,11 +1,48 @@
 <header class="publication-book-heading">
-{{ illustration(p.book.image,'',true,pc.bookCover) }}
-<div><p class="publication-eyebrow">{{ pc.bookLabel }}</p><h1>{{ p.title | publicationText(p.locale) | safe }}</h1><p class="publication-intro">{{ pc.bookIntro }}</p>{{ author(p) }}</div>
+  <div class="publication-book-heading__cover">
+    {{ illustration(p.book.image,'',true,pc.bookCover) }}
+  </div>
+  <div class="publication-book-heading__body">
+    <p class="publication-eyebrow">{{ pc.bookLabel }}</p>
+    <h1>{{ p.title | publicationText(p.locale) | safe }}</h1>
+    <p class="publication-intro">{{ pc.bookIntro }}</p>
+    {{ author(p) }}
+    <ul class="publication-pill-strip">
+      <li>{{ pc.bookStatRecipes }}</li>
+      <li>{{ pc.bookStatDietary }}</li>
+      <li>{{ pc.bookStatPreface }}</li>
+    </ul>
+  </div>
 </header>
-<div class="publication-layout">{{ categories(p) }}
-<section class="publication-list" aria-labelledby="publication-recipes-title">
-<details class="publication-book-excerpt"><summary>{{ pc.preface }}</summary><div class="publication-prose"><h2>{{ p.book.introduction.title }}</h2>{{ p.introduction | safe }}</div></details>
-<h2 id="publication-recipes-title">{{ pc.recipeTitle }}</h2>
-{% for r in p.book.recipes %}<article class="publication-article-row"><div><p class="publication-eyebrow">{{ pc.recipe }} {{ r.number }}</p><h3><a href="{{ r.url }}">{{ r.title | publicationText(p.locale) | safe }}</a></h3><p>{{ r.time | publicationText(p.locale) | safe }} · {{ r.servings | publicationText(p.locale) | safe }}</p></div><span aria-hidden="true">{{ pc.forwardArrow }}</span></article>{% endfor %}
-<p class="publication-care">{{ pc.disclaimer }}</p>
-</section></div>
+<div class="publication-layout">
+  {{ categories(p) }}
+  <section class="publication-list" aria-labelledby="publication-recipes-title">
+    <details class="publication-book-excerpt">
+      <summary><span>{{ pc.preface }}</span></summary>
+      <div class="publication-prose">
+        <h2>{{ p.book.introduction.title }}</h2>
+        {{ p.introduction | safe }}
+      </div>
+    </details>
+    <div class="publication-section-heading publication-section-heading--compact">
+      <h2 id="publication-recipes-title">{{ pc.recipeTitle }}</h2>
+      <span>{{ p.book.recipes | length }} {{ pc.recipes }}</span>
+    </div>
+    <div class="publication-recipe-grid">
+      {% for r in p.book.recipes %}
+      <article class="publication-recipe-card">
+        <div class="publication-recipe-card__top">
+          <span class="publication-recipe-badge">{{ pc.recipe }} {{ r.number }}</span>
+          <span class="publication-arrow" aria-hidden="true">{{ pc.forwardArrow }}</span>
+        </div>
+        <h3><a href="{{ r.url }}">{{ r.title | publicationText(p.locale) | safe }}</a></h3>
+        <div class="publication-recipe-card__meta">
+          <span>{{ r.time | publicationText(p.locale) | safe }}</span>
+          <span>{{ r.servings | publicationText(p.locale) | safe }}</span>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="publication-care publication-care--note">{{ pc.disclaimer }}</p>
+  </section>
+</div>

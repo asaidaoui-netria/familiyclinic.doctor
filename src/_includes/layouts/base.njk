@@ -9,12 +9,16 @@
   {% set localizedRoutes = publicationPage.localizedRoutes %}
   {% set indexable = publicationPage.indexable %}
 {% endif %}
+{% set copy = site.locales[locale] %}
+{% set showMobileBar = (pageKey != "publications") and (pageKey != "notFound") %}
 <html lang="{{ locale }}"{% if locale == "ar" %} dir="rtl"{% endif %}>
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F3EC">
   <script>
     (function () {
+      document.documentElement.classList.add("js-enhanced");
       try {
         var rootPages = { "/": "index.html", "/index.html": "index.html", "/about.html": "about.html", "/services.html": "services.html", "/contact.html": "contact.html" };
         var file = rootPages[window.location.pathname];
@@ -53,7 +57,7 @@
   <meta property="og:description" content="{{ description }}">
   <meta property="og:url" content="{{ site.url }}{{ currentRoute }}">
   <meta property="og:type" content="{% if publicationPage.kind == 'article' or publicationPage.kind == 'recipe' %}article{% else %}website{% endif %}">
-  <meta property="og:site_name" content="{{ site.locales[locale].clinicName }}">
+  <meta property="og:site_name" content="{{ copy.clinicName }}">
   <meta property="og:locale" content="{{ site.ogLocales[locale] }}">
   <meta property="og:image" content="{{ site.url }}{{ publicationPage.image.src or site.ogImage }}">
   {% if not indexable %}
@@ -68,13 +72,15 @@
   {% for stylesheet in stylesheets %}
   <link rel="stylesheet" href="/assets/{{ stylesheet }}">
   {% endfor %}
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
-  <link rel="manifest" href="/assets/favicon/site.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png?v=2">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/favicon-48x48.png?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png?v=2">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png?v=2">
+  <link rel="icon" href="/assets/favicon/favicon.ico?v=2" sizes="any">
+  <link rel="manifest" href="/assets/favicon/site.webmanifest?v=2">
 </head>
-<body>
-  <a href="#main-content" class="skip-link">{{ site.locales[locale].skipToContent }}</a>
+<body data-copied-label="{{ copy.ui.copied }}">
+  <a href="#main-content" class="skip-link">{{ copy.skipToContent }}</a>
   {% include "header.njk" %}
   <main class="main" id="main-content">{{ content | safe }}</main>
   {% include "footer.njk" %}

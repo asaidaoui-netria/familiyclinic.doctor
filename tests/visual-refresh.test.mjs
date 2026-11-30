@@ -16,11 +16,15 @@ const SERVICE_ANCHORS = {
   "ar/services.html": ["family-medicine", "holistic-consultations", "quantum-scan", "naturopathy", "hijamah", "physiotherapy", "dermatology", "judiciary-medical-expertise", "weight-loss"]
 };
 
-test("published stylesheets contain no shadows and no gradients", async () => {
+test("published stylesheets use refined elevation tokens without gradients or legacy purple hues", async () => {
+  const stylesCss = await readOutput("assets/styles.css");
+  for (const token of ["--shadow-xs:", "--shadow-sm:", "--shadow-md:", "--shadow-lg:"]) {
+    assert.ok(stylesCss.includes(token), `styles.css defines ${token}`);
+  }
   for (const file of PAGE_CSS) {
     const css = await readOutput(`assets/${file}`);
-    assert.doesNotMatch(css, /box-shadow/i, `${file} has no box-shadow`);
     assert.doesNotMatch(css, /linear-gradient|radial-gradient/i, `${file} has no gradient fills`);
+    assert.doesNotMatch(css, /#667eea|#764ba2/i, `${file} has no legacy purple brand colors`);
   }
 });
 
@@ -39,7 +43,7 @@ test("page stylesheets consume the shared Quiet Clinic tokens", async () => {
   }
 });
 
-test("phone headers hide the wordmark and expand languages inside the mobile menu", async () => {
+test("phone headers keep the clinic wordmark visible and collapse languages and call action inside the mobile menu", async () => {
   const css = await readOutput("assets/styles.css");
   const localizationCss = await readOutput("assets/localization.css");
   const phoneStart = css.indexOf("@media (max-width: 768px)");
@@ -47,7 +51,9 @@ test("phone headers hide the wordmark and expand languages inside the mobile men
   const phoneCss = css.slice(phoneStart, phoneEnd);
 
   assert.ok(phoneStart >= 0 && phoneEnd > phoneStart);
-  assert.match(phoneCss, /\.header__logo-text\s*{[^}]*display:\s*none/s);
+  assert.doesNotMatch(phoneCss, /\.header__logo-text\s*{[^}]*display:\s*none/s);
+  assert.match(phoneCss, /\.header__logo-text\s*{[^}]*display:\s*block/s);
+  assert.match(phoneCss, /\.nav \.header__call\s*{[^}]*width:\s*100%/s);
   assert.match(phoneCss, /\.nav--open \.language-switcher\s*{[^}]*width:\s*100%/s);
   assert.match(phoneCss, /\.nav--open \.language-switcher__toggle\s*{[^}]*width:\s*100%/s);
   assert.match(phoneCss, /\.nav--open \.language-switcher__menu\s*{[^}]*position:\s*static[^}]*display:\s*none/s);
@@ -61,25 +67,28 @@ test("publication reading layouts retain mobile, focus, table and print styles",
   assert.match(css,/@media \(max-width: 768px\)/);
   assert.match(css,/\.publication-mobile-contents/);
   assert.match(css,/:focus-visible/);
-  assert.match(css,/\.publication-table[^}]*overflow: auto/s);
+  assert.match(css,/\.publication-table[^}]*overflow(?:-x)?:\s*auto/s);
   assert.match(css,/@media print/);
   assert.doesNotMatch(css,/publication-viewer/);
 });
 
-test("the homepage hero is typographic", async () => {
+test("the homepage hero renders the split layout with the clinic entrance photo and live status", async () => {
   for (const route of HOME_ROUTES) {
     const html = await readOutput(route);
     const hero = html.match(/<section class="hero"[\s\S]*?<\/section>/);
     assert.ok(hero, `${route} renders a hero`);
-    assert.doesNotMatch(hero[0], /<img/, `${route} hero has no image`);
+    assert.match(hero[0], /class="hero__grid"/, `${route} uses split hero grid`);
+    assert.match(hero[0], /clinic_entrance_desktop_800x400\.jpg/, `${route} hero displays clinic entrance photo`);
+    assert.match(hero[0], /width="800"[\s\S]*?height="400"/, `${route} hero photo declares intrinsic dimensions`);
+    assert.match(hero[0], /data-clinic-status/, `${route} hero displays live clinic status`);
   }
 });
 
 test("homepage sections follow the approved order", async () => {
   for (const route of HOME_ROUTES) {
     const html = await readOutput(route);
-    const order = ["services", "about", "team"].map((name) => html.indexOf(`data-section="${name}"`));
-    assert.ok(order.every((index) => index > -1), `${route} renders all three numbered sections`);
+    const order = ["services", "about", "team", "publications"].map((name) => html.indexOf(`data-section="${name}"`));
+    assert.ok(order.every((index) => index > -1), `${route} renders all four numbered sections`);
     for (let i = 1; i < order.length; i++) {
       assert.ok(order[i] > order[i - 1], `${route} keeps the approved section order`);
     }

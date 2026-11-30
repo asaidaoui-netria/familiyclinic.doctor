@@ -7,507 +7,543 @@ activeNav: services
 indexable: true
 stylesheets: [styles.css, services.css, localization.css]
 scripts: [script.js, localization.js, services.js]
-title: "Our Services - Family Clinic | Comprehensive Healthcare Services"
-description: "Discover our comprehensive healthcare services including family medicine, holistic consultations, quantum scan, naturopathy, hijamah, physiotherapy, and dermatology."
+title: "Our Services | Nine Medical & Integrative Disciplines | Family Clinic"
+description: "Explore Family Clinic’s nine disciplines in Kenitra: family medicine, holistic consultations, Quantum Scan, naturopathy, hijamah, physiotherapy, integrative dermatology, judiciary medical expertise, and sustainable weight management."
 ---
+{% set svc = clinicPages.locales[locale].services %}
+{% set mediaList = clinicPages.serviceMedia %}
+{% macro serviceMeta(idx) %}
+<div class="service-detail__meta">
+    <span class="service-detail__category">{{ svc.categoryLabels[mediaList[idx].category] }}</span>
+</div>
+{% endmacro %}
+{% macro serviceFooterActions(idx) %}
+{% set pub = svc.pubLinks[idx] %}
+<div class="service-detail__actions">
+    <a href="tel:{{ site.contact.phone }}" class="btn btn--text service-detail__link">
+        <span>{{ svc.callToInquire }}</span>
+        <span class="service-detail__phone" dir="ltr">({{ site.contact.phone }})</span>
+    </a>
+    <a href="{{ pub.url }}" class="btn btn--text service-detail__link">
+        <span>{{ pub.label }}</span>
+        <span class="service-detail__arrow" aria-hidden="true">→</span>
+    </a>
+</div>
+{% endmacro %}
 
-        <!-- Services Hero Section -->
+        <!-- Editorial Page Header -->
         <section class="services-hero">
             <div class="container">
-                <div class="services-hero__content">
-                    <p class="hero__eyebrow">OUR SERVICES</p>
-                    <h1 class="services-hero__title">Our Healthcare Services</h1>
-                    <p class="services-hero__description">
-                        Discover our comprehensive range of healthcare services designed to meet the diverse needs of
-                        your family.
-                        From traditional medicine to holistic approaches, we provide personalized care for optimal
-                        health and wellness.
-                    </p>
+                <div class="services-hero__inner">
+                    <div class="services-hero__content">
+                        <span class="hero__eyebrow">{{ svc.eyebrow }}</span>
+                        <h1 class="services-hero__title">Our Healthcare Services</h1>
+                        <p class="services-hero__description">
+                            Nine complementary disciplines practiced under one quiet roof, bridging conventional family medicine,
+                            bioenergetic assessment, natural therapies, and forensic medical expertise in service of your
+                            family’s lasting health.
+                        </p>
+                    </div>
+                    <div class="services-hero__aside">
+                        {% include "clinic-status.njk" %}
+                        <a href="tel:{{ site.contact.phone }}" class="btn btn--primary">
+                            <svg class="btn__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2.5 4.25a1.75 1.75 0 0 1 1.75-1.75h2.15c.78 0 1.47.52 1.68 1.27l.72 2.52a1.75 1.75 0 0 1-.46 1.72l-1.1 1.1a12.5 12.5 0 0 0 3.65 3.65l1.1-1.1a1.75 1.75 0 0 1 1.72-.46l2.52.72c.75.21 1.27.9 1.27 1.68v2.15a1.75 1.75 0 0 1-1.75 1.75h-.75C7.92 17.5 2.5 12.08 2.5 5v-.75Z"/>
+                            </svg>
+                            <span>{{ svc.callToInquire }}</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Services Layout with Sidebar -->
+        <!-- Underlined Category Filter Tabs -->
+        <div class="services-filter-bar">
+            <div class="container">
+                <div class="services-filter-bar__inner">
+                    <div class="services-filter__pills" role="group" aria-label="{{ svc.filterAriaLabel }}">
+                        {% for cat in svc.categories %}
+                        <button type="button"
+                            class="services-filter__btn"
+                            data-service-filter="{{ cat.id }}"
+                            aria-pressed="{% if loop.first %}true{% else %}false{% endif %}">
+                            <span>{{ cat.label }}</span><sup class="services-filter__count">{{ cat.count }}</sup>
+                        </button>
+                        {% endfor %}
+                    </div>
+                    <p class="services-filter__status" data-filter-status data-template="{{ svc.statusTemplate }}" aria-live="polite">
+                        {{ svc.statusTemplate | replace("{count}", "9") | replace("{total}", "9") }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Numbered Editorial Directory -->
         <div class="services-layout">
-            <!-- Services Sidebar Navigation -->
-            <nav class="services-nav">
+            <!-- Hairline Sticky Index -->
+            <nav class="services-nav" aria-label="{{ svc.navAriaLabel }}">
                 <div class="services-nav__container">
-                    <h3 class="services-nav__title">Our Services</h3>
+                    <h2 class="services-nav__title">{{ svc.indexLabel }}</h2>
                     <div class="services-nav__links">
-                        <a href="#{{ site.serviceAnchors[locale][0] }}" class="services-nav__link">Family Medicine</a>
-                        <a href="#{{ site.serviceAnchors[locale][1] }}" class="services-nav__link">Holistic Consultations</a>
-                        <a href="#{{ site.serviceAnchors[locale][2] }}" class="services-nav__link">Quantum Scan</a>
-                        <a href="#{{ site.serviceAnchors[locale][3] }}" class="services-nav__link">Naturopathy</a>
-                        <a href="#{{ site.serviceAnchors[locale][4] }}" class="services-nav__link">Hijamah</a>
-                        <a href="#{{ site.serviceAnchors[locale][5] }}" class="services-nav__link">Physiotherapy</a>
-                        <a href="#{{ site.serviceAnchors[locale][6] }}" class="services-nav__link">Dermatology</a>
-                        <a href="#{{ site.serviceAnchors[locale][7] }}" class="services-nav__link">Judiciary Medical
-                            Expertise</a>
-                        <a href="#{{ site.serviceAnchors[locale][8] }}" class="services-nav__link">Weight Loss</a>
+                        <a href="#{{ site.serviceAnchors[locale][0] }}" class="services-nav__link" data-category="{{ mediaList[0].category }}"><span>Family Medicine</span></a>
+                        <a href="#{{ site.serviceAnchors[locale][1] }}" class="services-nav__link" data-category="{{ mediaList[1].category }}"><span>Holistic Consultations</span></a>
+                        <a href="#{{ site.serviceAnchors[locale][2] }}" class="services-nav__link" data-category="{{ mediaList[2].category }}"><span>Quantum Scan</span></a>
+                        <a href="#{{ site.serviceAnchors[locale][3] }}" class="services-nav__link" data-category="{{ mediaList[3].category }}"><span>Naturopathy</span></a>
+                        <a href="#{{ site.serviceAnchors[locale][4] }}" class="services-nav__link" data-category="{{ mediaList[4].category }}"><span>Hijamah</span></a>
+                        <a href="#{{ site.serviceAnchors[locale][5] }}" class="services-nav__link" data-category="{{ mediaList[5].category }}"><span>Physiotherapy</span></a>
+                        <a href="#{{ site.serviceAnchors[locale][6] }}" class="services-nav__link" data-category="{{ mediaList[6].category }}"><span>Dermatology</span></a>
+                        <a href="#{{ site.serviceAnchors[locale][7] }}" class="services-nav__link" data-category="{{ mediaList[7].category }}"><span>Judiciary Medical Expertise</span></a>
+                        <a href="#{{ site.serviceAnchors[locale][8] }}" class="services-nav__link" data-category="{{ mediaList[8].category }}"><span>Weight Loss</span></a>
                     </div>
                 </div>
             </nav>
 
-            <!-- Services Main Content -->
+            <!-- Services Entries -->
             <div class="services-main">
                 <section class="services-grid">
-                    <div class="container">
-                        <!-- Family Medicine -->
-                        <article class="service-detail" id="{{ site.serviceAnchors[locale][0] }}">
+                    <div class="services-grid__list">
+                        <!-- 01 Family Medicine -->
+                        <article class="service-detail" id="{{ site.serviceAnchors[locale][0] }}" data-category="{{ mediaList[0].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][0] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    <h2 class="service-detail__title">Family Medicine</h2>
-                                    <p class="service-detail__subtitle">At the heart of every family, health is an
-                                        essential bond.</p>
+                                    {{ serviceMeta(0) }}
+                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][0] }}">Family Medicine</h2>
+                                    <p class="service-detail__subtitle">At the heart of every household, health is a shared bond.</p>
                                 </div>
                                 <div class="service-detail__body">
                                     <p class="service-detail__description">
-                                        Our family medicine consultations accompany you at every stage of life with
-                                        attentive listening,
-                                        personalized care, and an integrative vision of well-being. We provide
-                                        comprehensive healthcare for the entire family, from newborns to seniors,
-                                        ensuring continuity of care and building lasting relationships.
+                                        Family medicine is the cornerstone of our practice: quiet, attentive stewardship across
+                                        every season of life. From a newborn’s early milestones to the subtle needs of aging
+                                        parents, we care for every generation under one roof, building a medical memory that
+                                        deepens with every visit.
                                     </p>
                                     <div class="service-detail__mission">
                                         <h3>Our Family Medicine Approach</h3>
-                                        <p>We believe in treating the whole family as a unit, understanding that
-                                            individual health is interconnected with family dynamics and lifestyle. Our
-                                            approach combines traditional medical expertise with a compassionate,
-                                            family-centered philosophy that prioritizes prevention, education, and
-                                            long-term wellness.</p>
+                                        <p>No one lives in isolation from the table they share or the home they inhabit. We view
+                                            each patient within the rhythm of their family, uniting four decades of clinical
+                                            experience with unhurried listening, clear preventive guidance, and thoughtful
+                                            follow-up that respects your household’s values.</p>
                                     </div>
                                     <div class="service-detail__services">
-                                        <h3>Comprehensive Family Care Services:</h3>
+                                        <h3>Scope of Family Care</h3>
                                         <ul class="service-detail__list">
-                                            <li>Preventive care and wellness check-ups for all ages</li>
-                                            <li>Acute illness treatment and chronic disease management</li>
-                                            <li>Pediatric care and child development monitoring</li>
-                                            <li>Women's health and prenatal care support</li>
-                                            <li>Men's health and preventive screenings</li>
-                                            <li>Senior health and geriatric care</li>
-                                            <li>Family health education and lifestyle counseling</li>
-                                            <li>Vaccination and immunization programs</li>
-                                            <li>Mental health screening and support</li>
-                                            <li>Referral coordination and specialist care management</li>
+                                            <li>Preventive health assessments and periodic check-ups for every age</li>
+                                            <li>Diagnosis of acute illness and steady management of chronic conditions</li>
+                                            <li>Pediatric follow-up and child growth monitoring</li>
+                                            <li>Women’s health and attentive prenatal care support</li>
+                                            <li>Men’s health and age-appropriate preventive screenings</li>
+                                            <li>Senior health and dignified geriatric follow-up</li>
+                                            <li>Family nutrition education and practical lifestyle counseling</li>
+                                            <li>Vaccination schedules and immunization guidance</li>
+                                            <li>Emotional well-being screening and compassionate support</li>
+                                            <li>Coordinated referrals and continuity with medical specialists</li>
                                         </ul>
                                     </div>
                                     <div class="service-detail__approach">
-                                        <h3>Why Choose Family Medicine?</h3>
-                                        <p>Family medicine offers the unique advantage of continuity of care across
-                                            generations. Your family doctor becomes a trusted partner who knows your
-                                            family's health history, understands your values, and can provide
-                                            personalized care that evolves with your family's changing needs over time.
-                                        </p>
+                                        <h3>The Value of Continuity</h3>
+                                        <p>True family medicine gives you a physician who knows not only your chart, but your
+                                            story. Across years and generations, that familiarity brings calmer judgment,
+                                            earlier detection of subtle changes, and care that naturally adapts as your family’s
+                                            needs evolve.</p>
                                     </div>
                                     <p class="service-detail__cta-text">
-                                        Build a lasting partnership with a healthcare provider who truly knows and cares
-                                        for your entire family.
+                                        Entrust your household to a family physician who listens closely and stays by your side
+                                        over the long arc of life.
                                     </p>
+                                    {{ serviceFooterActions(0) }}
                                 </div>
                             </div>
                         </article>
 
-                        <!-- Holistic Consultations -->
-                        <article class="service-detail" id="{{ site.serviceAnchors[locale][1] }}">
+                        <!-- 02 Holistic Consultations -->
+                        <article class="service-detail" id="{{ site.serviceAnchors[locale][1] }}" data-category="{{ mediaList[1].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][1] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    <h2 class="service-detail__title">Holistic Consultations</h2>
-                                    <p class="service-detail__subtitle">Take care of yourself differently.</p>
+                                    {{ serviceMeta(1) }}
+                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][1] }}">Holistic Consultations</h2>
+                                    <p class="service-detail__subtitle">Stepping back to see the whole landscape of your health.</p>
                                 </div>
                                 <div class="service-detail__body">
                                     <p class="service-detail__description">
-                                        Explore a global approach to health that takes into account the body, mind, and
-                                        emotions. Holistic consultations recognize that true wellness comes from
-                                        addressing all aspects of your being - physical, mental, emotional, and
-                                        spiritual.
-                                        Each consultation is a moment of listening, understanding, and personalized
-                                        support.
+                                        When symptoms linger or defy narrow explanations, the body is often asking to be read
+                                        as a whole. Our holistic consultations create an unhurried space to examine how your
+                                        physical constitution, nourishment, emotional weight, and daily rhythms speak to one
+                                        another.
                                     </p>
                                     <div class="service-detail__mission">
                                         <h3>Our Holistic Philosophy</h3>
-                                        <p>To help you rediscover your natural well-being through adapted tools,
-                                            tailored advice, and an integrative vision of health. We believe that every
-                                            individual is unique and requires a personalized approach that honors their
-                                            complete health journey.</p>
+                                        <p>Every person arrives with a singular history, terrain, and pace of recovery. Rather than
+                                            handing out generic protocols, we listen closely, connect clinical findings with
+                                            lifestyle realities, and craft a grounded, step-by-step plan that restores balance
+                                            from within.</p>
                                     </div>
                                     <div class="service-detail__services">
-                                        <h3>What Our Holistic Consultations Include:</h3>
+                                        <h3>What a Holistic Consultation Encompasses</h3>
                                         <ul class="service-detail__list">
-                                            <li>Comprehensive health assessment and lifestyle evaluation</li>
-                                            <li>Mind-body connection analysis and stress management</li>
-                                            <li>Emotional wellness and mental health support</li>
-                                            <li>Personalized wellness plans and goal setting</li>
-                                            <li>Energy balance and vitality optimization</li>
-                                            <li>Spiritual wellness and life purpose guidance</li>
-                                            <li>Integrative health recommendations and referrals</li>
-                                            <li>Ongoing support and progress monitoring</li>
+                                            <li>In-depth health history and daily lifestyle assessment</li>
+                                            <li>Mind-body evaluation and practical stress regulation</li>
+                                            <li>Emotional balance and attentive mental-health support</li>
+                                            <li>Tailored, realistic wellness roadmaps with clear milestones</li>
+                                            <li>Vitality restoration and biological terrain rebalancing</li>
+                                            <li>Reflection on meaning, rest, and inner equilibrium</li>
+                                            <li>Integrative recommendations and specialist coordination when needed</li>
+                                            <li>Faithful follow-up to observe progress and refine care</li>
                                         </ul>
                                     </div>
                                     <div class="service-detail__approach">
-                                        <h3>Why Choose Holistic Consultations?</h3>
-                                        <p>Unlike traditional medical approaches that focus solely on symptoms, our
-                                            holistic consultations address the root causes of health imbalances. We work
-                                            with you to create sustainable lifestyle changes that promote lasting
-                                            wellness and help you achieve your optimal state of health.</p>
+                                        <h3>Looking Beyond the Symptom</h3>
+                                        <p>Silencing a symptom without asking why it appeared rarely brings lasting peace. By
+                                            tracing chronic fatigue, digestive strain, or recurring discomfort back to their
+                                            underlying roots, we help you build sustainable habits that quiet imbalance and
+                                            renew everyday vitality.</p>
                                     </div>
                                     <p class="service-detail__cta-text">
-                                        Begin your journey to complete wellness with a consultation that honors your
-                                        whole being.
+                                        Take the quiet time to understand what your body has been trying to tell you.
                                     </p>
+                                    {{ serviceFooterActions(1) }}
                                 </div>
                             </div>
                         </article>
 
-                        <!-- Quantum Scan -->
-                        <article class="service-detail" id="{{ site.serviceAnchors[locale][2] }}">
+                        <!-- 03 Quantum Scan -->
+                        <article class="service-detail" id="{{ site.serviceAnchors[locale][2] }}" data-category="{{ mediaList[2].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][2] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    <h2 class="service-detail__title">Quantum Scan – Personalized Energy Reading</h2>
-                                    <p class="service-detail__subtitle">The body speaks in frequencies: let's listen to
-                                        it.</p>
+                                    {{ serviceMeta(2) }}
+                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][2] }}">Quantum Scan – Personalized Energy Reading</h2>
+                                    <p class="service-detail__subtitle">The body speaks in subtle signals. Let us listen closely.</p>
                                 </div>
                                 <div class="service-detail__body">
                                     <p class="service-detail__description">
-                                        Explore your health differently through Quantum Scan. An advanced bioenergetic
-                                        technology
-                                        that analyzes internal imbalances and guides care toward optimal effectiveness.
+                                        The Quantum Scan offers a gentle, painless bioenergetic reading designed to illuminate
+                                        functional tendencies and internal strain before they deepen, providing an insightful
+                                        complement to clinical examination and laboratory work.
                                     </p>
                                     <div class="service-detail__mission">
-                                        <h3>Our Quantum Scan Approach</h3>
-                                        <p>We utilize cutting-edge bioenergetic technology to provide comprehensive
-                                            health insights that complement traditional medical assessments. Our
-                                            approach combines advanced scanning technology with expert interpretation to
-                                            identify potential health imbalances and guide personalized wellness
-                                            strategies.</p>
+                                        <h3>Our Clinical Perspective on the Quantum Scan</h3>
+                                        <p>Technology only becomes meaningful in discerning hands. At Family Clinic, every
+                                            bioenergetic reading is interpreted by a physician in the light of your full medical
+                                            history, helping prioritize nutritional adjustments and targeted preventive care
+                                            with clarity rather than guesswork.</p>
                                     </div>
                                     <div class="service-detail__scan-reveals">
-                                        <h3>What the scan reveals:</h3>
+                                        <h3>What the Reading Illuminates</h3>
                                         <ul class="service-detail__list">
-                                            <li>Global energetic state of the body</li>
-                                            <li>Functional or nutritional deficits</li>
-                                            <li>Areas of stress or inflammation</li>
-                                            <li>Predispositions related to your biological terrain</li>
+                                            <li>Overall bioenergetic vitality and functional balance</li>
+                                            <li>Subtle micronutrient and functional deficits</li>
+                                            <li>Patterns of oxidative stress or localized strain</li>
+                                            <li>Constitutional predispositions tied to your biological terrain</li>
                                         </ul>
                                     </div>
                                     <div class="service-detail__approach">
-                                        <h3>Why Choose Quantum Scan?</h3>
-                                        <p>Quantum Scan offers a revolutionary approach to health assessment that goes
-                                            beyond traditional diagnostic methods. This advanced technology provides
-                                            insights into your body's energetic patterns, helping identify imbalances
-                                            before they manifest as physical symptoms. It's a proactive approach to
-                                            health that empowers you to make informed decisions about your wellness
-                                            journey.</p>
+                                        <h3>A Proactive Lens on Prevention</h3>
+                                        <p>By highlighting areas of vulnerability early, often well before overt symptoms demand
+                                            intervention, this non-invasive assessment equips you and your doctor with clearer
+                                            orientation for preventive nutrition, rest, and tailored follow-up.</p>
                                     </div>
                                     <p class="service-detail__cta-text">
-                                        Book your Quantum Scan assessment and enter a new dimension of care.
+                                        Call our reception desk to arrange your Quantum Scan session and gain a clearer map of
+                                        your preventive health.
                                     </p>
+                                    {{ serviceFooterActions(2) }}
                                 </div>
                             </div>
                         </article>
 
-                        <!-- Naturopathy -->
-                        <article class="service-detail" id="{{ site.serviceAnchors[locale][3] }}">
+                        <!-- 04 Naturopathy -->
+                        <article class="service-detail" id="{{ site.serviceAnchors[locale][3] }}" data-category="{{ mediaList[3].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][3] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    <h2 class="service-detail__title">Naturopathy</h2>
-                                    <p class="service-detail__subtitle">Rediscover your balance naturally.</p>
+                                    {{ serviceMeta(3) }}
+                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][3] }}">Naturopathy</h2>
+                                    <p class="service-detail__subtitle">Working with the body’s quiet intelligence to restore balance.</p>
                                 </div>
                                 <div class="service-detail__body">
                                     <p class="service-detail__description">
-                                        Give your body what it deserves: an approach that nourishes, heals, and
-                                        revitalizes. Naturopathy is a holistic approach to health that emphasizes the
-                                        body's natural ability to heal itself.
+                                        Given clean nourishment and the right conditions, the human body possesses a remarkable
+                                        capacity to repair and steady itself. Our naturopathic care draws on hypotoxic
+                                        nutrition, phytotherapy, and gentle lifestyle discipline to support that innate power.
                                     </p>
                                     <div class="service-detail__mission">
                                         <h3>Our Naturopathic Approach</h3>
-                                        <p>We combine traditional healing wisdom with modern scientific understanding to
-                                            support your body's natural healing processes and promote optimal wellness.
-                                        </p>
+                                        <p>Grounded in both time-honored natural wisdom and Dr. Said-Alaoui’s clinical
+                                            background, our naturopathy never pits nature against science. Instead, it uses
+                                            food, botanicals, and daily hygiene as thoughtful, measurable allies alongside
+                                            sound medical oversight.</p>
                                     </div>
                                     <div class="service-detail__services">
-                                        <h3>What we offer:</h3>
+                                        <h3>Core Pillars of Care</h3>
                                         <ul class="service-detail__list">
-                                            <li>Personalized nutrition and dietary guidance</li>
-                                            <li>Herbal medicine and natural supplements</li>
-                                            <li>Lifestyle counseling and stress management</li>
-                                            <li>Detoxification and cleansing programs</li>
-                                            <li>Natural remedies for common health concerns</li>
-                                            <li>Preventive health strategies</li>
+                                            <li>Individualized hypotoxic nutrition and therapeutic meal guidance</li>
+                                            <li>Evidence-informed phytotherapy and targeted natural supplementation</li>
+                                            <li>Daily rhythm, sleep hygiene, and stress-resilience counseling</li>
+                                            <li>Gentle seasonal cleansing and organ-supportive detoxification</li>
+                                            <li>Natural, non-aggressive support for recurring functional complaints</li>
+                                            <li>Long-term preventive strategies rooted in everyday habits</li>
                                         </ul>
                                     </div>
                                     <div class="service-detail__approach">
-                                        <h3>Why Choose Naturopathy?</h3>
-                                        <p>Naturopathy offers a gentle, natural approach to health that works with your
-                                            body's inherent healing abilities. Unlike conventional medicine that often
-                                            focuses on symptom suppression, naturopathy addresses the root causes of
-                                            health issues and promotes long-term wellness through natural methods. This
-                                            approach empowers you to take an active role in your health journey while
-                                            respecting your body's natural rhythms and healing processes.</p>
+                                        <h3>Respecting Your Natural Rhythm</h3>
+                                        <p>Naturopathy invites you to move from passive recipient to informed steward of your
+                                            own vitality. By lightening toxic load, calming low-grade inflammation, and
+                                            nourishing depleted systems, it supports enduring resilience rather than fleeting
+                                            relief.</p>
                                     </div>
                                     <p class="service-detail__cta-text">
-                                        Experience the power of natural healing and rediscover your body's innate
-                                        ability to thrive.
+                                        Discover how thoughtful nourishment and natural remedies can gently reawaken your
+                                        body’s capacity to thrive.
                                     </p>
+                                    {{ serviceFooterActions(3) }}
                                 </div>
                             </div>
                         </article>
 
-                        <!-- Hijamah -->
-                        <article class="service-detail" id="{{ site.serviceAnchors[locale][4] }}">
+                        <!-- 05 Hijamah -->
+                        <article class="service-detail" id="{{ site.serviceAnchors[locale][4] }}" data-category="{{ mediaList[4].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][4] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    <h2 class="service-detail__title">Hijamah</h2>
-                                    <p class="service-detail__subtitle">Discover the benefits of hijamah</p>
+                                    {{ serviceMeta(4) }}
+                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][4] }}">Hijamah</h2>
+                                    <p class="service-detail__subtitle">An ancestral purifying art, practiced with medical rigor.</p>
                                 </div>
                                 <div class="service-detail__body">
                                     <p class="service-detail__description">
-                                        A traditional therapeutic method recognized for its purifying and revitalizing
-                                        virtues. Hijamah, also known as cupping therapy, is an ancient healing practice
-                                        that has been used for centuries to promote health and wellness through natural
-                                        detoxification and blood circulation enhancement.
+                                        Revered for centuries across Mediterranean and Islamic healing traditions, hijamah
+                                        (therapeutic cupping) is valued for relieving stagnation, easing deep muscular tension,
+                                        and gently awakening circulation and renewal.
                                     </p>
                                     <div class="service-detail__mission">
-                                        <h3>Our Hijamah Approach</h3>
-                                        <p>We practice hijamah according to rigorous medical standards and traditional
-                                            wisdom, ensuring both safety and effectiveness. Our approach combines the
-                                            time-tested benefits of this ancient therapy with modern hygiene and medical
-                                            protocols.</p>
+                                        <h3>Tradition Held to Clinical Standards</h3>
+                                        <p>At Family Clinic, hijamah is never improvised. Every session is preceded by a medical
+                                            assessment and performed in a calm clinical setting using sterile, single-use
+                                            instruments and strict hygiene protocols, honoring ancient wisdom with modern
+                                            medical safety.</p>
                                     </div>
                                     <div class="service-detail__services">
-                                        <h3>Benefits of Hijamah Therapy:</h3>
+                                        <h3>Recognized Therapeutic Benefits</h3>
                                         <ul class="service-detail__list">
-                                            <li>Stimulate blood circulation and improve oxygen flow</li>
-                                            <li>Relieve muscle and joint pain and tension</li>
-                                            <li>Strengthen immunity naturally and boost energy</li>
-                                            <li>Eliminate toxins and purify the blood</li>
-                                            <li>Reduce inflammation and promote healing</li>
-                                            <li>Improve skin health and complexion</li>
-                                            <li>Enhance mental clarity and reduce stress</li>
-                                            <li>Support digestive health and metabolism</li>
+                                            <li>Encourages healthy microcirculation and tissue oxygenation</li>
+                                            <li>Eases deep muscular tightness, back strain, and joint stiffness</li>
+                                            <li>Supports natural immune readiness and renewed vitality</li>
+                                            <li>Assists the body’s natural elimination of metabolic congestion</li>
+                                            <li>Helps calm localized inflammation and discomfort</li>
+                                            <li>Contributes to clearer, more revitalized skin</li>
+                                            <li>Promotes mental lightness and relief from accumulated tension</li>
+                                            <li>Supports digestive comfort and balanced metabolic tone</li>
                                         </ul>
                                     </div>
                                     <div class="service-detail__approach">
-                                        <h3>Why Choose Hijamah?</h3>
-                                        <p>Hijamah offers a natural, non-invasive approach to health that works with
-                                            your body's own healing mechanisms. This traditional therapy can complement
-                                            modern medical treatments and provide relief for various health conditions
-                                            while promoting overall wellness and vitality.</p>
+                                        <h3>A Thoughtful Complement to Modern Care</h3>
+                                        <p>Practiced under a physician’s supervision, hijamah works gently alongside conventional
+                                            and nutritional care, respecting contraindications, tailoring placement to your
+                                            constitution, and offering calm physical release.</p>
                                     </div>
                                     <p class="service-detail__cta-text">
-                                        Experience the ancient wisdom of hijamah and rediscover your natural vitality
-                                        and inner balance.
+                                        Experience time-honored hijamah in the safety, cleanliness, and serenity of a medical
+                                        clinic.
                                     </p>
+                                    {{ serviceFooterActions(4) }}
                                 </div>
                             </div>
                         </article>
 
-                        <!-- Physiotherapy -->
-                        <article class="service-detail" id="{{ site.serviceAnchors[locale][5] }}">
+                        <!-- 06 Physiotherapy -->
+                        <article class="service-detail" id="{{ site.serviceAnchors[locale][5] }}" data-category="{{ mediaList[5].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][5] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    <h2 class="service-detail__title">Physiotherapy</h2>
-                                    <p class="service-detail__subtitle">Relieve your pain, improve your mobility.</p>
+                                    {{ serviceMeta(5) }}
+                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][5] }}">Physiotherapy</h2>
+                                    <p class="service-detail__subtitle">Easing pain, restoring grace and freedom of movement.</p>
                                 </div>
                                 <div class="service-detail__body">
                                     <p class="service-detail__description">
-                                        Find daily comfort through our physiotherapy service. Our comprehensive approach
-                                        to physical rehabilitation helps you recover from injuries, manage chronic
-                                        conditions, and maintain optimal physical function through evidence-based
-                                        therapeutic techniques.
+                                        Pain quietly narrows the boundaries of daily life. Our physiotherapy care helps you
+                                        reclaim ease of movement, guiding recovery after surgery or injury, soothing chronic
+                                        musculoskeletal strain, and protecting mobility through every decade.
                                     </p>
                                     <div class="service-detail__mission">
-                                        <h3>Our Physiotherapy Approach</h3>
-                                        <p>We combine traditional physiotherapy techniques with modern rehabilitation
-                                            methods to provide personalized treatment plans that address your specific
-                                            needs. Our goal is to help you achieve pain relief, restore function, and
-                                            prevent future injuries through targeted therapeutic interventions.</p>
+                                        <h3>Our Rehabilitation Approach</h3>
+                                        <p>No two bodies carry strain in quite the same way. We blend skilled manual therapy with
+                                            evidence-based rehabilitation tailored to your posture, daily demands, and pace of
+                                            healing, aiming not only to quiet pain today, but to fortify you against its return.</p>
                                     </div>
                                     <div class="service-detail__services">
-                                        <h3>Comprehensive Physiotherapy Services:</h3>
+                                        <h3>Physiotherapy &amp; Rehabilitation Care</h3>
                                         <ul class="service-detail__list">
-                                            <li>Pain management and relief from chronic conditions</li>
-                                            <li>Post-surgery rehabilitation and recovery</li>
-                                            <li>Sports injury treatment and prevention</li>
-                                            <li>Muscle strengthening and flexibility training</li>
-                                            <li>Joint mobility and range of motion improvement</li>
-                                            <li>Posture correction and ergonomic assessment</li>
-                                            <li>Neurological rehabilitation and stroke recovery</li>
-                                            <li>Geriatric physiotherapy and fall prevention</li>
-                                            <li>Work-related injury rehabilitation</li>
-                                            <li>Preventive care and wellness programs</li>
+                                            <li>Targeted pain relief and management of chronic joint or spine discomfort</li>
+                                            <li>Structured post-surgical rehabilitation and functional recovery</li>
+                                            <li>Sports injury rehabilitation and return-to-activity conditioning</li>
+                                            <li>Progressive muscle strengthening and gentle flexibility training</li>
+                                            <li>Joint mobilization and restoration of full range of motion</li>
+                                            <li>Postural realignment and everyday ergonomic guidance</li>
+                                            <li>Neurological rehabilitation and post-stroke motor recovery</li>
+                                            <li>Geriatric physiotherapy for balance, confidence, and fall prevention</li>
+                                            <li>Recovery from work-related and repetitive-strain injuries</li>
+                                            <li>Preventive movement coaching for long-term physical ease</li>
                                         </ul>
                                     </div>
                                     <div class="service-detail__approach">
-                                        <h3>Why Choose Physiotherapy?</h3>
-                                        <p>Physiotherapy offers a non-invasive, drug-free approach to pain relief and
-                                            functional improvement. Our treatments are designed to address the root
-                                            cause of your physical issues, promote natural healing, and provide you with
-                                            the tools and knowledge to maintain your health and prevent future problems.
-                                        </p>
+                                        <h3>Healing Through Guided Movement</h3>
+                                        <p>Drug-free and deeply practical, physiotherapy addresses the mechanical root of
+                                            discomfort while teaching you simple daily movements and postural habits, giving
+                                            you lasting autonomy over your comfort and strength.</p>
                                     </div>
                                     <p class="service-detail__cta-text">
-                                        Take the first step toward pain-free living and improved physical function with
-                                        our expert physiotherapy care.
+                                        Reclaim steady, comfortable movement with attentive rehabilitation tailored to your body.
                                     </p>
+                                    {{ serviceFooterActions(5) }}
                                 </div>
                             </div>
                         </article>
 
-                        <!-- Dermatology & Integrative Surgery -->
-                        <article class="service-detail" id="{{ site.serviceAnchors[locale][6] }}">
+                        <!-- 07 Dermatology & Integrative Surgery -->
+                        <article class="service-detail" id="{{ site.serviceAnchors[locale][6] }}" data-category="{{ mediaList[6].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][6] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    <h2 class="service-detail__title">Dermatology & Integrative Surgery</h2>
-                                    <p class="service-detail__subtitle">For radiant skin, naturally.</p>
+                                    {{ serviceMeta(6) }}
+                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][6] }}">Dermatology &amp; Integrative Surgery</h2>
+                                    <p class="service-detail__subtitle">Listening to what the skin reveals, from the inside out.</p>
                                 </div>
                                 <div class="service-detail__body">
                                     <p class="service-detail__description">
-                                        At Family Clinic, we combine classical dermatological care with naturopathy for
-                                        healthy skin,
-                                        treated in depth and respected in its natural balance. Our integrative approach
-                                        addresses both the medical and holistic aspects of skin health, ensuring
-                                        comprehensive care for all your dermatological needs.
+                                        The skin is more than a surface; it is a living mirror of internal balance, immunity,
+                                        and nourishment. At Family Clinic, we unite classical dermatological care and targeted
+                                        minor surgery with naturopathic insight so your skin is healed deeply and gently.
                                     </p>
                                     <div class="service-detail__mission">
-                                        <h3>Our Integrative Dermatology Approach</h3>
-                                        <p>We believe in treating skin conditions from both medical and holistic
-                                            perspectives, addressing not just the symptoms but also the underlying
-                                            causes. Our approach combines advanced dermatological techniques with
-                                            natural healing methods to provide comprehensive skin care solutions.</p>
+                                        <h3>Our Integrative Dermatological Approach</h3>
+                                        <p>Treating a rash or flare solely at the surface often invites it back. We pair accurate
+                                            dermatological diagnosis and safe clinical procedures with nutritional and terrain
+                                            support, calming visible lesions while tending to the inflammatory roots beneath.</p>
                                     </div>
                                     <div class="service-detail__services">
-                                        <h3>Comprehensive Dermatological Services:</h3>
+                                        <h3>Dermatological &amp; Minor Surgical Care</h3>
                                         <ul class="service-detail__list">
-                                            <li>Treatment of acne, eczema, psoriasis, and other skin conditions</li>
-                                            <li>Scar treatment and skin rejuvenation therapies</li>
-                                            <li>Anti-aging treatments and preventive skin care</li>
-                                            <li>Skin cancer screening and early detection</li>
-                                            <li>Cosmetic dermatology and aesthetic procedures</li>
-                                            <li>Natural and integrative skin care solutions</li>
-                                            <li>Targeted dermatological surgery and procedures</li>
-                                            <li>Skin health education and preventive care</li>
-                                            <li>Hair and scalp condition treatment</li>
-                                            <li>Nail health and fungal infection treatment</li>
+                                            <li>Care for acne, eczema, psoriasis, and chronic inflammatory skin conditions</li>
+                                            <li>Scar management and gentle skin-renewal therapies</li>
+                                            <li>Preventive skin care and healthy aging support</li>
+                                            <li>Vigilant skin screening and early detection of suspicious lesions</li>
+                                            <li>Measured cosmetic dermatology and restorative aesthetic care</li>
+                                            <li>Natural, barrier-respecting integrative dermatological protocols</li>
+                                            <li>Targeted minor dermatological surgery performed under strict asepsis</li>
+                                            <li>Practical skin-health education and trigger identification</li>
+                                            <li>Diagnosis and care for scalp and hair conditions</li>
+                                            <li>Nail care and treatment of stubborn fungal infections</li>
                                         </ul>
                                     </div>
                                     <div class="service-detail__approach">
-                                        <h3>Why Choose Integrative Dermatology?</h3>
-                                        <p>Our integrative approach offers the best of both worlds - advanced medical
-                                            dermatology combined with natural healing methods. This comprehensive
-                                            approach ensures that we address the root causes of skin issues while
-                                            providing effective treatments that promote long-term skin health and
-                                            natural beauty.</p>
+                                        <h3>Depth Alongside Precision</h3>
+                                        <p>By marrying clinical dermatology with natural internal care, we aim for results that
+                                            endure, restoring clarity, comfort, and the quiet radiance of genuinely healthy skin.</p>
                                     </div>
                                     <p class="service-detail__cta-text">
-                                        Experience the perfect blend of medical expertise and natural care for healthy,
-                                        radiant skin that reflects your inner wellness.
+                                        Care for your skin with clinical precision and gentle, inside-out respect for its
+                                        natural balance.
                                     </p>
+                                    {{ serviceFooterActions(6) }}
                                 </div>
                             </div>
                         </article>
 
-                        <!-- Judiciary Medical Expertise -->
-                        <article class="service-detail" id="{{ site.serviceAnchors[locale][7] }}">
+                        <!-- 08 Judiciary Medical Expertise -->
+                        <article class="service-detail" id="{{ site.serviceAnchors[locale][7] }}" data-category="{{ mediaList[7].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][7] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    <h2 class="service-detail__title">Judiciary Medical Expertise</h2>
-                                    <p class="service-detail__subtitle">Expert medical testimony for legal proceedings.
-                                    </p>
+                                    {{ serviceMeta(7) }}
+                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][7] }}">Judiciary Medical Expertise</h2>
+                                    <p class="service-detail__subtitle">Independent clinical clarity in service of justice.</p>
                                 </div>
                                 <div class="service-detail__body">
                                     <p class="service-detail__description">
-                                        Our judiciary medical expertise service provides professional medical evaluation
-                                        and testimony for legal and judicial proceedings. We offer comprehensive medical
-                                        assessments, expert witness services, and detailed medical reports that meet the
-                                        highest standards of legal and medical accuracy.
+                                        Legal proceedings demand medical facts rendered with scrupulous impartiality and
+                                        unmistakable clarity. Our judiciary medical expertise provides rigorous examinations,
+                                        detailed medico-legal reports, and authoritative testimony grounded in over forty years
+                                        of clinical service.
                                     </p>
                                     <div class="service-detail__mission">
-                                        <h3>Our Expert Medical Approach</h3>
-                                        <p>We provide objective, thorough, and scientifically sound medical expertise
-                                            for legal cases. Our experienced medical professionals combine clinical
-                                            knowledge with forensic medicine principles to deliver clear, evidence-based
-                                            opinions that can withstand legal scrutiny.</p>
+                                        <h3>Objectivity &amp; Forensic Discipline</h3>
+                                        <p>Every dossier is examined with patience, independence, and methodical care. Drawing
+                                            upon broad clinical knowledge and forensic medicine standards, we translate complex
+                                            medical realities into lucid, evidence-based findings built to withstand exacting
+                                            legal scrutiny.</p>
                                     </div>
                                     <div class="service-detail__services">
-                                        <h3>Comprehensive Legal Medical Services:</h3>
+                                        <h3>Medico-Legal &amp; Forensic Services</h3>
                                         <ul class="service-detail__list">
-                                            <li>Medical expert witness testimony for court cases</li>
-                                            <li>Comprehensive medical reports for legal proceedings</li>
-                                            <li>Personal injury and medical malpractice evaluations</li>
-                                            <li>Workers' compensation medical assessments</li>
-                                            <li>Disability and insurance claim evaluations</li>
-                                            <li>Forensic medical examinations and documentation</li>
-                                            <li>Review and analysis of medical records</li>
+                                            <li>Independent medical expert testimony for judicial proceedings</li>
+                                            <li>Structured, comprehensive medico-legal evaluation reports</li>
+                                            <li>Personal injury and medical liability assessments</li>
+                                            <li>Occupational injury and workplace compensation evaluations</li>
+                                            <li>Disability assessment and insurance claim expertise</li>
+                                            <li>Forensic clinical examinations and rigorous documentation</li>
+                                            <li>Thorough review and critical synthesis of medical records</li>
                                             <li>Independent medical examinations (IME)</li>
-                                            <li>Medical causation and prognosis assessments</li>
-                                            <li>Pre-trial consultation and case preparation</li>
+                                            <li>Medical causation, consolidation, and prognosis assessments</li>
+                                            <li>Pre-trial technical consultation and dossier preparation</li>
                                         </ul>
                                     </div>
                                     <div class="service-detail__approach">
-                                        <h3>Why Choose Our Judiciary Medical Expertise?</h3>
-                                        <p>Our team brings decades of combined medical and forensic experience to every
-                                            case. We understand the critical importance of clear, objective medical
-                                            testimony in legal proceedings and provide comprehensive evaluations that
-                                            attorneys and courts can rely upon for accurate medical insights.</p>
+                                        <h3>Credibility Built Over Four Decades</h3>
+                                        <p>Attorneys, insurers, families, and courts rely on expertise that is neither hurried
+                                            nor partisan. Decades of national and international clinical responsibility ensure
+                                            reports marked by rigor, fairness, and clarity.</p>
                                     </div>
                                     <p class="service-detail__cta-text">
-                                        Trust our experienced medical professionals to provide the expert testimony and
-                                        documentation your legal case requires.
+                                        Contact our clinic to discuss your medico-legal evaluation or expert documentation
+                                        requirements in confidence.
                                     </p>
+                                    {{ serviceFooterActions(7) }}
                                 </div>
                             </div>
                         </article>
 
-                        <!-- Weight Loss -->
-                        <article class="service-detail" id="{{ site.serviceAnchors[locale][8] }}">
+                        <!-- 09 Weight Loss -->
+                        <article class="service-detail" id="{{ site.serviceAnchors[locale][8] }}" data-category="{{ mediaList[8].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][8] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    <h2 class="service-detail__title">Weight Loss</h2>
-                                    <p class="service-detail__subtitle">Sustainable weight management for a healthier
-                                        life.</p>
+                                    {{ serviceMeta(8) }}
+                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][8] }}">Weight Loss</h2>
+                                    <p class="service-detail__subtitle">Lasting metabolic harmony, without deprivation or quick fixes.</p>
                                 </div>
                                 <div class="service-detail__body">
                                     <p class="service-detail__description">
-                                        Our comprehensive weight loss programs combine medical expertise with
-                                        personalized
-                                        nutrition guidance and lifestyle coaching. We focus on sustainable, long-term
-                                        weight management solutions that address the root causes of weight issues and
-                                        promote overall health and wellness.
+                                        Sustainable weight loss is rarely a question of willpower alone; it is a dialogue with
+                                        metabolism, inflammation, hormones, and daily habits. Our medically guided programs
+                                        replace punishing diets with therapeutic nutrition and compassionate accompaniment.
                                     </p>
                                     <div class="service-detail__mission">
-                                        <h3>Our Holistic Weight Management Approach</h3>
-                                        <p>We believe that successful weight loss goes beyond just dieting - it requires
-                                            a comprehensive approach that addresses medical, nutritional, psychological,
-                                            and lifestyle factors. Our programs are designed to help you achieve and
-                                            maintain a healthy weight while improving your overall quality of life.</p>
+                                        <h3>A Medical &amp; Nutritional Path to Balance</h3>
+                                        <p>We begin by understanding why your body holds onto weight, examining metabolic
+                                            markers, hormonal balance, eating rhythms, and emotional stressors. From there, we
+                                            shape a nourishing, realistic plan that restores energy and steadies weight for the
+                                            long term.</p>
                                     </div>
                                     <div class="service-detail__services">
-                                        <h3>Comprehensive Weight Loss Services:</h3>
+                                        <h3>What Our Medically Guided Program Includes</h3>
                                         <ul class="service-detail__list">
-                                            <li>Medical evaluation and weight-related health assessment</li>
-                                            <li>Personalized nutrition planning and meal guidance</li>
-                                            <li>Metabolic testing and body composition analysis</li>
-                                            <li>Exercise prescription and physical activity planning</li>
-                                            <li>Behavioral therapy and lifestyle modification counseling</li>
-                                            <li>Weight loss medication management when appropriate</li>
-                                            <li>Regular progress monitoring and adjustment of plans</li>
-                                            <li>Group support programs and educational workshops</li>
-                                            <li>Maintenance programs for long-term success</li>
-                                            <li>Hormone optimization and thyroid function evaluation</li>
+                                            <li>Thorough medical evaluation of weight-related metabolic health</li>
+                                            <li>Personalized hypotoxic nutrition planning and practical meal guidance</li>
+                                            <li>Metabolic assessment and body composition tracking</li>
+                                            <li>Gentle, realistic physical activity and movement planning</li>
+                                            <li>Behavioral coaching for lasting, peaceful eating habits</li>
+                                            <li>Thoughtful medical oversight and pharmacotherapy only when clinically warranted</li>
+                                            <li>Regular check-ins to observe progress and adapt your plan</li>
+                                            <li>Patient education grounded in clear nutritional science</li>
+                                            <li>Long-term stabilization guidance to protect your results</li>
+                                            <li>Thyroid and hormonal evaluation when underlying imbalance is suspected</li>
                                         </ul>
                                     </div>
                                     <div class="service-detail__approach">
-                                        <h3>Why Choose Our Weight Loss Programs?</h3>
-                                        <p>Unlike quick-fix diets that often fail, our medically supervised weight loss
-                                            programs are designed for sustainable results. We address the underlying
-                                            medical and lifestyle factors that contribute to weight issues, providing
-                                            you with the tools, knowledge, and support needed to achieve lasting weight
-                                            loss and improved health.</p>
+                                        <h3>Built to Endure</h3>
+                                        <p>Crash diets exhaust the body and almost always return what they took. By addressing
+                                            inflammation, blood-sugar rhythm, and root medical factors under a physician’s
+                                            steady eye, weight release becomes calmer, healthier, and genuinely sustainable.</p>
                                     </div>
                                     <p class="service-detail__cta-text">
-                                        Start your journey to a healthier weight with our comprehensive, medically
-                                        supervised weight loss programs designed for lasting success.
+                                        Step away from exhausting cycles and rediscover a lighter, steadier rhythm of health
+                                        with medical guidance.
                                     </p>
+                                    {{ serviceFooterActions(8) }}
                                 </div>
                             </div>
                         </article>
@@ -515,4 +551,3 @@ description: "Discover our comprehensive healthcare services including family me
                 </section>
             </div>
         </div>
-

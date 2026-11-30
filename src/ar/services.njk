@@ -6,471 +6,529 @@ permalink: /ar/services.html
 activeNav: services
 indexable: true
 stylesheets: [styles.css, services.css, localization.css]
-scripts: [script.js, services.js, localization.js]
-title: "خدماتنا - عيادة الأسرة | خدمات الرعاية الصحية الشاملة"
-description: "اكتشف خدمات الرعاية الصحية الشاملة لدينا بما في ذلك طب الأسرة والاستشارات الشمولية والمسح الكمي والطب الطبيعي والحجامة والعلاج الطبيعي وطب الأمراض الجلدية والجراحة التكاملية."
+scripts: [script.js, localization.js, services.js]
+title: "خدماتنا | تسعة تخصصات طبية وتكاملية | عيادة الأسرة"
+description: "استكشف تخصصات عيادة الأسرة التسعة في القنيطرة: طب الأسرة، الاستشارات الشمولية، المسح الكمي، الطب الطبيعي، الحجامة، العلاج الطبيعي، طب الأمراض الجلدية والجراحة التكاملية، الخبرة الطبية القضائية، وتخسيس الوزن بإشراف طبي."
 ---
+{% set svc = clinicPages.locales[locale].services %}
+{% set mediaList = clinicPages.serviceMedia %}
+{% macro serviceMeta(idx) %}
+<div class="service-detail__meta">
+    <span class="service-detail__category">{{ svc.categoryLabels[mediaList[idx].category] }}</span>
+</div>
+{% endmacro %}
+{% macro serviceFooterActions(idx) %}
+{% set pub = svc.pubLinks[idx] %}
+<div class="service-detail__actions">
+    <a href="tel:{{ site.contact.phone }}" class="btn btn--text service-detail__link">
+        <span>{{ svc.callToInquire }}</span>
+        <span class="service-detail__phone" dir="ltr">({{ site.contact.phone }})</span>
+    </a>
+    <a href="{{ pub.url }}" class="btn btn--text service-detail__link">
+        <span>{{ pub.label }}</span>
+        <span class="service-detail__arrow" aria-hidden="true">→</span>
+    </a>
+</div>
+{% endmacro %}
 
-        <!-- Services Hero Section -->
+        <!-- Editorial Page Header -->
         <section class="services-hero">
             <div class="container">
-                <div class="services-hero__content">
-                    <p class="hero__eyebrow">خدماتنا</p>
-                    <h1 class="services-hero__title">خدماتنا الطبية</h1>
-                    <p class="services-hero__description">
-                        اكتشف مجموعة واسعة من خدمات الرعاية الصحية المصممة لتلبية احتياجات عائلتك المتنوعة.
-                        من الطب التقليدي إلى الأساليب الشمولية، نحن نقدم رعاية شخصية لتحقيق الصحة والرفاهية المثلى.
-                    </p>
+                <div class="services-hero__inner">
+                    <div class="services-hero__content">
+                        <span class="hero__eyebrow">{{ svc.eyebrow }}</span>
+                        <h1 class="services-hero__title">خدماتنا الطبية</h1>
+                        <p class="services-hero__description">
+                            تسعة تخصصات متكاملة تُمارَس تحت سقف هادئ واحد، وتجمع بين طب الأسرة الأصيل، والتقييم
+                            الطاقي الحيوي، والعلاجات الطبيعية، والخبرة الطبية القضائية، خدمةً لصحة عائلتكم وعافيتها
+                            على المدى البعيد.
+                        </p>
+                    </div>
+                    <div class="services-hero__aside">
+                        {% include "clinic-status.njk" %}
+                        <a href="tel:{{ site.contact.phone }}" class="btn btn--primary">
+                            <svg class="btn__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2.5 4.25a1.75 1.75 0 0 1 1.75-1.75h2.15c.78 0 1.47.52 1.68 1.27l.72 2.52a1.75 1.75 0 0 1-.46 1.72l-1.1 1.1a12.5 12.5 0 0 0 3.65 3.65l1.1-1.1a1.75 1.75 0 0 1 1.72-.46l2.52.72c.75.21 1.27.9 1.27 1.68v2.15a1.75 1.75 0 0 1-1.75 1.75h-.75C7.92 17.5 2.5 12.08 2.5 5v-.75Z"/>
+                            </svg>
+                            <span>{{ svc.callToInquire }}</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Services Layout with Sidebar -->
+        <!-- Underlined Category Filter Tabs -->
+        <div class="services-filter-bar">
+            <div class="container">
+                <div class="services-filter-bar__inner">
+                    <div class="services-filter__pills" role="group" aria-label="{{ svc.filterAriaLabel }}">
+                        {% for cat in svc.categories %}
+                        <button type="button"
+                            class="services-filter__btn"
+                            data-service-filter="{{ cat.id }}"
+                            aria-pressed="{% if loop.first %}true{% else %}false{% endif %}">
+                            <span>{{ cat.label }}</span><sup class="services-filter__count">{{ cat.count }}</sup>
+                        </button>
+                        {% endfor %}
+                    </div>
+                    <p class="services-filter__status" data-filter-status data-template="{{ svc.statusTemplate }}" aria-live="polite">
+                        {{ svc.statusTemplate | replace("{count}", "9") | replace("{total}", "9") }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Numbered Editorial Directory -->
         <div class="services-layout">
-            <!-- Services Sidebar Navigation -->
-            <nav class="services-nav">
+            <!-- Hairline Sticky Index -->
+            <nav class="services-nav" aria-label="{{ svc.navAriaLabel }}">
                 <div class="services-nav__container">
-                    <h3 class="services-nav__title">خدماتنا</h3>
+                    <h2 class="services-nav__title">{{ svc.indexLabel }}</h2>
                     <div class="services-nav__links">
-                        <a href="#{{ site.serviceAnchors[locale][0] }}" class="services-nav__link">طب الأسرة</a>
-                        <a href="#{{ site.serviceAnchors[locale][1] }}" class="services-nav__link">الاستشارات الشمولية</a>
-                        <a href="#{{ site.serviceAnchors[locale][2] }}" class="services-nav__link">المسح الكمي</a>
-                        <a href="#{{ site.serviceAnchors[locale][3] }}" class="services-nav__link">الطب الطبيعي</a>
-                        <a href="#{{ site.serviceAnchors[locale][4] }}" class="services-nav__link">الحجامة</a>
-                        <a href="#{{ site.serviceAnchors[locale][5] }}" class="services-nav__link">العلاج الطبيعي</a>
-                        <a href="#{{ site.serviceAnchors[locale][6] }}" class="services-nav__link">طب الأمراض الجلدية والجراحة التكاملية</a>
-                        <a href="#{{ site.serviceAnchors[locale][7] }}" class="services-nav__link">الخبرة الطبية القضائية</a>
-                        <a href="#{{ site.serviceAnchors[locale][8] }}" class="services-nav__link">تخسيس الوزن</a>
+                        <a href="#{{ site.serviceAnchors[locale][0] }}" class="services-nav__link" data-category="{{ mediaList[0].category }}"><span>طب الأسرة</span></a>
+                        <a href="#{{ site.serviceAnchors[locale][1] }}" class="services-nav__link" data-category="{{ mediaList[1].category }}"><span>الاستشارات الشمولية</span></a>
+                        <a href="#{{ site.serviceAnchors[locale][2] }}" class="services-nav__link" data-category="{{ mediaList[2].category }}"><span>المسح الكمي</span></a>
+                        <a href="#{{ site.serviceAnchors[locale][3] }}" class="services-nav__link" data-category="{{ mediaList[3].category }}"><span>الطب الطبيعي</span></a>
+                        <a href="#{{ site.serviceAnchors[locale][4] }}" class="services-nav__link" data-category="{{ mediaList[4].category }}"><span>الحجامة</span></a>
+                        <a href="#{{ site.serviceAnchors[locale][5] }}" class="services-nav__link" data-category="{{ mediaList[5].category }}"><span>العلاج الطبيعي</span></a>
+                        <a href="#{{ site.serviceAnchors[locale][6] }}" class="services-nav__link" data-category="{{ mediaList[6].category }}"><span>طب الأمراض الجلدية والجراحة التكاملية</span></a>
+                        <a href="#{{ site.serviceAnchors[locale][7] }}" class="services-nav__link" data-category="{{ mediaList[7].category }}"><span>الخبرة الطبية القضائية</span></a>
+                        <a href="#{{ site.serviceAnchors[locale][8] }}" class="services-nav__link" data-category="{{ mediaList[8].category }}"><span>تخسيس الوزن</span></a>
                     </div>
                 </div>
             </nav>
 
-            <!-- Services Main Content -->
+            <!-- Services Entries -->
             <div class="services-main">
                 <section class="services-grid">
-                    <div class="container">
-                        <!-- Family Medicine -->
-                        <article class="service-detail" id="{{ site.serviceAnchors[locale][0] }}">
+                    <div class="services-grid__list">
+                        <!-- 01 Family Medicine -->
+                        <article class="service-detail" id="{{ site.serviceAnchors[locale][0] }}" data-category="{{ mediaList[0].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][0] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    <h2 class="service-detail__title">طب الأسرة</h2>
-                                    <p class="service-detail__subtitle">في قلب كل عائلة، الصحة هي رابطة أساسية.</p>
+                                    {{ serviceMeta(0) }}
+                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][0] }}">طب الأسرة</h2>
+                                    <p class="service-detail__subtitle">في قلب كل بيت، الصحة رابطةٌ مشتركة.</p>
                                 </div>
                                 <div class="service-detail__body">
                                     <p class="service-detail__description">
-                                        استشارات طب الأسرة لدينا ترافقكم في كل مرحلة من مراحل الحياة مع الاستماع الواعي
-                                        والرعاية الشخصية والرؤية التكاملية للرفاهية. نحن نقدم رعاية صحية شاملة للعائلة
-                                        بأكملها، من الأطفال حديثي الولادة إلى كبار السن، مما يضمن استمرارية الرعاية
-                                        وبناء علاقات دائمة.
+                                        طب الأسرة هو حجر الأساس في عيادتنا: مرافقة طبية هادئة ووفية عبر كل فصول العمر.
+                                        من المراحل الأولى لنمو الرضيع إلى العناية الدقيقة بكبار السن، نعتني بجميع
+                                        الأجيال تحت سقف واحد، لنبني مع كل زيارة ذاكرة طبية حقيقية لأسرتكم.
                                     </p>
                                     <div class="service-detail__mission">
                                         <h3>نهجنا في طب الأسرة</h3>
-                                        <p>نحن نؤمن بمعاملة العائلة بأكملها كوحدة واحدة، مع فهم أن الصحة الفردية مترابطة
-                                            مع ديناميكيات الأسرة ونمط الحياة. نهجنا يجمع بين الخبرة الطبية التقليدية
-                                            والفلسفة الرحيمة التي تركز على الأسرة والتي تعطي الأولوية للوقاية والتعليم
-                                            والرفاهية طويلة الأمد.</p>
+                                        <p>لا يعيش الإنسان بمعزل عن مائدة بيته أو إيقاع أسرته. لذلك ننظر إلى كل مريض في
+                                            سياقه العائلي واليومي، جامعين بين أربعة عقود من الممارسة السريرية، والإنصات
+                                            المتأني، والتوجيه الوقائي الواضح، والمتابعة التي تحترم قيم بيتكم.</p>
                                     </div>
                                     <div class="service-detail__services">
-                                        <h3>خدمات الرعاية الأسرية الشاملة:</h3>
+                                        <h3>نطاق الرعاية الأسرية</h3>
                                         <ul class="service-detail__list">
-                                            <li>الرعاية الوقائية وفحوصات العافية لجميع الأعمار</li>
-                                            <li>علاج الأمراض الحادة وإدارة الأمراض المزمنة</li>
-                                            <li>رعاية الأطفال ومراقبة نمو الطفل</li>
-                                            <li>صحة المرأة ودعم الرعاية قبل الولادة</li>
-                                            <li>صحة الرجال والفحوصات الوقائية</li>
-                                            <li>صحة كبار السن والرعاية الطبية للمسنين</li>
-                                            <li>التثقيف الصحي للأسرة والاستشارة حول نمط الحياة</li>
-                                            <li>برامج التطعيم والتحصين</li>
-                                            <li>فحص الصحة النفسية والدعم</li>
-                                            <li>تنسيق الإحالات وإدارة رعاية المتخصصين</li>
+                                            <li>الفحوصات الوقائية والاطمئنان الصحي الدوري لجميع الأعمار</li>
+                                            <li>تشخيص الحالات الحادة والمتابعة المنتظمة للأمراض المزمنة</li>
+                                            <li>متابعة صحة الأطفال ومراقبة مراحل نموهم</li>
+                                            <li>صحة المرأة ومرافقة الرعاية السابقة للولادة بعناية</li>
+                                            <li>صحة الرجل والفحوصات الوقائية الملائمة لكل مرحلة عمرية</li>
+                                            <li>صحة كبار السن والرعاية الطبية الكريمة للمسنين</li>
+                                            <li>التثقيف الغذائي للأسرة والإرشاد العملي لنمط الحياة</li>
+                                            <li>متابعة جدول التلقيحات وبرامج التحصين</li>
+                                            <li>الكشف المبكر عن الإجهاد النفسي وتقديم الدعم الرحيم</li>
+                                            <li>تنسيق الإحالات ومتابعة المسار العلاجي مع الأطباء المتخصصين</li>
                                         </ul>
                                     </div>
                                     <div class="service-detail__approach">
-                                        <h3>لماذا تختار طب الأسرة؟</h3>
-                                        <p>طب الأسرة يوفر ميزة فريدة من استمرارية الرعاية عبر الأجيال. طبيب العائلة يصبح
-                                            شريكاً موثوقاً يعرف تاريخ عائلتك الصحي، ويفهم قيمكم، ويمكنه تقديم رعاية
-                                            شخصية تتطور مع احتياجات عائلتك المتغيرة مع مرور الوقت.</p>
+                                        <h3>قيمة الاستمرارية في الرعاية</h3>
+                                        <p>يمنحك طب الأسرة طبيباً لا يقرأ ملفك الورقي فحسب، بل يعرف قصتك وسياق عائلتك.
+                                            ومع تعاقب السنوات والأجيال، تثمر هذه المعرفة حكماً سريرياً أهدأ، وانتباهاً
+                                            مبكراً لأدق التغيرات، ورعايةً تتطور بطبيعتها مع تغيّر احتياجات أسرتك.</p>
                                     </div>
                                     <p class="service-detail__cta-text">
-                                        ابنوا شراكة دائمة مع مقدم رعاية صحية يعرف ويهتم حقاً بعائلتكم بأكملها.
+                                        ائتمن على صحة بيتك طبيب أسرة يصغي بعمق ويظل إلى جانبكم على امتداد مسار الحياة.
                                     </p>
+                                    {{ serviceFooterActions(0) }}
                                 </div>
                             </div>
                         </article>
 
-                        <!-- Holistic Consultations -->
-                        <article class="service-detail" id="{{ site.serviceAnchors[locale][1] }}">
+                        <!-- 02 Holistic Consultations -->
+                        <article class="service-detail" id="{{ site.serviceAnchors[locale][1] }}" data-category="{{ mediaList[1].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][1] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    <h2 class="service-detail__title">الاستشارات الشمولية</h2>
-                                    <p class="service-detail__subtitle">اعتنِ بنفسك بطريقة مختلفة.</p>
+                                    {{ serviceMeta(1) }}
+                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][1] }}">الاستشارات الشمولية</h2>
+                                    <p class="service-detail__subtitle">وقفة متأنية لرؤية المشهد الكامل لصحتك.</p>
                                 </div>
                                 <div class="service-detail__body">
                                     <p class="service-detail__description">
-                                        استكشف نهجاً شاملاً للصحة يأخذ في الاعتبار الجسم والعقل والعواطف. الاستشارات
-                                        الشمولية تدرك أن الرفاهية الحقيقية تأتي من معالجة جميع جوانب كيانك - الجسدية
-                                        والعقلية والعاطفية والروحية. كل استشارة هي لحظة استماع وفهم ودعم شخصي.
+                                        حين تطول الأعراض أو تستعصي على التفسيرات الجزئية، يكون الجسد غالباً يطلب أن
+                                        يُقرأ في شموليته. تمنحك استشاراتنا الشمولية فضاءً هادئاً نستعرض فيه كيف يتحاور
+                                        بنيانك الجسدي، وغذاؤك، وحملك النفسي، وإيقاع يومك.
                                     </p>
                                     <div class="service-detail__mission">
                                         <h3>فلسفتنا الشمولية</h3>
-                                        <p>لمساعدتك على إعادة اكتشاف رفاهيتك الطبيعية من خلال الأدوات المناسبة والنصائح
-                                            المخصصة والرؤية التكاملية للصحة. نحن نؤمن أن كل فرد فريد ويتطلب نهجاً شخصياً
-                                            يكرم رحلته الصحية الكاملة.</p>
+                                        <p>لكل إنسان تاريخه الصحي، وبنيته الحيوية، وإيقاعه الخاص في التعافي. وبدلاً من
+                                            تقديم وصفات نمطية جاهزة، نصغي بعناية ونربط المعطيات السريرية بواقع حياتك
+                                            اليومية، لنرسم خطة متدرجة وواقعية تعيد التوازن من الداخل.</p>
                                     </div>
                                     <div class="service-detail__services">
-                                        <h3>ما تشمله استشاراتنا الشمولية:</h3>
+                                        <h3>ما تشمله الاستشارة الشمولية</h3>
                                         <ul class="service-detail__list">
-                                            <li>تقييم صحي شامل وتقييم نمط الحياة</li>
-                                            <li>تحليل الربط بين العقل والجسم وإدارة الإجهاد</li>
-                                            <li>العافية العاطفية ودعم الصحة النفسية</li>
-                                            <li>خطط العافية الشخصية ووضع الأهداف</li>
-                                            <li>توازن الطاقة وتحسين الحيوية</li>
-                                            <li>العافية الروحية وتوجيه الهدف من الحياة</li>
-                                            <li>توصيات الصحة التكاملية والإحالات</li>
-                                            <li>الدعم المستمر ومراقبة التقدم</li>
+                                            <li>تقييم معمّق للتاريخ الصحي ونمط العيش اليومي</li>
+                                            <li>دراسة الترابط بين النفس والجسد وتنظيم التوتر بوسائل عملية</li>
+                                            <li>دعم التوازن العاطفي والعناية بالصحة النفسية</li>
+                                            <li>خارطة طريق صحية مخصصة بأهداف واضحة قابلة للتطبيق</li>
+                                            <li>استعادة الحيوية وإعادة توازن البنية الحيوية للجسد</li>
+                                            <li>الوقوف عند جودة الراحة والسكينة والاتزان الداخلي</li>
+                                            <li>توصيات صحية تكاملية وتوجيه متخصص عند الحاجة</li>
+                                            <li>متابعة منتظمة لرصد التقدم وتكييف الخطة على مهل</li>
                                         </ul>
                                     </div>
                                     <div class="service-detail__approach">
-                                        <h3>لماذا تختار الاستشارات الشمولية؟</h3>
-                                        <p>على عكس الأساليب الطبية التقليدية التي تركز فقط على الأعراض، تتناول
-                                            استشاراتنا الشمولية الأسباب الجذرية لاختلالات الصحة. نحن نعمل معك لإحداث
-                                            تغييرات مستدامة في نمط الحياة التي تعزز الرفاهية الدائمة وتساعدك على تحقيق
-                                            حالتك المثلى من الصحة.</p>
+                                        <h3>النظر إلى ما وراء الأعراض</h3>
+                                        <p>إسكات العرَض دون السؤال عن منشئه قلّما يجلب عافيةً دائمة. ومن خلال تتبّع
+                                            الإرهاق المزمن أو اضطرابات الهضم أو الآلام المتكررة إلى جذورها، نساعدك على
+                                            ترسيخ عادات مستدامة تهدئ الاختلال وتجدد طاقتك اليومية.</p>
                                     </div>
                                     <p class="service-detail__cta-text">
-                                        ابدأ رحلتك نحو الرفاهية الكاملة مع استشارة تكرم كيانك كاملاً.
+                                        امنح نفسك وقت استشارة هادئة لتفهم ما يحاول جسدك أن يخبرك به.
                                     </p>
+                                    {{ serviceFooterActions(1) }}
                                 </div>
                             </div>
                         </article>
 
-                        <!-- Quantum Scan -->
-                        <article class="service-detail" id="{{ site.serviceAnchors[locale][2] }}">
+                        <!-- 03 Quantum Scan -->
+                        <article class="service-detail" id="{{ site.serviceAnchors[locale][2] }}" data-category="{{ mediaList[2].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][2] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    <h2 class="service-detail__title">المسح الكمي - قراءة الطاقة الشخصية</h2>
-                                    <p class="service-detail__subtitle">الجسم يتحدث بالترددات: فلنستمع إليه.</p>
+                                    {{ serviceMeta(2) }}
+                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][2] }}">المسح الكمي - قراءة الطاقة الشخصية</h2>
+                                    <p class="service-detail__subtitle">للجسد إشارات دقيقة؛ فلنُحسن الإنصات إليها.</p>
                                 </div>
                                 <div class="service-detail__body">
                                     <p class="service-detail__description">
-                                        استكشف صحتك بطريقة مختلفة من خلال المسح الكمي. تقنية طاقة حيوية متقدمة تحلل
-                                        الاختلالات الداخلية وتوجه الرعاية نحو الفعالية المثلى.
+                                        يتيح المسح الكمي قراءةً طاقية حيوية لطيفة وغير مؤلمة، تُسهم في استكشاف الميول
+                                        الوظيفية ومواطن الإجهاد الداخلي قبل أن تتعمق، بوصفها مكمّلاً كاشفاً للفحص
+                                        السريري والتحاليل المخبرية.
                                     </p>
                                     <div class="service-detail__mission">
-                                        <h3>نهجنا في المسح الكمي</h3>
-                                        <p>نحن نستخدم تقنية الطاقة الحيوية المتطورة لتوفير رؤى صحية شاملة تكمل التقييمات
-                                            الطبية التقليدية. نهجنا يجمع بين تقنية المسح المتقدمة والتفسير الخبير لتحديد
-                                            الاختلالات الصحية المحتملة وتوجيه استراتيجيات العافية الشخصية.</p>
+                                        <h3>منظورنا الطبي للمسح الكمي</h3>
+                                        <p>لا تكتسب التقنية قيمتها الحقيقية إلا بين يدي طبيب متمرّس. في عيادة الأسرة،
+                                            يقرأ الطبيب كل تقييم طاقي حيوي في ضوء تاريخك السريري الكامل، مما يساعد على
+                                            ترتيب أولويات التغذية والرعاية الوقائية ببصيرة واضحة بعيداً عن التخمين.</p>
                                     </div>
                                     <div class="service-detail__scan-reveals">
-                                        <h3>ما يكشفه المسح:</h3>
+                                        <h3>ما تضيئه هذه القراءة</h3>
                                         <ul class="service-detail__list">
-                                            <li>الحالة الطاقية العامة للجسم</li>
-                                            <li>النقص الوظيفي أو الغذائي</li>
-                                            <li>مناطق الضغط أو الالتهاب</li>
-                                            <li>الاستعدادات المتعلقة بتضاريسك البيولوجية</li>
+                                            <li>مستوى الحيوية الطاقية العامة والتوازن الوظيفي للجسد</li>
+                                            <li>مؤشرات النقص الغذائي الدقيق أو القصور الوظيفي المبكر</li>
+                                            <li>مواطن الإجهاد التأكسدي أو الإرهاق العضوي الموضعي</li>
+                                            <li>الاستعدادات الفردية المرتبطة ببنيتك الحيوية</li>
                                         </ul>
                                     </div>
                                     <div class="service-detail__approach">
-                                        <h3>لماذا تختار المسح الكمي؟</h3>
-                                        <p>المسح الكمي يوفر نهجاً ثورياً لتقييم الصحة يتجاوز الطرق التشخيصية التقليدية.
-                                            هذه التقنية المتقدمة توفر رؤى حول أنماط جسمك الطاقية، مما يساعد في تحديد
-                                            الاختلالات قبل أن تظهر كأعراض جسدية. إنه نهج استباقي للصحة يمكّنك من اتخاذ
-                                            قرارات مدروسة حول رحلة عافيتك.</p>
+                                        <h3>رؤية استباقية في خدمة الوقاية</h3>
+                                        <p>بفضل تسليط الضوء مبكراً على مواطن الهشاشة، قبل أن تتحول إلى أعراض واضحة
+                                            تفرض تدخلاً علاجياً، يمدّك هذا الفحص غير الجراحي، مع طبيبك، بمعالم أدق
+                                            لتوجيه التغذية الوقائية والراحة والمتابعة الشخصية.</p>
                                     </div>
                                     <p class="service-detail__cta-text">
-                                        احجز تقييم المسح الكمي الخاص بك وادخل بُعداً جديداً من الرعاية.
+                                        اتصل بمكتب الاستقبال لتحديد جلسة المسح الكمي والحصول على خريطة أوضح لصحتك
+                                        الوقائية.
                                     </p>
+                                    {{ serviceFooterActions(2) }}
                                 </div>
                             </div>
                         </article>
 
-                        <!-- Naturopathy -->
-                        <article class="service-detail" id="{{ site.serviceAnchors[locale][3] }}">
+                        <!-- 04 Naturopathy -->
+                        <article class="service-detail" id="{{ site.serviceAnchors[locale][3] }}" data-category="{{ mediaList[3].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][3] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    <h2 class="service-detail__title">الطب الطبيعي</h2>
-                                    <p class="service-detail__subtitle">أعد اكتشاف توازنك بشكل طبيعي.</p>
+                                    {{ serviceMeta(3) }}
+                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][3] }}">الطب الطبيعي</h2>
+                                    <p class="service-detail__subtitle">العمل بانسجام مع ذكاء الجسد الفطري لاستعادة التوازن.</p>
                                 </div>
                                 <div class="service-detail__body">
                                     <p class="service-detail__description">
-                                        أعط جسمك ما يستحقه: نهج يغذي ويشفي وينشط. الطب الطبيعي هو نهج شمولي للصحة يؤكد
-                                        على قدرة الجسم الطبيعية على شفاء نفسه.
+                                        حين يُمنح الجسد غذاءً سليماً وشروطاً ملائمة، يملك قدرةً مدهشة على الترميم
+                                        واستعادة الاتزان. يستند الطب الطبيعي في عيادتنا إلى التغذية منخفضة السمية،
+                                        والعلاج بالنباتات الطبية، وتنظيم إيقاع الحياة لدعم هذه القوة الكامنة.
                                     </p>
                                     <div class="service-detail__mission">
                                         <h3>نهجنا في الطب الطبيعي</h3>
-                                        <p>نحن نجمع بين حكمة الشفاء التقليدية والفهم العلمي الحديث لدعم عمليات الشفاء
-                                            الطبيعية لجسمك وتعزيز الرفاهية المثلى.</p>
+                                        <p>يرتكز نهجنا على الجمع بين حكمة العلاجات الطبيعية وخبرة الدكتور سعيد العلوي
+                                            السريرية، دون أي تعارض بين الطبيعة والعلم؛ بل نجعل من الغذاء والأعشاب ونمط
+                                            العيش حلفاءَ مدروسين تحت إشراف طبي واعٍ وموثوق.</p>
                                     </div>
                                     <div class="service-detail__services">
-                                        <h3>ما نقدمه:</h3>
+                                        <h3>ركائز العناية الطبيعية</h3>
                                         <ul class="service-detail__list">
-                                            <li>التغذية الشخصية والإرشاد الغذائي</li>
-                                            <li>الطب العشبي والمكملات الطبيعية</li>
-                                            <li>استشارة نمط الحياة وإدارة الإجهاد</li>
-                                            <li>برامج التخلص من السموم والتطهير</li>
-                                            <li>العلاجات الطبيعية للمشاكل الصحية الشائعة</li>
-                                            <li>استراتيجيات الصحة الوقائية</li>
+                                            <li>تغذية منخفضة السمية مفصّلة على حالتك وإرشاد عملي للوجبات العلاجية</li>
+                                            <li>علاج مدروس بالنباتات الطبية ومكملات طبيعية موجهة</li>
+                                            <li>تنظيم النوم وإدارة التوتر وإعادة ضبط الإيقاع اليومي</li>
+                                            <li>برامج لطيفة لتنقية الجسم ودعم الأعضاء المسؤولة عن الإطراح</li>
+                                            <li>مرافقة طبيعية لطيفة للاضطرابات الوظيفية المتكررة</li>
+                                            <li>استراتيجيات وقائية طويلة الأمد متجذّرة في العادات اليومية</li>
                                         </ul>
                                     </div>
                                     <div class="service-detail__approach">
-                                        <h3>لماذا تختار الطب الطبيعي؟</h3>
-                                        <p>الطب الطبيعي يوفر نهجاً لطيفاً وطبيعياً للصحة يعمل مع قدرات جسمك الشافية
-                                            الكامنة. على عكس الطب التقليدي الذي غالباً ما يركز على قمع الأعراض، يتناول
-                                            الطب الطبيعي الأسباب الجذرية للمشاكل الصحية ويعزز الرفاهية طويلة الأمد من
-                                            خلال الطرق الطبيعية. هذا النهج يمكّنك من أخذ دور نشط في رحلة صحتك مع احترام
-                                            إيقاعات جسمك الطبيعية وعمليات الشفاء.</p>
+                                        <h3>احترام إيقاع جسدك الطبيعي</h3>
+                                        <p>يدعوك الطب الطبيعي للانتقال من موقع المتلقي إلى شريك واعٍ في صون حيويتك.
+                                            فبتخفيف العبء السمي، وتهدئة الالتهاب الصامت، وتغذية الأنسجة المرهقة، يبني
+                                            مناعةً وعافيةً متجذرة لا تسكيناً عابراً.</p>
                                     </div>
                                     <p class="service-detail__cta-text">
-                                        اختبر قوة الشفاء الطبيعي وأعد اكتشاف قدرة جسمك الفطرية على الازدهار.
+                                        اكتشف كيف يمكن للتغذية الحكيمة والوسائل الطبيعية المتزنة أن توقظ قدرة جسدك على
+                                        التجدد والعافية.
                                     </p>
+                                    {{ serviceFooterActions(3) }}
                                 </div>
                             </div>
                         </article>
 
-
-
-
-                        <!-- Hijamah -->
-                        <article class="service-detail" id="{{ site.serviceAnchors[locale][4] }}">
+                        <!-- 05 Hijamah -->
+                        <article class="service-detail" id="{{ site.serviceAnchors[locale][4] }}" data-category="{{ mediaList[4].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][4] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    <h2 class="service-detail__title">الحجامة</h2>
-                                    <p class="service-detail__subtitle">اكتشف فوائد الحجامة</p>
+                                    {{ serviceMeta(4) }}
+                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][4] }}">الحجامة</h2>
+                                    <p class="service-detail__subtitle">فنٌّ علاجي عريق للتنقية، يُمارَس بصرامة طبية.</p>
                                 </div>
                                 <div class="service-detail__body">
                                     <p class="service-detail__description">
-                                        طريقة علاجية تقليدية معترف بها لفضائلها المطهرة والمنشطة. الحجامة، المعروفة
-                                        أيضاً بالعلاج بالكؤوس، هي ممارسة شفاء قديمة تم استخدامها لقرون لتعزيز الصحة
-                                        والرفاهية من خلال التخلص من السموم الطبيعي وتحسين الدورة الدموية.
+                                        عُرفت الحجامة عبر قرون في التراث الطبي الإسلامي والمتوسطي بفضلها في تخفيف
+                                        الاحتقان، وحلّ الشدّ العضلي العميق، وتنشيط الدورة الدموية وبعث شعور متجدد
+                                        بالخفة والنشاط.
                                     </p>
                                     <div class="service-detail__mission">
-                                        <h3>نهجنا في الحجامة</h3>
-                                        <p>نحن نمارس الحجامة وفقاً لمعايير طبية صارمة وحكمة تقليدية، مما يضمن السلامة
-                                            والفعالية. نهجنا يجمع بين الفوائد المجربة زمنياً لهذا العلاج القديم مع
-                                            بروتوكولات النظافة والطب الحديثة.</p>
+                                        <h3>الأصالة وفق أعلى المعايير السريرية</h3>
+                                        <p>لا مجال للارتجال في الحجامة داخل عيادة الأسرة. إذ تسبق كل جلسة معاينةٌ طبية،
+                                            وتُجرى في بيئة سريرية هادئة بأدوات معقّمة أحادية الاستعمال وتحت شروط تعقيم
+                                            صارمة، صوناً لحكمة عريقة في كنف السلامة الطبية الحديثة.</p>
                                     </div>
                                     <div class="service-detail__services">
-                                        <h3>فوائد علاج الحجامة:</h3>
+                                        <h3>المنافع العلاجية المعروفة</h3>
                                         <ul class="service-detail__list">
-                                            <li>تحفيز الدورة الدموية وتحسين تدفق الأكسجين</li>
-                                            <li>تخفيف آلام العضلات والمفاصل والتوتر</li>
-                                            <li>تقوية المناعة بشكل طبيعي وزيادة الطاقة</li>
-                                            <li>التخلص من السموم وتنقية الدم</li>
-                                            <li>تقليل الالتهاب وتعزيز الشفاء</li>
-                                            <li>تحسين صحة الجلد والبشرة</li>
-                                            <li>تعزيز الوضوح الذهني وتقليل التوتر</li>
-                                            <li>دعم صحة الجهاز الهضمي والتمثيل الغذائي</li>
+                                            <li>تحفيز الدورة الدموية الدقيقة وتعزيز تروية الأنسجة بالأكسجين</li>
+                                            <li>تخفيف التشنجات العضلية وآلام الظهر وتيبّس المفاصل</li>
+                                            <li>دعم جاهزية المناعة الطبيعية وتجديد الإحساس بالطاقة</li>
+                                            <li>مساعدة الجسد على التخلص من الاحتقانات الاستقلابية</li>
+                                            <li>الإسهام في تهدئة الالتهابات الموضعية والآلام</li>
+                                            <li>تعزيز صفاء البشرة ونضارتها</li>
+                                            <li>منح خفّة ذهنية وتخفيفاً للتوتر المتراكم</li>
+                                            <li>دعم راحة الجهاز الهضمي وتوازن التمثيل الغذائي</li>
                                         </ul>
                                     </div>
                                     <div class="service-detail__approach">
-                                        <h3>لماذا تختار الحجامة؟</h3>
-                                        <p>الحجامة توفر نهجاً طبيعياً وغير جراحي للصحة يعمل مع آليات الشفاء الخاصة
-                                            بجسمك. هذا العلاج التقليدي يمكن أن يكمل العلاجات الطبية الحديثة ويوفر الراحة
-                                            لحالات صحية مختلفة مع تعزيز الرفاهية العامة والحيوية.</p>
+                                        <h3>مكمّل مدروس للرعاية الطبية الحديثة</h3>
+                                        <p>حين تُمارَس الحجامة تحت إشراف طبيب، فإنها تتكامل بسلاسة مع العلاجات الطبية
+                                            والتغذية العلاجية، مع احترام موانع الاستعمال واختيار المواضع الملائمة لبنية
+                                            كل مريض.</p>
                                     </div>
                                     <p class="service-detail__cta-text">
-                                        اختبر الحكمة القديمة للحجامة وأعد اكتشاف حيويتك الطبيعية وتوازنك الداخلي.
+                                        اختبر أصالة الحجامة في أمان ونظافة وهدوء عيادة طبية متكاملة.
                                     </p>
+                                    {{ serviceFooterActions(4) }}
                                 </div>
                             </div>
                         </article>
 
-                        <!-- Physiotherapy -->
-                        <article class="service-detail" id="{{ site.serviceAnchors[locale][5] }}">
+                        <!-- 06 Physiotherapy -->
+                        <article class="service-detail" id="{{ site.serviceAnchors[locale][5] }}" data-category="{{ mediaList[5].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][5] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    <h2 class="service-detail__title">العلاج الطبيعي</h2>
-                                    <p class="service-detail__subtitle">خفف ألمك، حسّن حركتك.</p>
+                                    {{ serviceMeta(5) }}
+                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][5] }}">العلاج الطبيعي</h2>
+                                    <p class="service-detail__subtitle">تخفيف الألم، واستعادة سلاسة الحركة وحريتها.</p>
                                 </div>
                                 <div class="service-detail__body">
                                     <p class="service-detail__description">
-                                        اعثر على الراحة اليومية من خلال خدمة العلاج الطبيعي لدينا. نهجنا الشامل لإعادة
-                                        التأهيل البدني يساعدك على التعافي من الإصابات، وإدارة الحالات المزمنة، والحفاظ
-                                        على الوظيفة البدنية المثلى من خلال التقنيات العلاجية القائمة على الأدلة.
+                                        يضيّق الألم بصمت مساحة الحياة اليومية. وتساعدك خدمة العلاج الطبيعي لدينا على
+                                        استرداد راحة الحركة، سواء في التعافي بعد الجراحة أو الإصابات، أو في تهدئة
+                                        الآلام العضلية والمفصلية المزمنة، أو في صون المرونة مع تقدم العمر.
                                     </p>
                                     <div class="service-detail__mission">
-                                        <h3>نهجنا في العلاج الطبيعي</h3>
-                                        <p>نحن نجمع بين تقنيات العلاج الطبيعي التقليدية وطرق إعادة التأهيل الحديثة
-                                            لتوفير خطط علاج شخصية تتناول احتياجاتك المحددة. هدفنا هو مساعدتك على تحقيق
-                                            تخفيف الألم، واستعادة الوظيفة، ومنع الإصابات المستقبلية من خلال التدخلات
-                                            العلاجية المستهدفة.</p>
+                                        <h3>نهجنا في التأهيل الحركي</h3>
+                                        <p>لا يحمل جسدان العبء بالطريقة نفسها. لذلك نجمع بين العلاج اليدوي المتقن
+                                            وبروتوكولات التأهيل القائمة على الأدلة، مصمَّمةً وفق قوامك وطبيعة عملك
+                                            ووتيرة تعافيك، لتسكين الألم اليوم والوقاية من عودته غداً.</p>
                                     </div>
                                     <div class="service-detail__services">
-                                        <h3>خدمات العلاج الطبيعي الشاملة:</h3>
+                                        <h3>خدمات العلاج الطبيعي والتأهيل</h3>
                                         <ul class="service-detail__list">
-                                            <li>إدارة الألم والراحة من الحالات المزمنة</li>
-                                            <li>إعادة التأهيل ما بعد الجراحة والتعافي</li>
-                                            <li>علاج ومنع الإصابات الرياضية</li>
-                                            <li>تقوية العضلات وتدريب المرونة</li>
-                                            <li>تحسين حركة المفاصل ونطاق الحركة</li>
-                                            <li>تصحيح الوضعية والتقييم المريح</li>
-                                            <li>إعادة التأهيل العصبي وتعافي السكتة الدماغية</li>
-                                            <li>العلاج الطبيعي لكبار السن ومنع السقوط</li>
-                                            <li>إعادة تأهيل الإصابات المرتبطة بالعمل</li>
-                                            <li>الرعاية الوقائية وبرامج العافية</li>
+                                            <li>تخفيف آلام المفاصل والعمود الفقري المزمنة وإدارتها</li>
+                                            <li>إعادة التأهيل المنظم بعد العمليات الجراحية واستعادة الوظيفة الحركية</li>
+                                            <li>علاج الإصابات الرياضية وتأهيل العودة الآمنة للنشاط</li>
+                                            <li>التقوية العضلية المتدرجة وتمارين المرونة اللطيفة</li>
+                                            <li>تحريك المفاصل واستعادة المدى الكامل للحركة</li>
+                                            <li>تصحيح القوام وتقييم وضعيات العمل والحركة اليومية</li>
+                                            <li>التأهيل العصبي ومرافقة استعادة الحركة بعد السكتات الدماغية</li>
+                                            <li>العلاج الطبيعي لكبار السن لتعزيز التوازن والوقاية من السقوط</li>
+                                            <li>تأهيل الإصابات المهنية وآلام الإجهاد المتكرر</li>
+                                            <li>إرشاد حركي وقائي للحفاظ على راحة الجسد على المدى الطويل</li>
                                         </ul>
                                     </div>
                                     <div class="service-detail__approach">
-                                        <h3>لماذا تختار العلاج الطبيعي؟</h3>
-                                        <p>العلاج الطبيعي يوفر نهجاً غير جراحي وخالي من الأدوية لتخفيف الألم والتحسين
-                                            الوظيفي. علاجاتنا مصممة لتناول السبب الجذري لمشاكلك الجسدية، وتعزيز الشفاء
-                                            الطبيعي، وتزويدك بالأدوات والمعرفة للحفاظ على صحتك ومنع المشاكل المستقبلية.
-                                        </p>
+                                        <h3>الشفاء عبر الحركة السليمة</h3>
+                                        <p>بأسلوب عملي خالٍ من الأدوية، يعالج الترويض الطبي السبب الميكانيكي للألم،
+                                            ويزوّدك بحركات يومية بسيطة وتصحيحات قوامية تمنحك استقلالية دائمة في الحفاظ
+                                            على قوتك وراحتك.</p>
                                     </div>
                                     <p class="service-detail__cta-text">
-                                        اتخذ الخطوة الأولى نحو الحياة الخالية من الألم وتحسين الوظيفة البدنية مع رعاية
-                                        العلاج الطبيعي الخبيرة لدينا.
+                                        استعد متعة الحركة السلسة والمطمئنة عبر تأهيل حركي دقيق يراعي خصوصية جسدك.
                                     </p>
+                                    {{ serviceFooterActions(5) }}
                                 </div>
                             </div>
                         </article>
 
-                        <!-- Dermatology & Integrative Surgery -->
-                        <article class="service-detail" id="{{ site.serviceAnchors[locale][6] }}">
+                        <!-- 07 Dermatology & Integrative Surgery -->
+                        <article class="service-detail" id="{{ site.serviceAnchors[locale][6] }}" data-category="{{ mediaList[6].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][6] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    <h2 class="service-detail__title">طب الأمراض الجلدية والجراحة التكاملية</h2>
-                                    <p class="service-detail__subtitle">من أجل بشرة مشرقة، بشكل طبيعي.</p>
+                                    {{ serviceMeta(6) }}
+                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][6] }}">طب الأمراض الجلدية والجراحة التكاملية</h2>
+                                    <p class="service-detail__subtitle">قراءة ما تبوح به البشرة، علاجاً من الداخل والخارج.</p>
                                 </div>
                                 <div class="service-detail__body">
                                     <p class="service-detail__description">
-                                        في عيادة الأسرة، نجمع بين الرعاية الجلدية الكلاسيكية والطب الطبيعي للحصول على
-                                        بشرة صحية، معالجة في العمق ومحترمة في توازنها الطبيعي. نهجنا التكاملي يتناول
-                                        الجوانب الطبية والشمولية لصحة الجلد، مما يضمن رعاية شاملة لجميع احتياجاتك
-                                        الجلدية.
+                                        ليست البشرة مجرد غلاف خارجي، بل مرآة حيّة لتوازن المناعة والهضم والغذاء. في
+                                        عيادة الأسرة نجمع بين طب الجلدية الكلاسيكي والجراحة الجلدية الصغرى الموجهة
+                                        وبصيرة الطب الطبيعي، لنعالج البشرة بعمق ونصون توازنها الفطري.
                                     </p>
                                     <div class="service-detail__mission">
-                                        <h3>نهجنا في طب الأمراض الجلدية والجراحة التكاملية</h3>
-                                        <p>نحن نؤمن بعلاج حالات الجلد من منظورين طبي وشمولي، مع تناول ليس فقط الأعراض
-                                            ولكن أيضاً الأسباب الكامنة. نهجنا يجمع بين التقنيات الجلدية المتقدمة وطرق
-                                            الشفاء الطبيعية لتوفير حلول رعاية الجلد الشاملة.</p>
+                                        <h3>نهجنا في الجلدية التكاملية</h3>
+                                        <p>غالباً ما تعود الأمراض الجلدية متى اقتصر العلاج على السطح وحده. لذلك نزاوج
+                                            بين التشخيص الجلدي الدقيق والإجراءات السريرية الآمنة، وبين دعم التغذية
+                                            والبنية الداخلية، لتهدئة الآفات الظاهرة ومعالجة جذورها الالتهابية معاً.</p>
                                     </div>
                                     <div class="service-detail__services">
-                                        <h3>الخدمات الجلدية الشاملة:</h3>
+                                        <h3>العناية الجلدية والجراحة الصغرى</h3>
                                         <ul class="service-detail__list">
-                                            <li>علاج حب الشباب، والأكزيما، والصدفية، وحالات الجلد الأخرى</li>
-                                            <li>علاج الندبات وعلاجات تجديد الجلد</li>
-                                            <li>العلاجات المضادة للشيخوخة والعناية الوقائية بالبشرة</li>
-                                            <li>فحص سرطان الجلد والكشف المبكر</li>
-                                            <li>طب الأمراض الجلدية والجراحة التكاملية التجميلي والإجراءات الجمالية</li>
-                                            <li>حلول العناية بالبشرة الطبيعية والتكاملية</li>
-                                            <li>الجراحة الجلدية المستهدفة والإجراءات</li>
-                                            <li>تثقيف صحة الجلد والعناية الوقائية</li>
-                                            <li>علاج حالات الشعر وفروة الرأس</li>
-                                            <li>صحة الأظافر وعلاج العدوى الفطرية</li>
+                                            <li>علاج حبّ الشباب والأكزيما والصدفية والالتهابات الجلدية المزمنة</li>
+                                            <li>العناية بالندبات وعلاجات تجديد البشرة اللطيفة</li>
+                                            <li>العناية الوقائية بالبشرة والحفاظ على حيويتها مع التقدم في السن</li>
+                                            <li>فحص الجلد اليقظ والكشف المبكر عن الآفات المشتبه بها</li>
+                                            <li>طب الجلدية التجميلي المتزن والمحترم لحاجز البشرة</li>
+                                            <li>بروتوكولات جلدية طبيعية وتكاملية للبشرة الحساسة</li>
+                                            <li>الجراحة الجلدية الصغرى الموجهة وفق شروط تعقيم صارمة</li>
+                                            <li>تثقيف العناية بالبشرة وتحديد العوامل المثيرة للنوبات</li>
+                                            <li>تشخيص وعلاج مشكلات فروة الرأس وتساقط الشعر</li>
+                                            <li>العناية بالأظافر وعلاج الإصابات الفطرية العنيدة</li>
                                         </ul>
                                     </div>
                                     <div class="service-detail__approach">
-                                        <h3>لماذا تختار طب الأمراض الجلدية والجراحة التكاملية؟</h3>
-                                        <p>نهجنا التكاملي يوفر أفضل ما في العالمين - طب الأمراض الجلدية والجراحة
-                                            التكاملية الطبي المتقدم مدموج مع
-                                            طرق الشفاء الطبيعية. هذا النهج الشامل يضمن أننا نتناول الأسباب الجذرية
-                                            لمشاكل الجلد مع توفير علاجات فعالة تعزز صحة الجلد طويلة الأمد والجمال
-                                            الطبيعي.</p>
+                                        <h3>دقة سريرية مقترنة برعاية العمق</h3>
+                                        <p>بالتآلف بين صرامة طب الجلدية والعناية الداخلية الطبيعية، نطمح إلى نتائج
+                                            راسخة تعيد لبشرتك صفاءها وهدوءها وإشراقتها الصحية الأصيلة.</p>
                                     </div>
                                     <p class="service-detail__cta-text">
-                                        اختبر المزج المثالي بين الخبرة الطبية والرعاية الطبيعية للحصول على بشرة صحية
-                                        ومشرقة تعكس رفاهيتك الداخلية.
+                                        اعتنِ ببشرتك بدقة طبية ورعاية عميقة تحترم توازنها الطبيعي من الداخل.
                                     </p>
+                                    {{ serviceFooterActions(6) }}
                                 </div>
                             </div>
                         </article>
 
-                        <!-- Judiciary Medical Expertise -->
-                        <article class="service-detail" id="{{ site.serviceAnchors[locale][7] }}">
+                        <!-- 08 Judiciary Medical Expertise -->
+                        <article class="service-detail" id="{{ site.serviceAnchors[locale][7] }}" data-category="{{ mediaList[7].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][7] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    <h2 class="service-detail__title">الخبرة الطبية القضائية</h2>
-                                    <p class="service-detail__subtitle">شهادة طبية خبيرة للإجراءات القانونية.</p>
+                                    {{ serviceMeta(7) }}
+                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][7] }}">الخبرة الطبية القضائية</h2>
+                                    <p class="service-detail__subtitle">وضوح سريري مستقل في خدمة العدالة.</p>
                                 </div>
                                 <div class="service-detail__body">
                                     <p class="service-detail__description">
-                                        خدمة الخبرة الطبية القضائية لدينا توفر تقييماً طبياً مهنياً وشهادة للإجراءات
-                                        القانونية والقضائية. نحن نقدم تقييمات طبية شاملة، وخدمات الشاهد الخبير، وتقارير
-                                        طبية مفصلة تلبي أعلى معايير الدقة القانونية والطبية.
+                                        تتطلب المساطر القضائية معطيات طبية تُصاغ بحياد صارم ودقة لا لبس فيها. وتقدم
+                                        خدمة الخبرة الطبية القضائية لدينا فحوصات معمّقة وتقارير طبية شرعية مفصّلة
+                                        وشهادات معتمدة تستند إلى أكثر من أربعين عاماً من الممارسة الطبية.
                                     </p>
                                     <div class="service-detail__mission">
-                                        <h3>نهجنا الطبي الخبير</h3>
-                                        <p>نحن نقدم خبرة طبية موضوعية وشاملة وسليمة علمياً للقضايا القانونية. محترفونا
-                                            الطبيون ذوو الخبرة يجمعون بين المعرفة السريرية ومبادئ الطب الشرعي لتقديم
-                                            آراء واضحة وقائمة على الأدلة يمكنها تحمل التدقيق القانوني.</p>
+                                        <h3>الموضوعية والانضباط الطبي الشرعي</h3>
+                                        <p>نُقبل على كل ملف بتأنٍّ واستقلالية ومنهجية دقيقة؛ حيث نجمع بين الخبرة
+                                            السريرية الواسعة ومبادئ الطب الشرعي لنحوّل الوقائع الطبية المعقدة إلى خلاصات
+                                            واضحة ومسنودة بالأدلة، تصمد أمام أدق تدقيق قانوني.</p>
                                     </div>
                                     <div class="service-detail__services">
-                                        <h3>خدمات الطب القانوني الشاملة:</h3>
+                                        <h3>خدمات الخبرة الطبية القانونية</h3>
                                         <ul class="service-detail__list">
-                                            <li>شهادة الشاهد الطبي الخبير لقضايا المحكمة</li>
-                                            <li>تقارير طبية شاملة للإجراءات القانونية</li>
-                                            <li>تقييمات الإصابة الشخصية وسوء الممارسة الطبية</li>
-                                            <li>تقييمات طبية لتعويض العمال</li>
-                                            <li>تقييمات الإعاقة ومطالبات التأمين</li>
-                                            <li>الفحوصات الطبية الشرعية والتوثيق</li>
-                                            <li>مراجعة وتحليل السجلات الطبية</li>
-                                            <li>الفحوصات الطبية المستقلة (IME)</li>
-                                            <li>تقييمات السببية الطبية والتشخيص</li>
-                                            <li>استشارة ما قبل المحاكمة وإعداد القضية</li>
+                                            <li>الخبرة والشهادة الطبية المعتمدة أمام الهيئات القضائية</li>
+                                            <li>إعداد تقارير طبية شرعية شاملة ومهيكلة للمساطر القانونية</li>
+                                            <li>تقييم الأضرار الجسدية ودراسة ملفات المسؤولية الطبية</li>
+                                            <li>الخبرات الطبية المتعلقة بحوادث الشغل والأمراض المهنية</li>
+                                            <li>تقييم نسب العجز والإعاقة ومنازعات التأمين</li>
+                                            <li>الفحوصات السريرية الطبية الشرعية وتوثيق المعاينات بدقة</li>
+                                            <li>المراجعة النقدية والتحليلية للملفات والسجلات الطبية</li>
+                                            <li>الفحوصات الطبية المستقلة والخبرات المضادة</li>
+                                            <li>تقييم العلاقة السببية واستقرار الحالة والتكهن الطبي</li>
+                                            <li>الاستشارة التقنية التمهيدية والمساندة في إعداد الملف</li>
                                         </ul>
                                     </div>
                                     <div class="service-detail__approach">
-                                        <h3>لماذا تختار خبرتنا الطبية القضائية؟</h3>
-                                        <p>فريقنا يجلب عقوداً من الخبرة الطبية والشرعية المدمجة لكل قضية. نحن نفهم
-                                            الأهمية البالغة للشهادة الطبية الواضحة والموضوعية في الإجراءات القانونية
-                                            ونقدم تقييمات شاملة يمكن للمحامين والمحاكم الاعتماد عليها للحصول على رؤى
-                                            طبية دقيقة.</p>
+                                        <h3>مصداقية بُنيت عبر أربعة عقود</h3>
+                                        <p>يحتاج القضاء والمحامون وشركات التأمين والأسر إلى رأي طبي بعيد عن التسرّع
+                                            والتحيّز. وتكفل عقود من المسؤولية السريرية الوطنية والدولية تقاريرَ تتسم
+                                            بالرصانة والإنصاف والبيان الواضح.</p>
                                     </div>
                                     <p class="service-detail__cta-text">
-                                        ثق بمحترفينا الطبيين ذوي الخبرة لتقديم الشهادة الخبيرة والتوثيق الذي تتطلبه
-                                        قضيتك القانونية.
+                                        تواصل مع عيادتنا بسرية تامة لمناقشة متطلبات الخبرة أو التقرير الطبي القانوني
+                                        لقضيتك.
                                     </p>
+                                    {{ serviceFooterActions(7) }}
                                 </div>
                             </div>
                         </article>
 
-                        <!-- Weight Loss -->
-                        <article class="service-detail" id="{{ site.serviceAnchors[locale][8] }}">
+                        <!-- 09 Weight Loss -->
+                        <article class="service-detail" id="{{ site.serviceAnchors[locale][8] }}" data-category="{{ mediaList[8].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][8] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
-                                    <h2 class="service-detail__title">تخسيس الوزن</h2>
-                                    <p class="service-detail__subtitle">إدارة الوزن المستدامة لحياة أصح.</p>
+                                    {{ serviceMeta(8) }}
+                                    <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][8] }}">تخسيس الوزن</h2>
+                                    <p class="service-detail__subtitle">توازن استقلابي دائم، بلا حرمان ولا وعود عاجلة.</p>
                                 </div>
                                 <div class="service-detail__body">
                                     <p class="service-detail__description">
-                                        برامج تخسيس الوزن الشاملة لدينا تجمع بين الخبرة الطبية والإرشاد الغذائي المخصص
-                                        وتدريب نمط الحياة. نحن نركز على حلول إدارة الوزن المستدامة وطويلة الأمد التي
-                                        تتناول الأسباب الجذرية لمشاكل الوزن وتعزز الصحة والرفاهية العامة.
+                                        نادراً ما تكون خسارة الوزن المستدامة مسألة إرادة وحدها؛ بل هي حوار دقيق مع
+                                        التمثيل الغذائي، والالتهاب، والتوازن الهرموني، وإيقاع الحياة اليومية. وتستبدل
+                                        برامجنا ذات الإشراف الطبي الحمياتِ القاسيةَ بتغذية علاجية سليمة ومرافقة إنسانية
+                                        هادئة.
                                     </p>
                                     <div class="service-detail__mission">
-                                        <h3>نهجنا الشامل لإدارة الوزن</h3>
-                                        <p>نحن نؤمن أن تخسيس الوزن الناجح يتجاوز مجرد الحمية - إنه يتطلب نهجاً شاملاً
-                                            يتناول العوامل الطبية والغذائية والنفسية ونمط الحياة. برامجنا مصممة لمساعدتك
-                                            على تحقيق والحفاظ على وزن صحي مع تحسين جودة حياتك العامة.</p>
+                                        <h3>طريق طبي وغذائي نحو الاتزان</h3>
+                                        <p>نبدأ أولاً بفهم أسباب احتفاظ الجسد بالوزن الزائد، عبر دراسة المؤشرات
+                                            الاستقلابية، والتوازن الهرموني، وانتظام الوجبات، والضغوط النفسية. ومن هذا
+                                            الفهم نصوغ خطة مغذّية وواقعية تجدد النشاط وتثبّت الوزن على المدى الطويل.</p>
                                     </div>
                                     <div class="service-detail__services">
-                                        <h3>خدمات تخسيس الوزن الشاملة:</h3>
+                                        <h3>ما يشمله برنامجنا بإشراف طبي</h3>
                                         <ul class="service-detail__list">
-                                            <li>التقييم الطبي وتقييم الصحة المرتبطة بالوزن</li>
-                                            <li>التخطيط الغذائي المخصص وإرشاد الوجبات</li>
-                                            <li>اختبار التمثيل الغذائي وتحليل تكوين الجسم</li>
-                                            <li>وصف التمارين وتخطيط النشاط البدني</li>
-                                            <li>العلاج السلوكي واستشارة تعديل نمط الحياة</li>
-                                            <li>إدارة أدوية تخسيس الوزن عند الاقتضاء</li>
-                                            <li>مراقبة التقدم المنتظمة وتعديل الخطط</li>
-                                            <li>برامج الدعم الجماعي وورش العمل التعليمية</li>
-                                            <li>برامج الصيانة للنجاح طويل الأمد</li>
-                                            <li>تحسين الهرمونات وتقييم وظيفة الغدة الدرقية</li>
+                                            <li>تقييم طبي شامل للصحة الاستقلابية المرتبطة بالوزن</li>
+                                            <li>تخطيط غذائي منخفض السمية مفصّل على احتياجاتك مع إرشاد عملي للوجبات</li>
+                                            <li>تقييم الاستقلاب ومتابعة تطور تكوين الجسم</li>
+                                            <li>برنامج نشاط بدني لطيف وواقعي ينسجم مع نمط حياتك</li>
+                                            <li>مرافقة سلوكية لبناء علاقة هادئة ومستدامة مع الطعام</li>
+                                            <li>إشراف طبي متزن لا يلجأ إلى الأدوية إلا عند وجود مبرر سريري واضح</li>
+                                            <li>مواعيد متابعة منتظمة لرصد التقدم وتعديل الخطة بمرونة</li>
+                                            <li>تثقيف غذائي علمي مبسّط يمكّنك من فهم أثر كل اختيار يومي</li>
+                                            <li>مرحلة تثبيت الوزن والمتابعة المستدامة لصون النتائج المحققة</li>
+                                            <li>تقييم وظيفة الغدة الدرقية والهرمونات عند الاشتباه في اختلال كامن</li>
                                         </ul>
                                     </div>
                                     <div class="service-detail__approach">
-                                        <h3>لماذا تختار برامج تخسيس الوزن لدينا؟</h3>
-                                        <p>على عكس الحميات السريعة التي غالباً ما تفشل، برامج تخسيس الوزن تحت الإشراف
-                                            الطبي لدينا مصممة للحصول على نتائج مستدامة. نحن نتناول العوامل الطبية ونمط
-                                            الحياة الكامنة التي تساهم في مشاكل الوزن، ونوفر لك الأدوات والمعرفة والدعم
-                                            اللازم لتحقيق تخسيس الوزن الدائم وتحسين الصحة.</p>
+                                        <h3>مبنيٌّ ليدوم</h3>
+                                        <p>الحميات القاسية ترهق الجسد وتعيد في الغالب أكثر مما أخذت. أما معالجة الالتهاب
+                                            وتنظيم سكر الدم والأسباب الطبية الكامنة تحت نظر طبيب متابع، فتجعل النزول في
+                                            الوزن أهدأ وأصحَّ وأكثر ثباتاً مع الزمن.</p>
                                     </div>
                                     <p class="service-detail__cta-text">
-                                        ابدأ رحلتك نحو وزن أصح مع برامج تخسيس الوزن الشاملة تحت الإشراف الطبي المصممة
-                                        للنجاح الدائم.
+                                        غادر دوائر الحميات المرهِقة واستعد إيقاعاً أخف وأكثر اتزاناً لصحتك بإشراف طبي
+                                        قريب.
                                     </p>
+                                    {{ serviceFooterActions(8) }}
                                 </div>
                             </div>
                         </article>
@@ -478,4 +536,3 @@ description: "اكتشف خدمات الرعاية الصحية الشاملة �
                 </section>
             </div>
         </div>
-

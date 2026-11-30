@@ -7,8 +7,11 @@ permalink: "{{ pagination.items[0].outputPath }}"
 {% set publicationPage = pagination.items[0] %}
 {% set p = publicationPage %}
 {% set pc = p.copy %}
-{% from "publications/macros.njk" import illustration, author, categories, contents %}
-<div class="publication-wrap">
+{% from "publications/macros.njk" import illustration, author, categories, contents, searchDialog %}
+<div class="publication-wrap" data-publication-kind="{{ p.kind }}" data-publication-locale="{{ p.locale }}" data-search-index="{{ p.searchIndexUrl }}" data-read-label="{{ pc.read }}" data-kind-article="{{ pc.searchKindArticle }}" data-kind-recipe="{{ pc.searchKindRecipe }}" data-count-one="{{ pc.searchCountOne }}" data-count-many="{{ pc.searchCountMany }}" data-empty-title="{{ pc.searchEmpty }}" data-empty-hint="{{ pc.searchEmptyHint }}" data-loading-label="{{ pc.searchLoading }}" data-error-label="{{ pc.searchError }}" data-link-copied="{{ pc.linkCopied }}" data-cook-on="{{ pc.cookModeOnToast }}" data-cook-off="{{ pc.cookModeOffToast }}" data-cook-idle="{{ pc.cookMode }}" data-cook-active="{{ pc.cookModeActive }}" data-ingredients-tpl="{{ pc.ingredientsChecked }}">
+{% if p.kind == "article" %}
+<div class="publication-progress" data-reading-progress aria-hidden="true"><div class="publication-progress__bar"></div></div>
+{% endif %}
 {% if p.kind != "catalog" %}
 <nav class="publication-crumbs" aria-label="{{ pc.breadcrumb }}">
   <a href="{% if p.locale != 'en' %}/{{ p.locale }}{% endif %}/publications/">{{ pc.title }}</a>
@@ -19,3 +22,6 @@ permalink: "{{ pagination.items[0].outputPath }}"
 {% endif %}
 {% include "publications/" + p.kind + ".njk" %}
 </div>
+{% if p.kind != "transition" %}
+{{ searchDialog(p) }}
+{% endif %}

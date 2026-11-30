@@ -1,0 +1,9 @@
+---
+pagination:
+  data: publicationSearchIndices
+  size: 1
+  alias: searchIndex
+permalink: "{{ searchIndex.outputPath }}"
+eleventyExcludeFromCollections: true
+---
+{{ searchIndex.items | json | safe }}

@@ -7,203 +7,233 @@ activeNav: about
 indexable: true
 stylesheets: [styles.css, about.css, localization.css]
 scripts: [script.js, localization.js]
-title: "About Us - Family Clinic | Comprehensive Healthcare in Kenitra"
-description: "Learn about Family Clinic's mission to provide comprehensive healthcare services. Meet our experienced team of healthcare professionals dedicated to your family's health."
+title: "About Family Clinic | Philosophy, Values & Care Team in Kenitra"
+description: "Discover Family Clinic’s philosophy of integrative family medicine in Kenitra. Meet Dr. Said-Alaoui Moulay Abdellah and Mrs. Imarhrane Safae, dedicated to unhurried care across generations."
 ---
+{% set copy = site.locales[locale] %}
+{% set about = clinicPages.locales[locale].about %}
 
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="hero__container">
-                <div class="hero__content">
-                    <p class="hero__eyebrow">ABOUT THE CLINIC</p>
-                    <h1 class="hero__title">About Family Clinic</h1>
-                    <p class="hero__description">
-                        "The care that brings us together" - Discover our mission to provide comprehensive healthcare
-                        that combines medical expertise with a human, integrative, and future-oriented approach.
+        <!-- Editorial Monograph Opening -->
+        <section class="about-hero">
+            <div class="container">
+                <div class="about-hero__inner">
+                    <span class="hero__eyebrow">{{ about.heroEyebrow }}</span>
+                    <h1 class="about-hero__title">About Family Clinic</h1>
+                    <p class="about-hero__motto">{{ about.heroSubtitle }}</p>
+                    <p class="about-hero__description">
+                        Founded in Kenitra in 2021, Family Clinic gathers more than four decades of clinical experience into a calm,
+                        unhurried practice, uniting the rigor of conventional diagnosis with preventive nutrition, deep listening,
+                        and steady companionship across every generation.
                     </p>
                     <div class="hero__actions">
-                        <a href="tel:{{ site.contact.phone }}" class="btn btn--primary">{{ site.locales[locale].cta.heroCall }}</a>
+                        <a href="tel:{{ site.contact.phone }}" class="btn btn--primary">
+                            <svg class="btn__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2.5 4.25a1.75 1.75 0 0 1 1.75-1.75h2.15c.78 0 1.47.52 1.68 1.27l.72 2.52a1.75 1.75 0 0 1-.46 1.72l-1.1 1.1a12.5 12.5 0 0 0 3.65 3.65l1.1-1.1a1.75 1.75 0 0 1 1.72-.46l2.52.72c.75.21 1.27.9 1.27 1.68v2.15a1.75 1.75 0 0 1-1.75 1.75h-.75C7.92 17.5 2.5 12.08 2.5 5v-.75Z"/>
+                            </svg>
+                            <span>{{ copy.cta.heroCall }}</span>
+                        </a>
+                        <a href="#team" class="btn btn--text">{{ about.heroSecondaryCta }}</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- About Clinic Section -->
-        <section class="about-clinic">
-            <div class="about-clinic__container">
-                <h2 class="about-clinic__title">Our Mission & Vision</h2>
-                <div class="about-clinic__content">
-                    <div class="about-clinic__text">
+        <!-- Mission & Vision on Pale Sage Wash -->
+        <section class="about-clinic section--warm">
+            <div class="container">
+                <div class="about-clinic__spread">
+                    <div class="about-clinic__intro" data-reveal>
+                        <span class="section-eyebrow">{{ about.missionEyebrow }}</span>
+                        <h2 class="about-clinic__title">Our Mission &amp; Vision</h2>
                         <p class="about-clinic__description">
-                            Family Clinic embodies a new way of experiencing health: human, integrative, and
-                            future-oriented.
-                            We emphasize personalized and compassionate medicine, adapted to the real needs of families.
-                            Our approach combines medical expertise, active listening, and multicultural openness to
-                            ensure
-                            quality care accessible to all.
+                            Family Clinic was created around a quieter, more humane way of practicing medicine: integrative in
+                            scope, grounded in clinical experience, and shaped around the real lives of families. We unite
+                            seasoned medical discernment with unhurried listening and clear preventive education, so that
+                            thoughtful, dignified care remains accessible to every household we serve.
                         </p>
+                    </div>
 
-                        <div class="about-clinic__features">
-                            <div class="about-clinic__feature">
-                                <h3>Holistic Vision</h3>
-                                <p>Our services encompass general medicine, specialized care, prevention, and global
-                                    wellness.
-                                    Each patient is supported in all dimensions of their health, both physical and
-                                    mental.</p>
-                            </div>
+                    <div class="about-clinic__quote-wrap" data-reveal data-reveal-delay="1">
+                        <blockquote class="editorial-quote">
+                            {{ copy.home.aboutQuote }}
+                            <cite class="editorial-quote__cite">— {{ copy.home.aboutQuoteAuthor }}</cite>
+                        </blockquote>
+                    </div>
+                </div>
 
-                            <div class="about-clinic__feature">
-                                <h3>Multilingual Welcome</h3>
-                                <p>Family Clinic serves a diverse community. Our team speaks multiple languages to
-                                    create
-                                    a care relationship based on trust and understanding.</p>
-                            </div>
+                <div class="about-pillars">
+                    <div class="about-pillar" data-reveal data-reveal-delay="1">
+                        <h3 class="about-pillar__title">Holistic Vision</h3>
+                        <p class="about-pillar__desc">Our practice spans general medicine, specialized care, prevention, and
+                            natural therapies. Every patient is met as a whole person in body, mind, and daily environment, never
+                            reduced to an isolated chart or symptom.</p>
+                    </div>
 
-                            <div class="about-clinic__feature">
-                                <h3>Our Commitment</h3>
-                                <p>Making every consultation a human, accessible, and professional experience. Because
-                                    "The care that brings together" is not just a slogan: it's our promise.</p>
-                            </div>
-                        </div>
+                    <div class="about-pillar" data-reveal data-reveal-delay="2">
+                        <h3 class="about-pillar__title">Clarity &amp; Prevention</h3>
+                        <p class="about-pillar__desc">Healing deepens when you understand what is happening in your own body.
+                            We take the time to explain the nutritional and lifestyle roots of illness clearly, helping you
+                            make steady, lasting choices well before disease compounds.</p>
+                    </div>
+
+                    <div class="about-pillar" data-reveal data-reveal-delay="3">
+                        <h3 class="about-pillar__title">Our Commitment</h3>
+                        <p class="about-pillar__desc">To make every visit an unhurried, humane, and exacting experience.
+                            “The care that brings us together” is not a tagline on our wall; it is the quiet promise we keep
+                            with every family who crosses our threshold.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Team Section -->
+        <!-- Team Section on Warm Linen -->
         <section id="team" class="team">
-            <div class="team__container">
-                <h2 class="team__title">Meet Our Team</h2>
-                <p class="team__subtitle">Experienced healthcare professionals dedicated to your family's health and
-                    wellness</p>
+            <div class="container">
+                <div class="team__header" data-reveal>
+                    <span class="section-eyebrow">{{ about.teamEyebrow }}</span>
+                    <h2 class="team__title">Meet Our Team</h2>
+                    <p class="team__subtitle">A seasoned physician and a devoted nurse working side by side for your family’s lasting health</p>
+                </div>
 
-                <div class="team__grid">
-                    <div id="dr-said-alaoui" class="team-member team-member--detailed">
-                        <div class="team-member__photo">
-                            <img src="assets/images/optimized/team/dr_my_abdellah_desktop_400x400.png" width="400" height="400"
-                                srcset="assets/images/optimized/team/dr_my_abdellah_mobile_300x300.png 300w, assets/images/optimized/team/dr_my_abdellah_desktop_400x400.png 400w"
-                                sizes="(max-width: 768px) 300px, 400px"
-                                alt="Dr. Said-Alaoui Moulay Abdellah - Family Medicine Physician"
-                                class="team-member__img" loading="lazy" onerror="this.style.display='none'">
+                <div class="team__list">
+                    <article id="dr-said-alaoui" class="team-profile" data-reveal>
+                        <div class="team-profile__media">
+                            <div class="portrait-card__frame">
+                                <img src="/assets/images/optimized/team/dr_my_abdellah_640x800.webp" width="640" height="800"
+                                    srcset="/assets/images/optimized/team/dr_my_abdellah_360x450.webp 360w, /assets/images/optimized/team/dr_my_abdellah_640x800.webp 640w"
+                                    sizes="(max-width: 768px) 248px, 248px"
+                                    alt="Dr. Said-Alaoui Moulay Abdellah - Family Medicine Physician"
+                                    class="portrait-card__img" loading="lazy">
+                            </div>
                         </div>
-                        <div class="team-member__info">
-                            <h3 class="team-member__name">Dr. Said-Alaoui Moulay Abdellah</h3>
-                            <p class="team-member__title">Family Medicine Physician</p>
-                            <div class="team-member__description">
+                        <div class="team-profile__info">
+                            <h3 class="team-profile__name">Dr. Said-Alaoui Moulay Abdellah</h3>
+                            <p class="team-profile__role">{{ about.doctorRoleLine }}</p>
+                            <div class="team-profile__bio">
                                 <p>
-                                    Dr. Said-Alaoui Moulay Abdellah is a former military physician with over 40 years of
-                                    experience at all levels of medical support, both national and international. As a
-                                    family
-                                    physician, he focuses on preventing lifestyle-related diseases. His experience with
-                                    patients
-                                    has given him sufficient perspective to understand the multitude of health problems
-                                    that
-                                    modern medicine still faces.
+                                    A former military physician with more than forty years of medical service at every level,
+                                    both in Morocco and internationally, Dr. Said-Alaoui Moulay Abdellah brings rare breadth
+                                    and calm perspective to family medicine. Decades at the bedside have taught him to see
+                                    clearly the quiet, lifestyle-driven burdens that modern medicine so often struggles to
+                                    resolve through prescriptions alone.
                                 </p>
                                 <p>
-                                    By focusing on the nutritional and environmental causes of disease and what has
-                                    become
-                                    nutritional therapy, his approach is to provide patients, both healthy and sick,
-                                    with clear
-                                    scientific messages. He seeks to expand his patients' knowledge by helping them
-                                    understand
-                                    the causes of their illnesses. The nutritional advice he provides is thus easier to
-                                    follow,
-                                    and patients regularly report impressive and often rapid results.
+                                    Turning his focus toward the nutritional and environmental roots of illness, and the
+                                    discipline of therapeutic nutrition, he speaks to every patient, whether healthy or living
+                                    with chronic disease, with scientific clarity and respect. When people understand why an
+                                    imbalance arises, change stops feeling arbitrary; guidance becomes practical, steady,
+                                    and often yields remarkable, timely relief.
                                 </p>
                                 <p>
-                                    In doing so, he opens new perspectives for patients by powerfully contributing to
-                                    what
-                                    Hippocrates declared: "Let food be your medicine before your medicines become your
-                                    food."
-                                    Although questioning eating habits can sometimes be difficult to follow, patients
-                                    respond
-                                    positively to the natural care offered, whether preventive for healthy people or
-                                    curative
-                                    for people suffering from chronic diseases.
+                                    In doing so, he brings renewed life to Hippocrates’ enduring maxim: “Let food be your
+                                    medicine before your medicines become your food.” Rethinking lifelong habits at the table
+                                    is rarely effortless, yet patients respond deeply to natural care, whether adopted to
+                                    safeguard good health or to ease the weight of chronic illness.
                                 </p>
                                 <p>
-                                    By eliminating toxic and disease-causing foods, within a few days, life resumes its
-                                    course,
-                                    and it is precisely the attentive follow-up that often produces unexpected results.
+                                    When inflammatory and burdensome foods are gently set aside, vitality often begins to
+                                    return within days. It is attentive, faithful follow-up that turns early relief into
+                                    lasting restoration.
+                                </p>
+                            </div>
+                            <div class="team-profile__actions">
+                                <a href="{{ 'publications' | localizedUrl(locale) }}" class="btn btn--text">
+                                    <span>{{ about.doctorPublicationsCta }}</span>
+                                    <span class="team-profile__link-arrow" aria-hidden="true">→</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="team-profile" data-reveal>
+                        <div class="team-profile__media">
+                            <div class="portrait-card__frame">
+                                <img src="/assets/images/optimized/team/nurse_safae_640x800.webp" width="640" height="800"
+                                    srcset="/assets/images/optimized/team/nurse_safae_360x450.webp 360w, /assets/images/optimized/team/nurse_safae_640x800.webp 640w"
+                                    sizes="(max-width: 768px) 248px, 248px"
+                                    alt="Mrs. Imarhrane Safae - Registered Nurse"
+                                    class="portrait-card__img" loading="lazy">
+                            </div>
+                        </div>
+                        <div class="team-profile__info">
+                            <h3 class="team-profile__name">Mrs. Imarhrane Safae</h3>
+                            <p class="team-profile__role">{{ about.nurseRoleLine }}</p>
+                            <div class="team-profile__bio">
+                                <p>
+                                    At the quiet heart of Family Clinic stands a presence whose warmth and steady
+                                    professionalism brighten every day: our registered nurse overseeing reception and clinical
+                                    care. She embodies the spirit of the practice, uniting clinical skill, patient listening,
+                                    and heartfelt hospitality.
+                                </p>
+                                <p>
+                                    From the very first greeting, she knows how to reassure, guide, and tend to each visitor
+                                    with rare gentleness. Even in urgent moments, her composure preserves the calm, unhurried
+                                    atmosphere our patients rely upon.
+                                </p>
+                                <p>
+                                    Mrs. Imarhrane Safae is a cornerstone of our patients’ trust and an irreplaceable anchor
+                                    for the clinic. Her genuine smile is often the first comfort received by anyone who steps
+                                    through our doors; her precision in clinical care, quiet readiness, and eye for detail
+                                    mark her as both an accomplished nurse and a deeply compassionate human being.
+                                </p>
+                                <p>
+                                    Through her daily dedication, Family Clinic feels less like a medical office and more
+                                    like a refuge of kindness, order, and care.
                                 </p>
                             </div>
                         </div>
-                    </div>
-
-                    <div class="team-member team-member--detailed">
-                        <div class="team-member__photo">
-                            <img src="assets/images/optimized/team/nurse_safae_desktop_400x400.png" width="400" height="400"
-                                srcset="assets/images/optimized/team/nurse_safae_mobile_300x300.png 300w, assets/images/optimized/team/nurse_safae_desktop_400x400.png 400w"
-                                sizes="(max-width: 768px) 300px, 400px" alt="Imarhrane Safae - Registered Nurse"
-                                class="team-member__img" loading="lazy" onerror="this.style.display='none'">
-                        </div>
-                        <div class="team-member__info">
-                            <h3 class="team-member__name">Mrs. Imarhrane Safae</h3>
-                            <p class="team-member__title">Registered Nurse</p>
-                            <div class="team-member__description">
-                                <p>
-                                    At the heart of Family Clinic, there is a person whose benevolent presence and
-                                    exemplary
-                                    professionalism illuminate each day: our nurse in charge of reception and care. She
-                                    embodies
-                                    the soul of our establishment, combining medical competence, attentive listening,
-                                    and warm
-                                    welcome.
-                                </p>
-                                <p>
-                                    From the first contact, she knows how to reassure, guide, and care with rare
-                                    gentleness.
-                                    Her ability to manage emergencies while maintaining a serene atmosphere is
-                                    admirable.
-                                </p>
-                                <p>
-                                    Mrs. Safae Imarhrane is the pillar on which our patients' trust rests, and the
-                                    indispensable
-                                    support of our entire team. Her smile, always sincere, is often the first remedy
-                                    received
-                                    by those who cross our threshold. Her rigor in care, her availability, and her
-                                    attention
-                                    to detail make her an exceptional professional, but also a deeply human person.
-                                </p>
-                                <p>
-                                    With her, the Family Clinic medical practice is not just a place of care, but a true
-                                    refuge of compassion and excellence.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Values Section -->
-        <section class="values">
-            <div class="values__container">
-                <h2 class="values__title">Our Values</h2>
+        <!-- Values Section on Pale Sage Wash -->
+        <section class="values section--warm">
+            <div class="container">
+                <div class="values__header" data-reveal>
+                    <span class="section-eyebrow">{{ about.valuesEyebrow }}</span>
+                    <h2 class="values__title">Our Values</h2>
+                </div>
                 <div class="values__grid">
-                    <div class="value-card">
-                        <h3>Compassionate Care</h3>
-                        <p>We believe in treating every patient with kindness, respect, and understanding, creating a
-                            welcoming environment where families feel comfortable and supported.</p>
+                    <div class="value-item" data-reveal data-reveal-delay="1">
+                        <h3 class="value-item__title">Compassionate Presence</h3>
+                        <p class="value-item__desc">Every patient is met with dignity, patience, and genuine warmth, creating a quiet, reassuring sanctuary where families feel heard rather than hurried.</p>
                     </div>
-                    <div class="value-card">
-                        <h3>Medical Excellence</h3>
-                        <p>Our team combines traditional medical expertise with innovative approaches to provide the
-                            highest quality healthcare services for all ages.</p>
+                    <div class="value-item" data-reveal data-reveal-delay="2">
+                        <h3 class="value-item__title">Clinical Rigor</h3>
+                        <p class="value-item__desc">Four decades of conventional medical discipline anchor everything we do, paired thoughtfully with preventive nutrition and integrative methods for every stage of life.</p>
                     </div>
-                    <div class="value-card">
-                        <h3>Holistic Approach</h3>
-                        <p>We address the whole person - body, mind, and spirit - recognizing that true health
-                            encompasses
-                            all aspects of well-being.</p>
+                    <div class="value-item" data-reveal data-reveal-delay="1">
+                        <h3 class="value-item__title">Whole-Person Care</h3>
+                        <p class="value-item__desc">Health is never merely the absence of symptoms. We look to the interplay of body, nourishment, emotion, and daily rhythm to uncover and address root causes.</p>
                     </div>
-                    <div class="value-card">
-                        <h3>Family-Centered</h3>
-                        <p>We build lasting relationships with families, ensuring continuity of care and better health
-                            outcomes through personalized attention.</p>
+                    <div class="value-item" data-reveal data-reveal-delay="2">
+                        <h3 class="value-item__title">Generational Continuity</h3>
+                        <p class="value-item__desc">We cultivate long-standing bonds with entire households, knowing your history, remembering what matters to you, and guiding your family’s health with steady faithfulness.</p>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- Quiet Closing Band -->
+        <section class="about-cta">
+            <div class="container">
+                <div class="about-cta__inner" data-reveal>
+                    <div class="about-cta__copy">
+                        <span class="section-eyebrow">{{ about.closingEyebrow }}</span>
+                        <h2 class="about-cta__title">{{ about.closingTitle }}</h2>
+                        <p class="about-cta__desc">{{ about.closingDesc }}</p>
+                    </div>
+                    <div class="about-cta__actions">
+                        <a href="tel:{{ site.contact.phone }}" class="btn btn--primary">
+                            <svg class="btn__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2.5 4.25a1.75 1.75 0 0 1 1.75-1.75h2.15c.78 0 1.47.52 1.68 1.27l.72 2.52a1.75 1.75 0 0 1-.46 1.72l-1.1 1.1a12.5 12.5 0 0 0 3.65 3.65l1.1-1.1a1.75 1.75 0 0 1 1.72-.46l2.52.72c.75.21 1.27.9 1.27 1.68v2.15a1.75 1.75 0 0 1-1.75 1.75h-.75C7.92 17.5 2.5 12.08 2.5 5v-.75Z"/>
+                            </svg>
+                            <span>{{ copy.cta.headerCall }}</span>
+                        </a>
+                        <a href="{{ 'services' | localizedUrl(locale) }}" class="btn btn--text">{{ about.closingServicesCta }}</a>
+                        <a href="{{ 'publications' | localizedUrl(locale) }}" class="btn btn--text">{{ about.closingPublicationsCta }}</a>
+                    </div>
+                </div>
+            </div>
+        </section>

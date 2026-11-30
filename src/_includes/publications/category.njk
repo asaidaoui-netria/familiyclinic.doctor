@@ -1,12 +1,31 @@
-<header class="publication-heading"><h1>{{ p.title | publicationText(p.locale) | safe }}</h1><p class="publication-intro">{{ p.description | publicationText(p.locale) | safe }}</p></header>
+<header class="publication-heading">
+  <p class="publication-eyebrow">{{ p.articles | length }} {{ pc.articles }}</p>
+  <h1>{{ p.title | publicationText(p.locale) | safe }}</h1>
+  <p class="publication-intro">{{ p.description | publicationText(p.locale) | safe }}</p>
+</header>
 <div class="publication-layout">
-{{ categories(p) }}
-<section class="publication-list" aria-label="{{ pc.articles }}">
-{% for a in p.articles %}
-<article class="publication-article-row">
-<div>{% if loop.first %}<span class="publication-start">{{ pc.start }}</span>{% endif %}<h2><a href="{{ a.url }}">{{ a.title | publicationText(p.locale) | safe }}</a></h2><p>{{ a.summary | truncate(260) | publicationText(p.locale) | safe }}</p></div>
-<span class="publication-reading-time">{{ a.readingMinutes }} {{ pc.read }}</span>
-</article>
-{% endfor %}
-</section>
+  {{ categories(p) }}
+  <section class="publication-list publication-list--articles" aria-label="{{ pc.articles }}">
+    {% for a in p.articles %}
+    <a class="publication-article-card{% if loop.first %} publication-article-card--lead{% endif %}" href="{{ a.url }}" data-art-card>
+      {% if a.image %}
+      <span class="publication-article-card__backdrop" aria-hidden="true">
+        {{ illustration(a.image, 'publication-article-card__art', false, '', '(max-width: 768px) 92vw, 840px') }}
+        <span class="publication-article-card__scrim"></span>
+      </span>
+      {% endif %}
+      <div class="publication-article-card__inner">
+        <div class="publication-article-card__body">
+          {% if loop.first %}<span class="publication-start">{{ pc.start }}</span>{% endif %}
+          <h2 class="publication-article-card__title">{{ a.title | publicationText(p.locale) | safe }}</h2>
+          <p class="publication-article-card__summary">{{ a.summary | truncate(260) | publicationText(p.locale) | safe }}</p>
+        </div>
+        <div class="publication-article-card__meta">
+          <span class="publication-reading-time">{{ a.readingMinutes }} {{ pc.read }}</span>
+          <span class="publication-article-card__arrow" aria-hidden="true"><span class="publication-arrow">{{ pc.forwardArrow }}</span></span>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </section>
 </div>

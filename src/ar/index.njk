@@ -7,101 +7,122 @@ activeNav: home
 indexable: true
 stylesheets: [styles.css, localization.css]
 scripts: [script.js, localization.js]
-title: "عيادة الأسرة - رعاية صحية شاملة لعائلتك"
-description: "توفر عيادة الأسرة خدمات رعاية صحية شاملة لجميع الأعمار. فريقنا ذو الخبرة يقدم رعاية شخصية في بيئة ترحيبية."
+title: "عيادة الأسرة | طب الأسرة التكاملي في القنيطرة"
+description: "طب أسرة تكاملي في حي أولاد أوجيه بالقنيطرة. أكثر من أربعين عاماً من الخبرة السريرية تجمع بين الطب العام والتوجيه الوقائي والتغذية العلاجية لمختلف الأجيال."
 ---
+{% set copy = site.locales[locale] %}
+{% set home = copy.home %}
 
-        <!-- Typographic Hero -->
+        <!-- Split Editorial Hero -->
         <section class="hero">
             <div class="hero__container">
-                <h1 class="hero__title">رعاية صحية شاملة لعائلتك</h1>
-                <p class="hero__description">
-                    اختبر الرعاية الشخصية في بيئة ترحيبية. فريقنا ذو الخبرة يوفر خدمات رعاية صحية شاملة للمرضى من
-                    جميع الأعمار.
-                </p>
-                <div class="hero__actions">
-                    <a href="tel:{{ site.contact.phone }}" class="btn btn--primary">{{ site.locales[locale].cta.heroCall }}</a>
+                <div class="hero__grid">
+                    <div class="hero__content">
+                        <span class="hero__eyebrow">{{ home.eyebrow }}</span>
+                        <h1 class="hero__title">طب يقوم على <em>الإنصات،</em> والتغذية، واستمرارية الرعاية.</h1>
+                        <p class="hero__description">
+                            يستثمر الدكتور سعيد العلوي مولاي عبد الله أكثر من أربعين عاماً من الممارسة السريرية في عيادة أسرية هادئة وتكاملية، حيث يلتقي الطب العام الدقيق بالتوجيه الوقائي والتغذية العلاجية لمرافقة عائلتكم في كل مراحل الحياة.
+                        </p>
+                        <div class="hero__actions">
+                            <a href="tel:{{ site.contact.phone }}" class="btn btn--primary">
+                                <svg class="btn__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M2.5 4.25a1.75 1.75 0 0 1 1.75-1.75h2.15c.78 0 1.47.52 1.68 1.27l.72 2.52a1.75 1.75 0 0 1-.46 1.72l-1.1 1.1a12.5 12.5 0 0 0 3.65 3.65l1.1-1.1a1.75 1.75 0 0 1 1.72-.46l2.52.72c.75.21 1.27.9 1.27 1.68v2.15a1.75 1.75 0 0 1-1.75 1.75h-.75C7.92 17.5 2.5 12.08 2.5 5v-.75Z"/>
+                                </svg>
+                                <span>{{ copy.cta.heroCall }}</span>
+                            </a>
+                            <a href="{{ 'services' | localizedUrl(locale) }}" class="btn btn--text">{{ home.secondaryCta }}</a>
+                        </div>
+                    </div>
+
+                    <figure class="hero__visual">
+                        <div class="hero__media-card">
+                            <div class="hero__media-wrap">
+                                <img src="/assets/images/optimized/clinic/clinic_entrance_desktop_800x400.jpg"
+                                    srcset="/assets/images/optimized/clinic/clinic_entrance_mobile_600x300.jpg 600w, /assets/images/optimized/clinic/clinic_entrance_desktop_800x400.jpg 800w"
+                                    sizes="(max-width: 1024px) 100vw, 46vw"
+                                    width="800"
+                                    height="400"
+                                    alt="{{ home.entranceAlt }}"
+                                    class="hero__media-img"
+                                    loading="eager"
+                                    fetchpriority="high">
+                            </div>
+                            <figcaption class="hero__status-bar">
+                                {% include "clinic-status.njk" %}
+                                <span class="hero__caption">{{ home.entranceCaption }}</span>
+                            </figcaption>
+                        </div>
+                    </figure>
                 </div>
             </div>
         </section>
 
-        <!-- Practical Information Band -->
-        <section class="info-band">
-            <div class="info-band__container">
-                <div class="info-band__item">
-                    <h2 class="info-band__label">{{ site.locales[locale].contact.addressLabel }}</h2>
-                    <p class="info-band__text"><a href="{{ site.contact.mapUrl }}" class="info-band__link" target="_blank" rel="noopener noreferrer">{% for line in site.locales[locale].contact.addressLines %}{{ line }}{% if not loop.last %}، {% endif %}{% endfor %}</a></p>
-                </div>
-                <div class="info-band__item">
-                    <h2 class="info-band__label">{{ site.locales[locale].contact.phoneLabel }}</h2>
-                    <p class="info-band__text"><a href="tel:{{ site.contact.phone }}" class="info-band__link" dir="ltr">{{ site.contact.phone }}</a></p>
-                </div>
-                <div class="info-band__item">
-                    <h2 class="info-band__label">{{ site.locales[locale].contact.hoursLabel }}</h2>
-                    <p class="info-band__text">{% for hour in site.locales[locale].contact.footerHours %}{{ hour }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
-                </div>
-            </div>
-        </section>
+        <!-- Practical Information Ledger -->
+        {% include "home-info-band.njk" %}
 
         <!-- 01 — Services -->
         <section class="section" data-section="services">
             <div class="section__container">
-                <h2 class="section-title">خدماتنا</h2>
-                <p class="section-subtitle">حلول الرعاية الصحية الشاملة التي تجمع بين الأساليب التقليدية والشمولية</p>
-
-                <div class="featured-grid">
-                    <a class="featured-card" href="{{ 'services' | localizedUrl(locale) }}#{{ site.serviceAnchors[locale][0] }}">
-                        <span class="featured-card__chip" aria-hidden="true">✚</span>
-                        <span class="featured-card__body">
-                            <span class="featured-card__title">{{ site.locales[locale].services[0] }}</span>
-                            <span class="featured-card__desc">رعاية صحية شاملة للأسرة مع متابعة طبية شخصية ووقاية وعلاقات موثوقة لجميع الأعمار.</span>
-                        </span>
-                        <span class="featured-card__arrow" aria-hidden="true">→</span>
-                    </a>
-                    <a class="featured-card" href="{{ 'services' | localizedUrl(locale) }}#{{ site.serviceAnchors[locale][1] }}">
-                        <span class="featured-card__chip" aria-hidden="true">❋</span>
-                        <span class="featured-card__body">
-                            <span class="featured-card__title">{{ site.locales[locale].services[1] }}</span>
-                            <span class="featured-card__desc">اعتنِ بنفسك بطريقة مختلفة مع نهج صحي عالمي يأخذ في الاعتبار الجسم والعقل والعواطف.</span>
-                        </span>
-                        <span class="featured-card__arrow" aria-hidden="true">→</span>
-                    </a>
-                    <a class="featured-card" href="{{ 'services' | localizedUrl(locale) }}#{{ site.serviceAnchors[locale][2] }}">
-                        <span class="featured-card__chip" aria-hidden="true">◎</span>
-                        <span class="featured-card__body">
-                            <span class="featured-card__title">{{ site.locales[locale].services[2] }}</span>
-                            <span class="featured-card__desc">تقنية طاقة حيوية متقدمة تحلل الاختلالات الداخلية وتوجه الرعاية نحو تحقيق الفعالية المثلى.</span>
-                        </span>
-                        <span class="featured-card__arrow" aria-hidden="true">→</span>
-                    </a>
+                <div class="section-header">
+                    <div class="section-header__copy">
+                        <span class="section-eyebrow">{{ home.servicesEyebrow }}</span>
+                        <h2 class="section-title">دقّة الطب السريري في انسجام مع الرعاية التكاملية</h2>
+                        <p class="section-subtitle">تسعة تخصصات متكاملة تحت سقف واحد تجمع بين طب الأسرة المتأني والتقييم الطاقي الحيوي والعلاجات الطبيعية والتغذية العلاجية.</p>
+                    </div>
+                    <a href="{{ 'services' | localizedUrl(locale) }}" class="btn btn--text">{{ home.servicesCta }}</a>
                 </div>
 
-                <div class="section-cta">
-                    <a href="services.html" class="btn btn--primary">عرض جميع الخدمات</a>
+                <div class="featured-grid">
+                    <a class="featured-card" href="{{ 'services' | localizedUrl(locale) }}#{{ site.serviceAnchors[locale][0] }}" data-reveal data-reveal-delay="1">
+                        <span class="featured-card__title">{{ copy.services[0] }}</span>
+                        <span class="featured-card__desc">رعاية طبية وفية عبر جميع مراحل العمر، من الفحوصات الأولى للرضيع إلى مرافقة كبار السن، تقوم على الوقاية والإنصات والثقة الممتدة.</span>
+                        <span class="featured-card__arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a class="featured-card" href="{{ 'services' | localizedUrl(locale) }}#{{ site.serviceAnchors[locale][1] }}" data-reveal data-reveal-delay="2">
+                        <span class="featured-card__title">{{ copy.services[1] }}</span>
+                        <span class="featured-card__desc">استشارات متأنية تتعقب الجذور الجسدية والغذائية والنفسية للاضطرابات المزمنة، وتتجاوز مجرد تهدئة الأعراض نحو استعادة التوازن.</span>
+                        <span class="featured-card__arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a class="featured-card" href="{{ 'services' | localizedUrl(locale) }}#{{ site.serviceAnchors[locale][2] }}" data-reveal data-reveal-delay="3">
+                        <span class="featured-card__title">{{ copy.services[2] }}</span>
+                        <span class="featured-card__desc">قراءة طاقية حيوية لطيفة وغير جراحية تكشف مؤشرات نقص المغذيات والإجهاد التأكسدي والبنية الحيوية لتوجيه الرعاية الوقائية.</span>
+                        <span class="featured-card__arrow" aria-hidden="true">→</span>
+                    </a>
                 </div>
             </div>
         </section>
 
         <!-- 02 — About the clinic -->
-        <section class="section" data-section="about">
+        <section class="section section--warm" data-section="about">
             <div class="section__container">
-                <h2 class="section-title">حول عيادة الأسرة</h2>
                 <div class="about-preview">
-                    <div class="about-preview__content">
+                    <div class="about-preview__content" data-reveal>
+                        <span class="section-eyebrow">{{ home.aboutEyebrow }}</span>
+                        <h2 class="section-title">رعاية تبدأ بالنظر إلى الإنسان ككلٍّ لا يتجزأ</h2>
                         <p class="about-preview__description">
-                            تخدم عيادة الأسرة مجتمعنا منذ عام 2021، حيث نقدم رعاية صحية شاملة ومتعاطفة للعائلات. فريقنا
-                            من المهنيين الصحيين ذوي الخبرة ملتزم بتقديم رعاية شخصية في بيئة دافئة وترحيبية.
+                            منذ تأسيسها في القنيطرة عام 2021، تجمع عيادة الأسرة أربعة عقود من الخبرة السريرية في فضاء هادئ للطب الوقائي والتغذية العلاجية والدفء الإنساني الصادق.
                         </p>
                         <p class="about-preview__description">
-                            نؤمن ببناء علاقات دائمة مع مرضانا وعائلاتهم، مما يضمن استمرارية الرعاية ونتائج صحية أفضل.
+                            لا مكان للعجلة في عيادتنا؛ فكل استشارة تمنح المريض متسعاً من الإنصات العميق، والشرح الواضح، والرفقة الطبية الأمينة التي تصاحب الأسرة جيلاً بعد جيل.
                         </p>
-                        <a href="about.html" class="btn btn--secondary">اعرف المزيد عنا</a>
+                        <a href="{{ 'about' | localizedUrl(locale) }}" class="btn btn--text">اكتشف فلسفتنا وقصة العيادة</a>
                     </div>
-                    <div class="about-preview__image">
-                        <img src="../assets/images/optimized/clinic/about_clinic_desktop_800x400.jpg" width="800" height="400"
-                            srcset="../assets/images/optimized/clinic/about_clinic_mobile_600x300.jpg 600w, ../assets/images/optimized/clinic/about_clinic_desktop_800x400.jpg 800w"
-                            sizes="(max-width: 768px) 100vw, 50vw" alt="فريق عيادة الأسرة"
-                            class="about-preview__img" loading="lazy" onerror="this.style.display='none'">
+
+                    <div class="about-preview__aside" data-reveal data-reveal-delay="1">
+                        <blockquote class="editorial-quote">
+                            {{ home.aboutQuote }}
+                            <cite class="editorial-quote__cite">— {{ home.aboutQuoteAuthor }}</cite>
+                        </blockquote>
+                        <ul class="ethos-list">
+                            {% for item in home.aboutEthos %}
+                            <li class="ethos-list__item">
+                                <div class="ethos-list__body">
+                                    <strong class="ethos-list__title">{{ item.title }}</strong>
+                                    <p class="ethos-list__desc">{{ item.desc }}</p>
+                                </div>
+                            </li>
+                            {% endfor %}
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -110,44 +131,52 @@ description: "توفر عيادة الأسرة خدمات رعاية صحية ش
         <!-- 03 — Your care team -->
         <section class="section" data-section="team">
             <div class="section__container">
-                <h2 class="section-title">التقي بفريقنا</h2>
-                <p class="section-subtitle">محترفون مخصصون ملتزمون برفاهيتك</p>
-
-                <div class="team-preview__grid">
-                    <div class="team-member">
-                        <div class="team-member__photo">
-                            <img src="../assets/images/optimized/team/dr_my_abdellah_desktop_400x400.png" width="400" height="400"
-                                srcset="../assets/images/optimized/team/dr_my_abdellah_mobile_300x300.png 300w, ../assets/images/optimized/team/dr_my_abdellah_desktop_400x400.png 400w"
-                                sizes="(max-width: 768px) 300px, 400px"
-                                alt="الدكتور سعيد العلاوي مولاي عبد الله - طبيب الأسرة" class="team-member__img"
-                                loading="lazy" onerror="this.style.display='none'">
-                        </div>
-                        <h3 class="team-member__name">الدكتور سعيد العلوي مولاي عبد الله</h3>
-                        <p class="team-member__title">طبيب الأسرة</p>
-                        <p class="team-member__description">
-                            طبيب معتمد في طب الأسرة مع أكثر من 40 عاماً من الخبرة في تقديم الرعاية الشاملة للأسرة.
+                <div class="team-editorial">
+                    <div class="team-editorial__intro" data-reveal>
+                        <span class="section-eyebrow">{{ home.teamEyebrow }}</span>
+                        <h2 class="section-title">طبيب وممرضة يعرفان عائلتك عن قرب</h2>
+                        <p class="section-subtitle">
+                            طبيب عسكري سابق بخبرة تتجاوز أربعين عاماً وطنياً ودولياً، يجمع الدكتور سعيد العلوي بين الرؤية السريرية الراسخة وتبسيط المعرفة الطبية، وتسانده كل يوم السيدة إمرهان صفاء بحضورها المطمئن وعنايتها التمريضية الدقيقة.
                         </p>
+                        <div class="team-preview__cta">
+                            <a href="{{ 'about' | localizedUrl(locale) }}#team" class="btn btn--text">تعرّف على فريق الرعاية</a>
+                        </div>
                     </div>
 
-                    <div class="team-member">
-                        <div class="team-member__photo">
-                            <img src="../assets/images/optimized/team/nurse_safae_desktop_400x400.png" width="400" height="400"
-                                srcset="../assets/images/optimized/team/nurse_safae_mobile_300x300.png 300w, ../assets/images/optimized/team/nurse_safae_desktop_400x400.png 400w"
-                                sizes="(max-width: 768px) 300px, 400px" alt="إمرحان صفاء - ممرضة مسجلة"
-                                class="team-member__img" loading="lazy" onerror="this.style.display='none'">
-                        </div>
-                        <h3 class="team-member__name">امغران صفاء</h3>
-                        <p class="team-member__title">ممرضة</p>
-                        <p class="team-member__description">
-                            ممرضة مسجلة ذات خبرة متخصصة في رعاية المرضى والتثقيف الصحي. تجسد روح المؤسسة وتجمع بين
-                            الكفاءة الطبية والاستماع الدقيق.
-                        </p>
-                    </div>
-                </div>
+                    <div class="team-cards">
+                        <article class="portrait-card" data-reveal data-reveal-delay="1">
+                            <div class="portrait-card__frame">
+                                <img src="/assets/images/optimized/team/dr_my_abdellah_640x800.webp" width="640" height="800"
+                                    srcset="/assets/images/optimized/team/dr_my_abdellah_360x450.webp 360w, /assets/images/optimized/team/dr_my_abdellah_640x800.webp 640w"
+                                    sizes="(max-width: 768px) 360px, 320px"
+                                    alt="الدكتور سعيد العلوي مولاي عبد الله - طبيب الأسرة" class="portrait-card__img"
+                                    loading="lazy" onerror="this.style.display='none'">
+                            </div>
+                            <h3 class="portrait-card__name">الدكتور سعيد العلوي مولاي عبد الله</h3>
+                            <p class="portrait-card__role">طبيب طب الأسرة · أكثر من 40 سنة خبرة</p>
+                            <p class="portrait-card__bio">
+                                الطب الوقائي والعلاج بالتغذية منخفضة السمية، ومؤلف مكتبة ثرية من المنشورات السريرية وكتاب «الطبخ للشفاء».
+                            </p>
+                        </article>
 
-                <div class="team-preview__cta">
-                    <a href="about.html#team" class="btn btn--secondary">تعرف على فريقنا الكامل</a>
+                        <article class="portrait-card" data-reveal data-reveal-delay="2">
+                            <div class="portrait-card__frame">
+                                <img src="/assets/images/optimized/team/nurse_safae_640x800.webp" width="640" height="800"
+                                    srcset="/assets/images/optimized/team/nurse_safae_360x450.webp 360w, /assets/images/optimized/team/nurse_safae_640x800.webp 640w"
+                                    sizes="(max-width: 768px) 360px, 320px"
+                                    alt="السيدة إمرهان صفاء - ممرضة مجازة" class="portrait-card__img"
+                                    loading="lazy" onerror="this.style.display='none'">
+                            </div>
+                            <h3 class="portrait-card__name">السيدة إمرهان صفاء</h3>
+                            <p class="portrait-card__role">ممرضة مجازة · الاستقبال والرعاية</p>
+                            <p class="portrait-card__bio">
+                                استقبال يبعث على الطمأنينة، وعناية تمريضية متقنة، ومرافقة إنسانية لطيفة لكل مريض وعائلته في كل زيارة.
+                            </p>
+                        </article>
+                    </div>
                 </div>
             </div>
         </section>
 
+        <!-- 04 — Reading Room & Cookbook Spread -->
+        {% include "home-publications.njk" %}

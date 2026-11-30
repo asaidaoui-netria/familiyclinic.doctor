@@ -1,28 +1,95 @@
 {% macro illustration(image, className='', eager=false, alt='', sizes='(max-width: 768px) 120px, 180px') %}
 <img class="{{ className }}" src="{{ image.src }}" srcset="{{ image.small }} 240w, {{ image.src }} 640w" sizes="{{ sizes }}" width="{{ image.width }}" height="{{ image.height }}" alt="{{ alt }}" loading="{% if eager %}eager{% else %}lazy{% endif %}" decoding="async">
 {% endmacro %}
+
 {% macro author(p) %}
 <p class="publication-author">{{ p.copy.by }} <a href="{% if p.locale != 'en' %}/{{ p.locale }}{% endif %}/about.html#dr-said-alaoui">{{ p.author }}</a></p>
 {% endmacro %}
-{% macro categories(p) %}
-<details class="publication-mobile-nav">
-<summary>{{ p.copy.navigation }}</summary>
-<nav aria-label="{{ p.copy.navigation }}">
-{% for c in p.categories %}{% if c.id == 'B' %}<a href="{{ p.book.url }}"{% if p.kind == 'book' or p.kind == 'recipe' %} aria-current="page"{% endif %}>{{ p.book.title }}</a>{% endif %}<a href="{{ c.url }}"{% if p.category.id == c.id %} aria-current="page"{% endif %}>{{ c.title | publicationText(p.locale) | safe }} <span>{{ c.articles | length }}</span></a>{% endfor %}
-</nav></details>
-<aside class="publication-sidebar">
-<h2>{{ p.copy.navigation }}</h2>
-<nav aria-label="{{ p.copy.navigation }}">
-{% for c in p.categories %}{% if c.id == 'B' %}<a href="{{ p.book.url }}"{% if p.kind == 'book' or p.kind == 'recipe' %} aria-current="page"{% endif %}>{{ p.book.title }}</a>{% endif %}<a href="{{ c.url }}"{% if p.category.id == c.id %} aria-current="page"{% endif %}>{{ c.title | publicationText(p.locale) | safe }} <span>{{ c.articles | length }}</span></a>{% endfor %}
-</nav></aside>
+
+{% macro searchButton(p, compact=false) %}
+<button type="button" class="publication-search-trigger{% if compact %} publication-search-trigger--compact{% endif %}" data-search-trigger hidden aria-haspopup="dialog" aria-controls="fc-pub-search-dialog">
+  <svg class="publication-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.75"/><path d="M13.5 13.5L17.25 17.25"/></svg>
+  <span class="publication-search-trigger__label">{{ p.copy.searchButton }}</span>
+  <kbd class="publication-kbd" aria-hidden="true">⌘K</kbd>
+</button>
 {% endmacro %}
+
+{% macro categories(p) %}
+<div class="publication-mobile-tools">
+  {{ searchButton(p, true) }}
+  <details class="publication-mobile-nav">
+    <summary>{{ p.copy.navigation }}</summary>
+    <nav aria-label="{{ p.copy.navigation }}">
+      {% for c in p.categories %}{% if c.id == 'B' %}<a href="{{ p.book.url }}"{% if p.kind == 'book' or p.kind == 'recipe' %} aria-current="page"{% endif %}>{{ p.book.title }} <span>{{ p.book.recipes | length }}</span></a>{% endif %}<a href="{{ c.url }}"{% if p.category.id == c.id %} aria-current="page"{% endif %}>{{ c.title | publicationText(p.locale) | safe }} <span>{{ c.articles | length }}</span></a>{% endfor %}
+    </nav>
+  </details>
+</div>
+<aside class="publication-sidebar">
+  {{ searchButton(p) }}
+  <h2>{{ p.copy.navigation }}</h2>
+  <nav aria-label="{{ p.copy.navigation }}">
+    {% for c in p.categories %}{% if c.id == 'B' %}<a href="{{ p.book.url }}"{% if p.kind == 'book' or p.kind == 'recipe' %} aria-current="page"{% endif %}>{{ p.book.title }} <span>{{ p.book.recipes | length }}</span></a>{% endif %}<a href="{{ c.url }}"{% if p.category.id == c.id %} aria-current="page"{% endif %}>{{ c.title | publicationText(p.locale) | safe }} <span>{{ c.articles | length }}</span></a>{% endfor %}
+  </nav>
+</aside>
+{% endmacro %}
+
 {% macro contents(p) %}
 {% if p.toc | length %}
 <aside class="publication-contents">
-<h2>{{ p.copy.contents }}</h2>
-<nav aria-label="{{ p.copy.contents }}">{% for item in p.toc %}<a href="#{{ item.id }}">{{ item.title | publicationText(p.locale) | safe }}</a>{% endfor %}</nav>
-<a class="publication-contents-back" href="{{ p.category.url }}"><span aria-hidden="true">{{ p.copy.backArrow }}</span> {{ p.copy.back }}</a>
+  <h2>{{ p.copy.contents }}</h2>
+  <nav aria-label="{{ p.copy.contents }}">{% for item in p.toc %}<a href="#{{ item.id }}">{{ item.title | publicationText(p.locale) | safe }}</a>{% endfor %}</nav>
+  <a class="publication-contents-back" href="{{ p.category.url }}"><span aria-hidden="true">{{ p.copy.backArrow }}</span> {{ p.copy.back }}</a>
 </aside>
 <details class="publication-mobile-contents"><summary>{{ p.copy.contents }}</summary><nav aria-label="{{ p.copy.contents }}">{% for item in p.toc %}<a href="#{{ item.id }}">{{ item.title | publicationText(p.locale) | safe }}</a>{% endfor %}</nav></details>
 {% endif %}
+{% endmacro %}
+
+{% macro searchDialog(p) %}
+{% set pc = p.copy %}
+<dialog class="publication-search-dialog" id="fc-pub-search-dialog" aria-labelledby="fc-pub-search-title">
+  <div class="publication-search-modal">
+    <div class="publication-search-modal__header">
+      <h2 id="fc-pub-search-title" class="publication-sr-only">{{ pc.searchLabel }}</h2>
+      <div class="publication-search-field">
+        <svg class="publication-icon publication-search-field__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.75"/><path d="M13.5 13.5L17.25 17.25"/></svg>
+        <input
+          type="text"
+          id="fc-pub-search-modal-input"
+          class="publication-search-input"
+          inputmode="search"
+          enterkeyhint="search"
+          autocomplete="off"
+          spellcheck="false"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="fc-pub-search-modal-list"
+          aria-label="{{ pc.searchLabel }}"
+          placeholder="{{ pc.searchDialogPlaceholder }}"
+          data-pub-search-modal-input
+        >
+        <button type="button" class="publication-search-clear" data-pub-search-modal-clear hidden aria-label="{{ pc.searchClear }}">
+          <svg class="publication-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg>
+        </button>
+      </div>
+      <button type="button" class="publication-search-close" data-pub-search-close aria-label="{{ pc.searchClose }}">
+        <svg class="publication-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>
+      </button>
+    </div>
+    <div class="publication-search-modal__filters" role="group" aria-label="{{ pc.searchLabel }}">
+      <button type="button" class="publication-filter-pill is-active" data-pub-search-scope="all" aria-pressed="true">{{ pc.searchAll }}</button>
+      <button type="button" class="publication-filter-pill" data-pub-search-scope="article" aria-pressed="false">{{ pc.searchArticles }}</button>
+      <button type="button" class="publication-filter-pill" data-pub-search-scope="recipe" aria-pressed="false">{{ pc.searchRecipes }}</button>
+      <span class="publication-search-status" data-pub-search-modal-status role="status" aria-live="polite"></span>
+    </div>
+    <div class="publication-search-modal__body">
+      <ul class="publication-search-list" id="fc-pub-search-modal-list" role="listbox" data-pub-search-modal-list></ul>
+    </div>
+    <div class="publication-search-modal__footer" aria-hidden="true">
+      <span><kbd class="publication-kbd">↑↓</kbd> {{ pc.searchHintNav }}</span>
+      <span><kbd class="publication-kbd">↵</kbd> {{ pc.searchHintOpen }}</span>
+      <span><kbd class="publication-kbd">Esc</kbd> {{ pc.searchHintClose }}</span>
+    </div>
+  </div>
+</dialog>
 {% endmacro %}

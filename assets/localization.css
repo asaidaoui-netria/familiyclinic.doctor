@@ -1,47 +1,61 @@
 /* Localization Styles for Family Clinic Website */
 
-/* French Typography (current Inter font works well for French) */
+/* French Typography */
 [lang="fr"] {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    line-height: 1.6;
+    font-family: var(--font-sans);
+    line-height: 1.65;
 }
 
-/* Language Switcher Component */
+/* Language Switcher Component — Editorial, borderless desktop chrome */
 .language-switcher {
     position: relative;
-    margin-left: 1rem;
+    margin-inline-start: 1rem;
+    padding-inline-start: 1rem;
+    border-inline-start: 1px solid var(--hairline);
 }
 
 .language-switcher__toggle {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    min-height: 44px;
-    padding: 0.5rem 0.75rem;
+    gap: 0.25rem;
+    min-height: 36px;
+    padding: 0.375rem 0.375rem;
     background: transparent;
-    border: 1px solid var(--color-border);
-    border-radius: 0.375rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
     cursor: pointer;
-    font-size: 0.875rem;
-    color: var(--color-body);
-    transition: all 0.2s ease;
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--ink-faint);
+    transition:
+        background-color var(--duration-fast) ease,
+        border-color var(--duration-fast) ease,
+        color var(--duration-fast) ease;
 }
 
-.language-switcher__toggle:hover {
-    background-color: var(--color-surface);
-    border-color: var(--color-muted);
+@media (hover: hover) and (pointer: fine) {
+    .language-switcher__toggle:hover {
+        color: var(--ink);
+    }
 }
 
 .language-switcher__current {
-    font-weight: 500;
-    min-width: 2rem;
+    font-weight: 600;
+    min-width: 1.35rem;
     text-align: center;
 }
 
 .language-switcher__icon {
-    width: 1rem;
-    height: 1rem;
-    transition: transform 0.2s ease;
+    width: 0.9375rem;
+    height: 0.9375rem;
+    color: currentColor;
+    transition: transform var(--duration-base) var(--ease-out);
+}
+
+.language-switcher__toggle[aria-expanded="true"] {
+    color: var(--ink);
 }
 
 .language-switcher__toggle[aria-expanded="true"] .language-switcher__icon {
@@ -50,26 +64,35 @@
 
 .language-switcher__menu {
     position: absolute;
-    top: 100%;
-    right: 0;
-    background: var(--surface);
-    border-radius: 0.5rem;
+    top: calc(100% + 0.5rem);
+    inset-inline-end: 0;
+    background: var(--surface-elevated);
+    border-radius: var(--radius-card);
     border: 1px solid var(--hairline);
-    min-width: 120px;
+    box-shadow: var(--shadow-md);
+    min-width: 144px;
     z-index: 1000;
     opacity: 0;
     visibility: hidden;
-    transform: translateY(-8px);
-    transition: all 0.2s ease;
+    transform-origin: top right;
+    transform: translateY(-6px) scale(0.98);
+    transition:
+        opacity var(--duration-fast) var(--ease-out),
+        transform var(--duration-base) var(--ease-out),
+        visibility var(--duration-fast) ease;
     list-style: none;
-    padding: 0.5rem 0;
-    margin: 0.25rem 0 0 0;
+    padding: 0.375rem;
+    margin: 0;
+}
+
+[dir="rtl"] .language-switcher__menu {
+    transform-origin: top left;
 }
 
 .language-switcher__menu.show {
     opacity: 1;
     visibility: visible;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
 }
 
 .language-switcher__menu li {
@@ -79,39 +102,45 @@
 .language-switcher__menu a {
     display: flex;
     align-items: center;
-    min-height: 44px;
-    padding: 0.5rem 1rem;
-    color: var(--color-body);
+    justify-content: space-between;
+    min-height: 40px;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-sm);
+    color: var(--ink-soft);
     text-decoration: none;
     font-size: 0.875rem;
-    transition: background-color 0.2s ease;
+    font-weight: 500;
+    transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
 }
 
-.language-switcher__menu a:hover {
-    background-color: var(--color-surface);
-    color: var(--color-heading);
+@media (hover: hover) and (pointer: fine) {
+    .language-switcher__menu a:hover {
+        background-color: var(--surface-soft);
+        color: var(--ink);
+    }
 }
 
 .language-switcher__menu a.active {
-    background-color: var(--color-primary-tint);
-    color: var(--color-primary);
-    font-weight: 500;
+    background-color: var(--surface-tint);
+    color: var(--accent);
+    font-weight: 600;
 }
 
 /* Mobile adjustments */
 @media (max-width: 768px) {
     .language-switcher {
-        margin-left: 0.5rem;
+        margin-inline-start: 0;
+        padding-inline-start: 0;
+        border-inline-start: 0;
     }
 
     .language-switcher__toggle {
-        padding: 0.375rem 0.5rem;
-        font-size: 0.75rem;
+        font-size: 0.875rem;
+        color: var(--ink);
     }
 
     .language-switcher__menu {
-        right: 0;
-        min-width: 100px;
+        min-width: 0;
     }
 }
 
@@ -120,14 +149,9 @@
     line-height: 1.1;
 }
 
-[lang="fr"] .team-member__name {
-    line-height: 1.2;
-}
-
-/* Ensure proper text flow for French content */
-[lang="fr"] p:not(.team-member__title):not(.team-preview__subtitle):not(.team__subtitle) {
-    text-align: left;
-    hyphens: auto;
+[lang="fr"] .team-member__name,
+[lang="fr"] .portrait-card__name {
+    line-height: 1.25;
 }
 
 [lang="fr"] .btn {
@@ -138,54 +162,16 @@
 [lang="ar"] {
     font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     line-height: 1.8;
-    /* Increased for Arabic readability */
     direction: rtl;
     text-align: right;
 }
 
-/* RTL Layout Adjustments */
 [dir="rtl"] {
     direction: rtl;
     text-align: right;
 }
 
-/* Header RTL Adjustments */
-[dir="rtl"] .header__container {
-    flex-direction: row-reverse;
-}
-
-/* Header Logo RTL - Logo on left side of Arabic text */
-[dir="rtl"] .header__logo {
-    flex-direction: row-reverse;
-}
-
-[dir="rtl"] .header__logo-link {
-    flex-direction: row-reverse;
-}
-
-[dir="rtl"] .footer__logo-link {
-    flex-direction: row-reverse;
-}
-
-[dir="rtl"] .nav__list {
-    flex-direction: row-reverse;
-}
-
-[dir="rtl"] .nav__link {
-    text-align: right;
-}
-
-[dir="rtl"] .language-switcher {
-    margin-right: 1rem;
-    margin-left: 0;
-}
-
-[dir="rtl"] .language-switcher__menu {
-    left: 0;
-    right: auto;
-}
-
-/* RTL Language Switcher Menu Items Fix */
+/* RTL Language Switcher Menu Items */
 [dir="rtl"] .language-switcher__menu a {
     text-align: right;
     direction: rtl;
@@ -206,19 +192,16 @@
 /* Team Section RTL */
 [dir="rtl"] .team-member {
     text-align: center;
-    /* Keep team members centered for visual consistency */
 }
 
 [dir="rtl"] .team-preview__grid {
     direction: rtl;
 }
 
-/* Ensure team preview subtitle stays centered in RTL */
 [dir="rtl"] .team-preview__subtitle {
     text-align: center;
 }
 
-/* Ensure team member elements stay centered in RTL */
 [dir="rtl"] .team-member__title,
 [dir="rtl"] .team-member__description {
     text-align: center;
@@ -239,12 +222,6 @@
     text-align: right;
 }
 
-/* Services Page RTL */
-[dir="rtl"] .services-nav__link {
-    text-align: right;
-    padding: 0.75rem 0 0.75rem 1rem;
-}
-
 /* Contact Page RTL */
 [dir="rtl"] .contact-info {
     text-align: right;
@@ -262,23 +239,6 @@
     text-align: right;
 }
 
-[dir="rtl"] .map-section__directions-list {
-    padding-right: 1.5rem;
-    padding-left: 0;
-    text-align: right;
-}
-
-[dir="rtl"] .map-section__directions-list li {
-    text-align: right;
-    padding-right: 1.5rem !important;
-    padding-left: 0 !important;
-}
-
-[dir="rtl"] .map-section__directions-list li::before {
-    right: 0 !important;
-    left: auto !important;
-}
-
 [dir="rtl"] .faq-item {
     text-align: right;
 }
@@ -293,15 +253,10 @@
 }
 
 /* Footer RTL */
-[dir="rtl"] .footer__content {
-    flex-direction: row-reverse;
-}
-
 [dir="rtl"] .footer__section {
     text-align: right;
 }
 
-/* Ensure footer section titles are right-aligned in RTL */
 [dir="rtl"] .footer__section-title {
     text-align: right;
 }
@@ -312,114 +267,69 @@
     padding-left: 0;
 }
 
-/* Ensure footer links are properly aligned under their section titles */
 [dir="rtl"] .footer__links li {
     text-align: right;
 }
 
-[dir="rtl"] .footer__link {
+[dir="rtl"] .footer__links .footer__link {
     text-align: right;
     display: inline-block;
-    width: 100%;
 }
 
-[dir="rtl"] .footer__bottom {
-    text-align: right;
-    flex-direction: row-reverse;
-    /* Ensure proper RTL flex order */
-}
-
-/* Ensure footer powered-by section doesn't wrap in RTL */
 [dir="rtl"] .footer__powered-by {
     white-space: nowrap;
-    text-align: right;
     flex-shrink: 0;
-    /* Prevent shrinking that could cause wrapping */
 }
 
 /* Fix phone number formatting in RTL - keep + sign on left */
-[dir="rtl"] a[href^="tel:"] {
+[dir="rtl"] a[href^="tel:"]:not(.btn) {
     direction: ltr;
     unicode-bidi: embed;
 }
 
 /* Mobile RTL Adjustments */
 @media (max-width: 768px) {
-    [dir="rtl"] .header__mobile-menu {
-        left: 1rem;
-        right: auto;
-    }
-
-    [dir="rtl"] .services-nav {
-        justify-content: flex-start;
-    }
-
-    [dir="rtl"] .language-switcher {
-        margin-right: 0.5rem;
-        margin-left: 0;
-    }
-
     [dir="rtl"] .nav--open .language-switcher {
         margin: 1rem 0 0;
     }
 
-    /* Ensure footer powered-by doesn't wrap on mobile in RTL */
     [dir="rtl"] .footer__powered-by {
         white-space: nowrap;
         font-size: 0.75rem;
-        /* Slightly smaller on mobile if needed */
     }
 }
 
 /* Arabic-specific content adjustments */
 [lang="ar"] .hero__title {
-    line-height: 1.2;
-    font-weight: 600;
+    line-height: 1.32;
+    font-weight: 700;
+    letter-spacing: 0;
 }
 
-[lang="ar"] .team-member__name {
-    line-height: 1.3;
-    font-weight: 600;
+[lang="ar"] .section-title,
+[lang="ar"] .book-spotlight__title {
+    letter-spacing: 0;
+    line-height: 1.38;
+}
+
+[lang="ar"] .team-member__name,
+[lang="ar"] .portrait-card__name {
+    line-height: 1.4;
+    font-weight: 700;
 }
 
 [lang="ar"] .contact-details__day-time {
     text-align: left;
 }
 
-/* Ensure proper text flow for Arabic content */
-[lang="ar"] p:not(.team__subtitle):not(.team-member__title) {
-    text-align: right;
-    hyphens: auto;
-    word-spacing: 0.1em;
-}
-
 [lang="ar"] .btn {
     white-space: nowrap;
-    font-weight: 500;
+    font-weight: 600;
 }
 
-/* Arabic button text adjustments */
-[lang="ar"] .btn--primary,
-[lang="ar"] .btn--secondary {
-    letter-spacing: 0.02em;
-}
-
-/* Arabic list styling - inherit from main styles for consistency */
-[lang="ar"] ul,
-[lang="ar"] ol {
-    padding-right: 1.5rem;
-    padding-left: 0;
-}
-
-/* Service detail lists - RTL bullet positioning */
-[dir="rtl"] .service-detail__list li {
-    padding-left: 0;
-    padding-right: 1.5rem;
-}
-
-[dir="rtl"] .service-detail__list li::before {
-    left: auto;
-    right: 0;
+:where([lang="ar"]) ul:not([class]),
+:where([lang="ar"]) ol:not([class]) {
+    padding-inline-start: 1.5rem;
 }
 
 /* Arabic form inputs */
@@ -428,4 +338,11 @@
 [lang="ar"] select {
     text-align: right;
     direction: rtl;
+}
+
+@media (max-width: 480px) {
+    [lang="fr"] .btn:not(.header__call),
+    [lang="ar"] .btn:not(.header__call) {
+        white-space: normal;
+    }
 }

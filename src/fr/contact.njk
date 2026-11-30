@@ -7,148 +7,175 @@ activeNav: contact
 indexable: true
 stylesheets: [styles.css, contact.css, localization.css]
 scripts: [script.js, localization.js, contact.js]
-title: "Nous Contacter - Family Clinic | Prenez Contact"
-description: "Contactez Family Clinic pour des rendez-vous, des questions ou des demandes générales à Kenitra, Maroc."
+title: "Contacter Family Clinic | Rendez-vous, Horaires & Accès à Kénitra"
+description: "Joignez Family Clinic à Ouled Oujih, Kénitra par téléphone ou sur place. Horaires d’ouverture, itinéraire près de la mosquée Ar-Rayan et informations pratiques pour votre première visite."
 ---
+{% set contactExtra = clinicPages.locales[locale].contact %}
 
-        <!-- Contact Hero Section -->
+        <!-- Editorial Contact Header -->
         <section class="contact-hero">
             <div class="container">
                 <div class="contact-hero__content">
-                    <p class="hero__eyebrow">CONTACT</p>
-                    <h1 class="contact-hero__title">Prenez Contact</h1>
+                    <span class="hero__eyebrow">{{ contactExtra.heroEyebrow }}</span>
+                    <h1 class="contact-hero__title">Prendre Contact</h1>
                     <p class="contact-hero__description">
-                        Nous sommes là pour vous aider, vous et votre famille. Contactez-nous pour des rendez-vous, des
-                        questions, ou pour en savoir plus sur nos services de santé complets.
+                        Qu’il s’agisse d’une première consultation, d’un suivi familial ou d’un renseignement sur l’une de nos neuf disciplines, notre accueil se tient à votre écoute par téléphone comme au cabinet.
                     </p>
+                    <div class="contact-hero__status">
+                        {% include "clinic-status.njk" %}
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Notice Banner Section -->
-        <!-- <section class="notice-banner" id="notice-banner">
-            <div class="notice-banner__container">
-                <div class="notice-banner__content">
-                    <div class="notice-banner__text">
-                        <h3 class="notice-banner__title">Avis Important</h3>
-                        <p class="notice-banner__message">
-                            La clinique sera fermée du <strong>4 Août</strong> au <strong>24 Août</strong>
-                            pour les vacances d'été annuelles.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section> -->
-
-        <!-- Contact Information Section -->
+        <!-- Typographic Contact Ledger -->
         <section class="contact-info">
-            <div class="contact-info__container">
+            <div class="container">
                 {% include "contact-details.njk" %}
             </div>
         </section>
 
-        <!-- Map Section -->
-        <section class="map-section" id="map-section">
-            <div class="map-section__container">
-                <h3 class="map-section__title">Nous Trouver</h3>
+        <!-- Find Us / Map Section -->
+        <section class="map-section section--warm" id="map-section">
+            <div class="container">
+                <div class="map-section__header" data-reveal>
+                    <span class="section-eyebrow">{{ contactExtra.mapEyebrow }}</span>
+                    <h2 class="map-section__title">Nous Trouver</h2>
+                </div>
                 <div class="map-section__content">
-                    <div class="map-section__map">
+                    <div class="map-section__map" data-reveal>
                         <iframe
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d401.43216058873656!2d-6.621467983204455!3d34.26471722551217!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda7590b1fc37cd3%3A0x7ce3ec2840772cca!2z2LnZitin2K_YqSDYp9mE2KPYs9ix2Kk!5e0!3m2!1sfr!2sma!4v1754830762622!5m2!1sfr!2sma"
                             width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade" title="Carte de localisation Family Clinic">
                         </iframe>
                     </div>
-                    <div class="map-section__info">
-                        <h4 class="map-section__info-title">Comment Nous Rejoindre</h4>
-                        <p class="map-section__info-text">
-                            Nous sommes situés dans le quartier Ouled Oujih de Kenitra, près de la mosquée Ar-Rayan,
-                            facilement accessible en voiture, par les transports publics ou à pied.
-                        </p>
-                        <div class="map-section__directions">
-                            <h5 class="map-section__directions-title">Directions</h5>
-                            <ul class="map-section__directions-list">
-                                <li>Depuis la Gare de Kenitra : 14 minutes en voiture</li>
-                                <li>Bus Publics : Lignes 5, 12, 14 et 16</li>
-                                <li>Parking : Stationnement gratuit dans la rue. Places limitées disponibles.</li>
-                            </ul>
+                    <div class="map-section__info" data-reveal data-reveal-delay="1">
+                        <div class="map-section__photo-wrap">
+                            <img src="/assets/images/optimized/clinic/clinic_entrance_desktop_800x400.jpg"
+                                srcset="/assets/images/optimized/clinic/clinic_entrance_mobile_600x300.jpg 600w, /assets/images/optimized/clinic/clinic_entrance_desktop_800x400.jpg 800w"
+                                sizes="(max-width: 900px) 100vw, 440px"
+                                width="800"
+                                height="400"
+                                alt="{{ contactExtra.entranceAlt }}"
+                                class="map-section__photo"
+                                loading="lazy">
+                        </div>
+                        <div class="map-section__info-body">
+                            <h3 class="map-section__info-title">Comment Nous Rejoindre</h3>
+                            <p class="map-section__info-text">
+                                Le cabinet vous accueille au cœur du quartier calme d’Ouled Oujih à Kénitra, à quelques pas de la mosquée Ar-Rayan. Il est aisément accessible en voiture, en bus ou à pied.
+                            </p>
+                            <div class="map-section__directions">
+                                <h4 class="map-section__directions-title">Repères d’accès</h4>
+                                <ul class="map-section__directions-list">
+                                    <li>Depuis la gare de Kénitra : environ 14 minutes en voiture</li>
+                                    <li>Bus urbains : lignes 5, 12, 14 et 16</li>
+                                    <li>Stationnement : gratuit dans la rue à proximité (places parfois limitées aux heures d’affluence)</li>
+                                </ul>
+                            </div>
+                            <div class="map-section__actions">
+                                <a href="{{ site.contact.mapUrl }}" class="btn btn--primary" target="_blank" rel="noopener noreferrer">
+                                    <span>{{ contactExtra.openInMaps }}</span>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- FAQ Section -->
+        <!-- Minimal Hairline FAQ Accordion -->
         <section class="faq-section">
             <div class="faq-section__container">
-                <h3 class="faq-section__title">Questions Fréquemment Posées</h3>
+                <div class="faq-section__header" data-reveal>
+                    <span class="section-eyebrow">{{ contactExtra.faqEyebrow }}</span>
+                    <h2 class="faq-section__title">Questions Fréquemment Posées</h2>
+                </div>
                 <div class="faq-section__list">
                     <div class="faq-item">
-                        <button class="faq-item__question" aria-expanded="false" aria-controls="faq-fr-1">
-                            Comment puis-je prendre un rendez-vous ?
+                        <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-fr-1">
+                            <span>Comment puis-je prendre un rendez-vous ?</span>
                             <span class="faq-item__icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-item__answer" id="faq-fr-1">
-                            <p>Vous pouvez prendre un rendez-vous en nous appelant au {{ site.contact.phone }}, ou en nous
-                                rendant visite en personne pendant nos heures d'ouverture.</p>
+                            <div class="faq-item__answer-inner">
+                                <div class="faq-item__answer-content">
+                                    <p>Il vous suffit d’appeler notre accueil au {{ site.contact.phone }} ou de passer au cabinet pendant nos horaires d’ouverture ; nous conviendrons ensemble du créneau qui vous convient.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-item__question" aria-expanded="false" aria-controls="faq-fr-2">
-                            Quels documents dois-je apporter à ma première visite ?
+                        <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-fr-2">
+                            <span>Quels documents dois-je apporter à ma première visite ?</span>
                             <span class="faq-item__icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-item__answer" id="faq-fr-2">
-                            <p>Veuillez apporter votre pièce d'identité, tout dossier médical antérieur, la liste de vos
-                                médicaments actuels, et les informations d'assurance si applicable.</p>
+                            <div class="faq-item__answer-inner">
+                                <div class="faq-item__answer-content">
+                                    <p>Merci de vous munir d’une pièce d’identité, de vos anciens comptes rendus ou bilans médicaux, de la liste de vos traitements en cours ainsi que de votre attestation d’assurance le cas échéant.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-item__question" aria-expanded="false" aria-controls="faq-fr-3">
-                            Acceptez-vous les patients sans rendez-vous ?
+                        <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-fr-3">
+                            <span>Acceptez-vous les patients sans rendez-vous ?</span>
                             <span class="faq-item__icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-item__answer" id="faq-fr-3">
-                            <p>Oui, nous acceptons les patients sans rendez-vous. Cependant, nous recommandons de
-                                prendre
-                                un rendez-vous pour garantir la disponibilité.</p>
+                            <div class="faq-item__answer-inner">
+                                <div class="faq-item__answer-content">
+                                    <p>Oui, nous accueillons volontiers les patients sans rendez-vous. Un appel préalable reste toutefois conseillé afin que nous puissions vous réserver un temps d’écoute sans hâte.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-item__question" aria-expanded="false" aria-controls="faq-fr-4">
-                            Quelles langues parlez-vous ?
+                        <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-fr-4">
+                            <span>Quelles langues parlez-vous ?</span>
                             <span class="faq-item__icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-item__answer" id="faq-fr-4">
-                            <p>Notre équipe parle anglais, français et arabe pour assurer une communication claire avec
-                                tous nos patients.</p>
+                            <div class="faq-item__answer-inner">
+                                <div class="faq-item__answer-content">
+                                    <p>L’accueil et les consultations se déroulent couramment en français, en arabe et en anglais, afin que chaque nuance de votre santé soit exprimée et comprise avec clarté.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-item__question" aria-expanded="false" aria-controls="faq-fr-5">
-                            Y a-t-il un parking disponible ?
+                        <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-fr-5">
+                            <span>Y a-t-il un parking disponible ?</span>
                             <span class="faq-item__icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-item__answer" id="faq-fr-5">
-                            <p>Oui, nous avons un parking gratuit dans la rue. Veuillez noter que le parking est limité
-                                et peut être soumis à la disponibilité.</p>
+                            <div class="faq-item__answer-inner">
+                                <div class="faq-item__answer-content">
+                                    <p>Oui, le stationnement dans les rues adjacentes est gratuit. Les places pouvant être plus rares aux heures de pointe, nous vous conseillons d’arriver quelques minutes en avance.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-item__question" aria-expanded="false" aria-controls="faq-fr-6">
-                            La clinique est-elle accessible en fauteuil roulant ?
+                        <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-fr-6">
+                            <span>La clinique est-elle accessible en fauteuil roulant ?</span>
                             <span class="faq-item__icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-item__answer" id="faq-fr-6">
-                            <p>Oui, la clinique est accessible en fauteuil roulant.</p>
+                            <div class="faq-item__answer-inner">
+                                <div class="faq-item__answer-content">
+                                    <p>Oui, le cabinet est entièrement accessible en fauteuil roulant, et notre équipe se tient toujours prête à vous aider dès votre arrivée.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-

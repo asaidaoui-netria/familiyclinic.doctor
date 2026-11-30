@@ -69,11 +69,27 @@ export const CATEGORIES = [
 
 const AUTHOR = 'Dr. Said-Alaoui Moulay Abdellah';
 const ARTICLE_LOCALES = ['en', 'fr', 'ar'];
+// Maps each publication category to the most relevant clinic service index in site.serviceAnchors:
+// 0 = Family Medicine, 1 = Holistic Consultations, 3 = Naturopathy
+const CATEGORY_SERVICE_INDEX = { A: 3, E: 1, F: 0, B: 1, C: 3, D: 3, H: 0 };
+
 export const prefix = locale => locale === 'en' ? '' : `/${locale}`;
 export const articleUrl = (locale, slug) => `${prefix(locale)}/publications/${slug}/`;
 export const categoryUrl = (locale, slug) => `${prefix(locale)}/publications/categories/${slug}/`;
+export const searchIndexUrl = locale => `${prefix(locale)}/publications/search-index.json`;
 const catalogUrl = locale => `${prefix(locale)}/publications/`;
 const compact = summary => summary.replace(/\s+/g, ' ').trim();
+
+function careServiceFor(categoryId, locale) {
+  const index = CATEGORY_SERVICE_INDEX[categoryId] ?? 0;
+  const anchor = site.serviceAnchors[locale]?.[index] || site.serviceAnchors.en[index];
+  const name = site.locales[locale]?.services?.[index] || site.locales.en.services[index];
+  return {
+    name,
+    anchor,
+    url: `${site.localizedUrl('services', locale)}#${anchor}`,
+  };
+}
 
 function description(summary) {
   const clean = compact(summary);
@@ -171,6 +187,7 @@ export function buildLibrary(records) {
     const categories = CATEGORIES.map(category => ({
       ...category, title: category[locale], description: category.description[locale],
       url: categoryUrl(locale, category.slug),
+      careService: careServiceFor(category.id, locale),
       articles: records.filter(record => record.categoryId === category.id)
         .map(record => editions.get(`${record.id}/${locale}`)).filter(Boolean),
     }));
@@ -240,6 +257,7 @@ export function buildLibrary(records) {
     urls.add(page.permalink);
     page.outputPath = page.permalink.slice(1) + 'index.html';
     page.author = page.locale === 'ar' ? 'الدكتور سعيد العلوي مولاي عبد الله' : AUTHOR;
+    page.searchIndexUrl = searchIndexUrl(page.locale);
     if (page.indexable) page.structuredData = schema(page);
   }
   return {pages, catalogs, categories: CATEGORIES, records};

@@ -1,19 +1,95 @@
 <header class="publication-hero">
-<div><h1>{{ p.title | publicationText(p.locale) | safe }}</h1><p class="publication-intro">{{ p.description | publicationText(p.locale) | safe }}</p>{{ author(p) }}</div>
+  <div class="publication-hero__content">
+    <p class="publication-eyebrow">{{ pc.libraryEyebrow }}</p>
+    <h1>{{ p.title | publicationText(p.locale) | safe }}</h1>
+    <p class="publication-intro">{{ p.description | publicationText(p.locale) | safe }}</p>
+    {{ author(p) }}
+  </div>
+  <div class="publication-hero__aside">
+    <div class="publication-search-inline" data-pub-search-inline hidden>
+      <div class="publication-search-field publication-search-field--hero">
+        <svg class="publication-icon publication-search-field__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.75"/><path d="M13.5 13.5L17.25 17.25"/></svg>
+        <input
+          type="text"
+          id="fc-pub-search-inline-input"
+          class="publication-search-input"
+          inputmode="search"
+          enterkeyhint="search"
+          autocomplete="off"
+          spellcheck="false"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="fc-pub-search-inline-list"
+          aria-label="{{ pc.searchLabel }}"
+          placeholder="{{ pc.searchPlaceholder }}"
+          data-pub-search-inline-input
+        >
+        <button type="button" class="publication-search-clear" data-pub-search-inline-clear hidden aria-label="{{ pc.searchClear }}">
+          <svg class="publication-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg>
+        </button>
+        <button type="button" class="publication-search-shortcut" data-search-trigger aria-haspopup="dialog" aria-controls="fc-pub-search-dialog" aria-label="{{ pc.searchButton }}">
+          <kbd class="publication-kbd" aria-hidden="true">⌘K</kbd>
+        </button>
+      </div>
+      <div class="publication-search-panel" data-pub-search-inline-panel hidden>
+        <div class="publication-search-panel__bar">
+          <span class="publication-search-status" data-pub-search-inline-status role="status" aria-live="polite"></span>
+        </div>
+        <ul class="publication-search-list" id="fc-pub-search-inline-list" role="listbox" data-pub-search-inline-list></ul>
+      </div>
+    </div>
+    <ul class="publication-stats" aria-label="{{ pc.title }}">
+      <li><strong>{{ p.total }}</strong> <span>{{ pc.articles }}</span></li>
+      <li><strong>{{ p.categories | length }}</strong> <span>{{ pc.topics }}</span></li>
+      <li><strong>{{ p.book.recipes | length }}</strong> <span>{{ pc.recipes }}</span></li>
+    </ul>
+  </div>
 </header>
-<section class="publication-directory" aria-labelledby="publication-browse">
-<div class="publication-section-heading"><h2 id="publication-browse">{{ pc.browse }}</h2></div>
-{% for c in p.categories %}
-{% if c.id == 'B' %}
-<section class="publication-book-feature">
-{{ illustration(p.book.image,'',false,p.book.title) }}
-<div><p class="publication-eyebrow">{{ pc.bookLabel }}</p><h2>{{ pc.bookTitle }}</h2><p>{{ pc.bookDescription }}</p><a class="publication-action" href="{{ p.book.url }}">{{ pc.bookAction }} <span aria-hidden="true">{{ pc.forwardArrow }}</span></a></div>
-</section>
-{% endif %}
-<div class="publication-category-row">
-<div><h2><a href="{{ c.url }}">{{ c.title | publicationText(p.locale) | safe }}</a></h2><p>{{ c.description | publicationText(p.locale) | safe }}</p><a class="publication-action" href="{{ c.url }}">{{ pc.explore }} <span aria-hidden="true">{{ pc.forwardArrow }}</span></a></div>
-<ul>{% for a in c.articles.slice(0,3) %}<li><a href="{{ a.url }}">{{ a.title | publicationText(p.locale) | safe }}</a></li>{% endfor %}</ul>
-{% if c.articles[0].image %}{{ illustration(c.articles[0].image) }}{% endif %}
-</div>
-{% endfor %}
+
+<section class="publication-directory" aria-labelledby="publication-browse" data-category-directory>
+  <div class="publication-section-heading">
+    <h2 id="publication-browse">{{ pc.browse }}</h2>
+    <span>{{ p.total }} {{ pc.articles }}</span>
+  </div>
+  <div class="publication-category-list">
+  {% for c in p.categories %}
+  {% if c.id == 'B' %}
+  </div>
+  <section class="publication-book-feature">
+    <div class="publication-book-feature__cover">
+      {{ illustration(p.book.image,'',false,p.book.title) }}
+    </div>
+    <div class="publication-book-feature__body">
+      <p class="publication-eyebrow">{{ pc.bookLabel }}</p>
+      <h2>{{ pc.bookTitle }}</h2>
+      <p>{{ pc.bookDescription }}</p>
+      <a class="publication-action publication-action--button" href="{{ p.book.url }}">{{ pc.bookAction }} <span class="publication-arrow" aria-hidden="true">{{ pc.forwardArrow }}</span></a>
+    </div>
+  </section>
+  <div class="publication-category-list">
+  {% endif %}
+  <a class="publication-category-card" href="{{ c.url }}" data-category-card data-category-id="{{ c.id }}">
+    {% if c.articles[0].image %}
+    <span class="publication-category-card__backdrop" aria-hidden="true">
+      {{ illustration(c.articles[0].image, 'publication-category-card__art', false, '', '(max-width: 768px) 94vw, 1100px') }}
+      <span class="publication-category-card__scrim"></span>
+    </span>
+    {% endif %}
+    <div class="publication-category-card__inner">
+      <div class="publication-category-card__body">
+        <h3 class="publication-category-card__title">{{ c.title | publicationText(p.locale) | safe }}</h3>
+        <p class="publication-category-card__desc">{{ c.description | publicationText(p.locale) | safe }}</p>
+      </div>
+      <div class="publication-category-card__meta">
+        <span class="publication-category-card__count">{{ c.articles | length }} {{ pc.articles }}</span>
+        <span class="publication-category-card__cta">
+          <span>{{ pc.explore }}</span>
+          <span class="publication-arrow" aria-hidden="true">{{ pc.forwardArrow }}</span>
+        </span>
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+  </div>
 </section>

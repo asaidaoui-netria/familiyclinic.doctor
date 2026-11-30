@@ -83,7 +83,19 @@ test("declared fonts are self-hosted and published", async () => {
   const css = await readOutput("assets/styles.css");
   assert.match(css, /@font-face/, "styles.css declares @font-face");
 
-  const fontFiles = ["inter-latin.woff2", "cairo-arabic.woff2", "cairo-latin.woff2"];
+  const fontFiles = [
+    "inter-latin.woff2",
+    "cairo-arabic.woff2",
+    "cairo-latin.woff2",
+    "cormorant-garamond-latin.woff2",
+    "cormorant-garamond-latin-ext.woff2",
+    "cormorant-garamond-latin-italic.woff2",
+    "cormorant-garamond-latin-ext-italic.woff2",
+    "amiri-arabic-400.woff2",
+    "amiri-latin-400.woff2",
+    "amiri-arabic-700.woff2",
+    "amiri-latin-700.woff2"
+  ];
   for (const file of fontFiles) {
     assert.ok(existsSync(outputPath(`assets/fonts/${file}`)), `assets/fonts/${file} is published`);
     assert.match(css, new RegExp(`url\\(["']?/assets/fonts/${file}["']?\\)`), `${file} is referenced`);
@@ -91,7 +103,7 @@ test("declared fonts are self-hosted and published", async () => {
 
   const localizationCss = await readOutput("assets/localization.css");
   assert.match(localizationCss, /Cairo/, "Arabic stack keeps Cairo");
-  assert.doesNotMatch(localizationCss, /Noto Sans Arabic|Amiri|Tajawal/, "Arabic stack is trimmed to loaded faces");
+  assert.doesNotMatch(localizationCss, /Noto Sans Arabic|Tajawal/, "Arabic stack is trimmed to loaded faces");
 });
 
 test("every generated image declares intrinsic dimensions", async () => {

@@ -7,149 +7,175 @@ activeNav: contact
 indexable: true
 stylesheets: [styles.css, contact.css, localization.css]
 scripts: [script.js, localization.js, contact.js]
-title: "Contact Us - Family Clinic | Get in Touch"
-description: "Contact Family Clinic for appointments, inquiries, or general questions in Kenitra, Morocco."
+title: "Contact Family Clinic | Appointments, Hours & Location in Kenitra"
+description: "Reach Family Clinic in Ouled Oujih, Kenitra by phone or in person. View opening hours, directions near Ar-Rayan Mosque, and answers for your first visit."
 ---
+{% set contactExtra = clinicPages.locales[locale].contact %}
 
-        <!-- Contact Hero Section -->
+        <!-- Editorial Contact Header -->
         <section class="contact-hero">
             <div class="container">
                 <div class="contact-hero__content">
-                    <p class="hero__eyebrow">CONTACT</p>
+                    <span class="hero__eyebrow">{{ contactExtra.heroEyebrow }}</span>
                     <h1 class="contact-hero__title">Get in Touch</h1>
                     <p class="contact-hero__description">
-                        We're here to help you and your family. Contact us for appointments, questions, or to learn more
-                        about our comprehensive healthcare services.
+                        Whether you are arranging a first consultation, following up on ongoing care, or inquiring about one of our nine disciplines, our reception desk is always glad to welcome your call or visit.
                     </p>
+                    <div class="contact-hero__status">
+                        {% include "clinic-status.njk" %}
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Notice Banner Section -->
-        <!-- <section class="notice-banner" id="notice-banner">
-            <div class="notice-banner__container">
-                <div class="notice-banner__content">
-                    <div class="notice-banner__text">
-                        <h3 class="notice-banner__title">Important Notice</h3>
-                        <p class="notice-banner__message">
-                            The clinic will be closed from <strong>August 4</strong> until <strong>August 24</strong>
-                            for annual summer holiday.
-                        </p>
-                    </div>
-
-                </div>
-            </div>
-        </section> -->
-
-        <!-- Contact Information Section -->
+        <!-- Typographic Contact Ledger -->
         <section class="contact-info">
-            <div class="contact-info__container">
+            <div class="container">
                 {% include "contact-details.njk" %}
             </div>
         </section>
 
-        <!-- Map Section -->
-        <section class="map-section" id="map-section">
-            <div class="map-section__container">
-                <h3 class="map-section__title">Find Us</h3>
+        <!-- Find Us / Map Section -->
+        <section class="map-section section--warm" id="map-section">
+            <div class="container">
+                <div class="map-section__header" data-reveal>
+                    <span class="section-eyebrow">{{ contactExtra.mapEyebrow }}</span>
+                    <h2 class="map-section__title">Find Us</h2>
+                </div>
                 <div class="map-section__content">
-                    <div class="map-section__map">
+                    <div class="map-section__map" data-reveal>
                         <iframe
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d401.43216058873656!2d-6.621467983204455!3d34.26471722551217!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda7590b1fc37cd3%3A0x7ce3ec2840772cca!2z2LnZitin2K_YqSDYp9mE2KPYs9ix2Kk!5e0!3m2!1sen!2sma!4v1754830762622!5m2!1sen!2sma"
                             width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade" title="Family Clinic Location Map">
                         </iframe>
                     </div>
-                    <div class="map-section__info">
-                        <h4 class="map-section__info-title">Getting Here</h4>
-                        <p class="map-section__info-text">
-                            We are located in the Ouled Oujih district of Kenitra, close to mosque Ar-Rayan, easily
-                            accessible by car, public
-                            transportation, or on foot.
-                        </p>
-                        <div class="map-section__directions">
-                            <h5 class="map-section__directions-title">Directions</h5>
-                            <ul class="map-section__directions-list">
-                                <li>From Kenitra Train Station: 14-minute drive</li>
-                                <li>Public Bus: Lines 5, 12, 14, and 16</li>
-                                <li>Parking: Free street parking. Limited space available.</li>
-                            </ul>
+                    <div class="map-section__info" data-reveal data-reveal-delay="1">
+                        <div class="map-section__photo-wrap">
+                            <img src="/assets/images/optimized/clinic/clinic_entrance_desktop_800x400.jpg"
+                                srcset="/assets/images/optimized/clinic/clinic_entrance_mobile_600x300.jpg 600w, /assets/images/optimized/clinic/clinic_entrance_desktop_800x400.jpg 800w"
+                                sizes="(max-width: 900px) 100vw, 440px"
+                                width="800"
+                                height="400"
+                                alt="{{ contactExtra.entranceAlt }}"
+                                class="map-section__photo"
+                                loading="lazy">
+                        </div>
+                        <div class="map-section__info-body">
+                            <h3 class="map-section__info-title">Getting Here</h3>
+                            <p class="map-section__info-text">
+                                Our practice sits in the quiet Ouled Oujih neighborhood of Kenitra, just steps from Ar-Rayan Mosque, and is easily reached by car, city bus, or on foot.
+                            </p>
+                            <div class="map-section__directions">
+                                <h4 class="map-section__directions-title">Directions</h4>
+                                <ul class="map-section__directions-list">
+                                    <li>From Kenitra Train Station: approximately 14 minutes by car</li>
+                                    <li>Public Bus: Lines 5, 12, 14, and 16</li>
+                                    <li>Parking: Free street parking nearby (spaces may be limited during busy hours)</li>
+                                </ul>
+                            </div>
+                            <div class="map-section__actions">
+                                <a href="{{ site.contact.mapUrl }}" class="btn btn--primary" target="_blank" rel="noopener noreferrer">
+                                    <span>{{ contactExtra.openInMaps }}</span>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- FAQ Section -->
+        <!-- Minimal Hairline FAQ Accordion -->
         <section class="faq-section">
             <div class="faq-section__container">
-                <h3 class="faq-section__title">Frequently Asked Questions</h3>
+                <div class="faq-section__header" data-reveal>
+                    <span class="section-eyebrow">{{ contactExtra.faqEyebrow }}</span>
+                    <h2 class="faq-section__title">Frequently Asked Questions</h2>
+                </div>
                 <div class="faq-section__list">
                     <div class="faq-item">
-                        <button class="faq-item__question" aria-expanded="false" aria-controls="faq-en-1">
-                            How do I book an appointment?
+                        <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-en-1">
+                            <span>How do I book an appointment?</span>
                             <span class="faq-item__icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-item__answer" id="faq-en-1">
-                            <p>You can book an appointment by calling us at {{ site.contact.phone }}, or visiting us in person
-                                during our opening hours.</p>
+                            <div class="faq-item__answer-inner">
+                                <div class="faq-item__answer-content">
+                                    <p>Simply call our reception desk at {{ site.contact.phone }}, or stop by the clinic in person during opening hours. We will gladly find a convenient time for you.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-item__question" aria-expanded="false" aria-controls="faq-en-2">
-                            What documents should I bring to my first visit?
+                        <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-en-2">
+                            <span>What documents should I bring to my first visit?</span>
                             <span class="faq-item__icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-item__answer" id="faq-en-2">
-                            <p>Please bring your ID, any previous medical records, current medications list, and
-                                insurance information if applicable.</p>
+                            <div class="faq-item__answer-inner">
+                                <div class="faq-item__answer-content">
+                                    <p>Please bring a piece of identification, any prior medical records or lab results, a list of your current medications, and your insurance details if applicable.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-item__question" aria-expanded="false" aria-controls="faq-en-3">
-                            Do you accept walk-in patients?
+                        <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-en-3">
+                            <span>Do you accept walk-in patients?</span>
                             <span class="faq-item__icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-item__answer" id="faq-en-3">
-                            <p>Yes, we accept walk-in patients. However, we recommend booking an appointment to ensure
-                                availability.</p>
+                            <div class="faq-item__answer-inner">
+                                <div class="faq-item__answer-content">
+                                    <p>Yes, walk-in patients are always welcome. Calling ahead is gently encouraged, however, so we can set aside unhurried time for your visit.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-item__question" aria-expanded="false" aria-controls="faq-en-4">
-                            What languages do you speak?
+                        <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-en-4">
+                            <span>What languages do you speak?</span>
                             <span class="faq-item__icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-item__answer" id="faq-en-4">
-                            <p>Our team speaks English, French, and Arabic to ensure clear communication with all our
-                                patients.</p>
+                            <div class="faq-item__answer-inner">
+                                <div class="faq-item__answer-content">
+                                    <p>Consultations and reception are offered fluently in English, French, and Arabic, ensuring every nuance of your health is clearly understood.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-item__question" aria-expanded="false" aria-controls="faq-en-5">
-                            Is parking available?
+                        <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-en-5">
+                            <span>Is parking available?</span>
                             <span class="faq-item__icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-item__answer" id="faq-en-5">
-                            <p>Yes, we have free street parking available. Please note that parking is limited and may
-                                be subject to availability.</p>
+                            <div class="faq-item__answer-inner">
+                                <div class="faq-item__answer-content">
+                                    <p>Yes, free street parking is available along the surrounding streets. Because spaces can fill at peak hours, arriving a few minutes early is helpful.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-item__question" aria-expanded="false" aria-controls="faq-en-6">
-                            Is the clinic wheelchair accessible?
+                        <button class="faq-item__question" type="button" aria-expanded="false" aria-controls="faq-en-6">
+                            <span>Is the clinic wheelchair accessible?</span>
                             <span class="faq-item__icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-item__answer" id="faq-en-6">
-                            <p>Yes, the clinic is wheelchair accessible.</p>
+                            <div class="faq-item__answer-inner">
+                                <div class="faq-item__answer-content">
+                                    <p>Yes, the clinic is fully wheelchair accessible, and our team is always ready to assist on arrival.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-

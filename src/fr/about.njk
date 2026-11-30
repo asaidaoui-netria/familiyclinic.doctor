@@ -7,213 +7,237 @@ activeNav: about
 indexable: true
 stylesheets: [styles.css, about.css, localization.css]
 scripts: [script.js, localization.js]
-title: "À propos de nous - Family Clinic | Soins de santé complets à Kenitra"
-description: "Découvrez la mission de la Family Clinic de fournir des services de santé complets. Rencontrez notre équipe expérimentée de professionnels de santé dédiés à la santé de votre famille."
+title: "À propos de Family Clinic | Philosophie, Valeurs & Équipe à Kénitra"
+description: "Découvrez la philosophie de Family Clinic à Kénitra : médecine familiale intégrative, nutrition thérapeutique et accompagnement attentif avec le Dr Said-Alaoui Moulay Abdellah et Mme Imarhrane Safae."
 ---
+{% set copy = site.locales[locale] %}
+{% set about = clinicPages.locales[locale].about %}
 
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="hero__container">
-                <div class="hero__content">
-                    <p class="hero__eyebrow">À PROPOS DE LA CLINIQUE</p>
-                    <h1 class="hero__title">À propos de la Family Clinic</h1>
-                    <p class="hero__description">
-                        "Le soin qui nous rassemble" - Découvrez notre mission de fournir des soins de santé complets
-                        qui combinent expertise médicale avec une approche humaine, intégrative et tournée vers
-                        l'avenir.
+        <!-- Editorial Monograph Opening -->
+        <section class="about-hero">
+            <div class="container">
+                <div class="about-hero__inner">
+                    <span class="hero__eyebrow">{{ about.heroEyebrow }}</span>
+                    <h1 class="about-hero__title">À propos de Family Clinic</h1>
+                    <p class="about-hero__motto">{{ about.heroSubtitle }}</p>
+                    <p class="about-hero__description">
+                        Fondée à Kénitra en 2021, Family Clinic réunit plus de quarante ans de pratique clinique au sein d’un
+                        cabinet apaisé et attentif, conjuguant rigueur diagnostique, nutrition préventive, écoute profonde
+                        et fidélité de suivi d’une génération à l’autre.
                     </p>
                     <div class="hero__actions">
-                        <a href="tel:{{ site.contact.phone }}" class="btn btn--primary">{{ site.locales[locale].cta.heroCall }}</a>
+                        <a href="tel:{{ site.contact.phone }}" class="btn btn--primary">
+                            <svg class="btn__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2.5 4.25a1.75 1.75 0 0 1 1.75-1.75h2.15c.78 0 1.47.52 1.68 1.27l.72 2.52a1.75 1.75 0 0 1-.46 1.72l-1.1 1.1a12.5 12.5 0 0 0 3.65 3.65l1.1-1.1a1.75 1.75 0 0 1 1.72-.46l2.52.72c.75.21 1.27.9 1.27 1.68v2.15a1.75 1.75 0 0 1-1.75 1.75h-.75C7.92 17.5 2.5 12.08 2.5 5v-.75Z"/>
+                            </svg>
+                            <span>{{ copy.cta.heroCall }}</span>
+                        </a>
+                        <a href="#team" class="btn btn--text">{{ about.heroSecondaryCta }}</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- About Clinic Section -->
-        <section class="about-clinic">
-            <div class="about-clinic__container">
-                <h2 class="about-clinic__title">Notre Mission & Vision</h2>
-                <div class="about-clinic__content">
-                    <div class="about-clinic__text">
+        <!-- Mission & Vision on Pale Sage Wash -->
+        <section class="about-clinic section--warm">
+            <div class="container">
+                <div class="about-clinic__spread">
+                    <div class="about-clinic__intro" data-reveal>
+                        <span class="section-eyebrow">{{ about.missionEyebrow }}</span>
+                        <h2 class="about-clinic__title">Notre Mission &amp; Vision</h2>
                         <p class="about-clinic__description">
-                            Family Clinic incarne une nouvelle façon de vivre la santé : humaine, intégrative et tournée
-                            vers l'avenir.
-                            Nous mettons l'accent sur une médecine personnalisée et bienveillante, adaptée aux besoins
-                            réels des familles.
-                            Notre approche combine expertise médicale, écoute active et ouverture multiculturelle pour
-                            garantir
-                            une prise en charge de qualité, accessible à tous.
+                            Family Clinic est née d’une conviction simple : la médecine mérite d’être humaine, posée et
+                            intégrative, façonnée autour de la vie réelle des familles. Nous unissons la sûreté d’un long
+                            parcours clinique, une écoute sincère et une pédagogie préventive claire afin qu’un soin exigeant
+                            et bienveillant demeure accessible à chaque foyer.
                         </p>
+                    </div>
 
-                        <div class="about-clinic__features">
-                            <div class="about-clinic__feature">
-                                <h3>Une vision holistique</h3>
-                                <p>Nos services englobent la médecine générale, les soins spécialisés, la prévention et
-                                    le bien-être global.
-                                    Chaque patient est accompagné dans toutes les dimensions de sa santé, physique comme
-                                    mentale.</p>
-                            </div>
+                    <div class="about-clinic__quote-wrap" data-reveal data-reveal-delay="1">
+                        <blockquote class="editorial-quote">
+                            {{ copy.home.aboutQuote }}
+                            <cite class="editorial-quote__cite">— {{ copy.home.aboutQuoteAuthor }}</cite>
+                        </blockquote>
+                    </div>
+                </div>
 
-                            <div class="about-clinic__feature">
-                                <h3>Un accueil multilingue</h3>
-                                <p>Family Clinic s'adresse à une communauté plurielle. Notre équipe parle plusieurs
-                                    langues pour
-                                    créer une relation de soin fondée sur la confiance et la compréhension.</p>
-                            </div>
+                <div class="about-pillars">
+                    <div class="about-pillar" data-reveal data-reveal-delay="1">
+                        <h3 class="about-pillar__title">Une vision holistique</h3>
+                        <p class="about-pillar__desc">Notre pratique réunit médecine générale, soins spécialisés, prévention et
+                            thérapies naturelles. Chaque patient est accueilli dans toutes les dimensions de sa santé, corps,
+                            esprit et cadre de vie, sans jamais être réduit à un symptôme isolé.</p>
+                    </div>
 
-                            <div class="about-clinic__feature">
-                                <h3>Notre engagement</h3>
-                                <p>Faire de chaque consultation une expérience humaine, accessible et professionnelle.
-                                    Parce que
-                                    "Le soin qui nous rassemble" n'est pas qu'un slogan : c'est notre promesse.</p>
-                            </div>
-                        </div>
+                    <div class="about-pillar" data-reveal data-reveal-delay="2">
+                        <h3 class="about-pillar__title">Clarté &amp; prévention</h3>
+                        <p class="about-pillar__desc">Le soin porte davantage ses fruits lorsque l’on comprend ce qui se joue
+                            dans son corps. Nous prenons le temps d’expliquer les racines nutritionnelles et quotidiennes de
+                            la maladie afin d’agir tôt et durablement.</p>
+                    </div>
+
+                    <div class="about-pillar" data-reveal data-reveal-delay="3">
+                        <h3 class="about-pillar__title">Notre engagement</h3>
+                        <p class="about-pillar__desc">Faire de chaque consultation un moment d’attention vraie, d’exigence
+                            clinique et de proximité humaine. « Le soin qui nous rassemble » n’est pas une formule : c’est
+                            la promesse que nous tenons auprès de chaque famille qui franchit notre porte.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Team Section -->
+        <!-- Team Section on Warm Linen -->
         <section id="team" class="team">
-            <div class="team__container">
-                <h2 class="team__title">Notre équipe</h2>
-                <p class="team__subtitle">Professionnels de santé expérimentés dédiés à la santé et au bien-être de
-                    votre famille</p>
+            <div class="container">
+                <div class="team__header" data-reveal>
+                    <span class="section-eyebrow">{{ about.teamEyebrow }}</span>
+                    <h2 class="team__title">Notre équipe</h2>
+                    <p class="team__subtitle">Un médecin d’expérience et une infirmière dévouée, unis au service de la santé durable de votre famille</p>
+                </div>
 
-                <div class="team__grid">
-                    <div id="dr-said-alaoui" class="team-member team-member--detailed">
-                        <div class="team-member__photo">
-                            <img src="../assets/images/optimized/team/dr_my_abdellah_desktop_400x400.png" width="400" height="400"
-                                srcset="../assets/images/optimized/team/dr_my_abdellah_mobile_300x300.png 300w, ../assets/images/optimized/team/dr_my_abdellah_desktop_400x400.png 400w"
-                                sizes="(max-width: 768px) 300px, 400px"
-                                alt="Dr. Said-Alaoui Moulay Abdellah - Médecin de famille" class="team-member__img"
-                                loading="lazy" onerror="this.style.display='none'">
+                <div class="team__list">
+                    <article id="dr-said-alaoui" class="team-profile" data-reveal>
+                        <div class="team-profile__media">
+                            <div class="portrait-card__frame">
+                                <img src="/assets/images/optimized/team/dr_my_abdellah_640x800.webp" width="640" height="800"
+                                    srcset="/assets/images/optimized/team/dr_my_abdellah_360x450.webp 360w, /assets/images/optimized/team/dr_my_abdellah_640x800.webp 640w"
+                                    sizes="(max-width: 768px) 248px, 248px"
+                                    alt="Dr Said-Alaoui Moulay Abdellah - Médecin de famille"
+                                    class="portrait-card__img" loading="lazy">
+                            </div>
                         </div>
-                        <div class="team-member__info">
-                            <h3 class="team-member__name">Dr. Said-Alaoui Moulay Abdellah</h3>
-                            <p class="team-member__title">Médecin de famille</p>
-                            <div class="team-member__description">
+                        <div class="team-profile__info">
+                            <h3 class="team-profile__name">Dr Said-Alaoui Moulay Abdellah</h3>
+                            <p class="team-profile__role">{{ about.doctorRoleLine }}</p>
+                            <div class="team-profile__bio">
                                 <p>
-                                    Le Dr Said Alaoui Moulay Abdallah est un ancien médecin militaire qui cumule plus de
-                                    40 ans d'expérience
-                                    à tous les niveaux du soutien médical à l'échelon national et international. En tant
-                                    que médecin de famille,
-                                    le Dr Said Alaoui Moulay Abdallah se concentre sur la prévention des maladies liées
-                                    aux modes de vie modernes.
+                                    Ancien médecin militaire cumulant plus de quarante ans d’expérience à tous les échelons du
+                                    soutien médical, au Maroc comme à l’international, le Dr Said-Alaoui Moulay Abdellah apporte
+                                    à la médecine de famille un recul rare et apaisant. Des décennies au chevet des patients lui
+                                    ont permis de mesurer toute l’ampleur des maladies liées aux modes de vie modernes face
+                                    auxquelles les seules prescriptions demeurent souvent insuffisantes.
                                 </p>
                                 <p>
-                                    Son expérience auprès des patients lui a donné une perspective suffisante pour
-                                    comprendre la multitude de
-                                    problèmes de santé auxquels la médecine moderne est encore confrontée. En se
-                                    concentrant sur les causes
-                                    nutritionnelles et environnementales des maladies et sur ce qui est devenu la
-                                    thérapie nutritionnelle,
-                                    son approche consiste à fournir aux patients, sains comme malades, des messages
-                                    scientifiques clairs.
+                                    En plaçant au cœur de sa pratique les causes nutritionnelles et environnementales de la
+                                    maladie, ainsi que la nutrithérapie, il s’attache à transmettre aux patients, bien
+                                    portants comme malades, des repères scientifiques limpides. Lorsqu’une personne comprend
+                                    l’origine de ses troubles, les changements d’habitudes deviennent plus naturels, plus
+                                    faciles à suivre, et s’accompagnent régulièrement d’améliorations remarquables et parfois
+                                    rapides.
                                 </p>
                                 <p>
-                                    Il cherche à élargir les connaissances de ses patients en les aidant à comprendre
-                                    les causes de leurs maladies.
-                                    Les conseils nutritionnels qu'il prodigue sont ainsi plus faciles à suivre, et les
-                                    patients font régulièrement
-                                    état de résultats impressionnants et souvent rapides. Ce faisant, il ouvre de
-                                    nouvelles perspectives aux patients
-                                    en contribuant puissamment à ce qu'Hippocrate déclarait : « Que ton aliment soit ton
-                                    médicament avant que tes
-                                    médicaments ne deviennent tes aliments. »
+                                    Il ouvre ainsi de nouvelles perspectives de soin en redonnant toute sa force à la parole
+                                    d’Hippocrate : « Que ton aliment soit ton seul médicament avant que tes médicaments ne
+                                    deviennent ton aliment. » Remettre en question des habitudes alimentaires anciennes demande
+                                    parfois de la persévérance, mais les patients adhèrent profondément aux soins naturels
+                                    proposés, qu’ils visent la prévention chez la personne en bonne santé ou le soulagement
+                                    des pathologies chroniques.
                                 </p>
                                 <p>
-                                    Bien que la remise en question des habitudes alimentaires soit parfois difficile à
-                                    suivre, les patients
-                                    réagissent positivement aux soins naturels proposés, qu'ils soient préventifs chez
-                                    les personnes en bonne
-                                    santé ou curatifs pour les personnes souffrant de maladies chroniques. En éliminant
-                                    les aliments toxiques
-                                    et sources de maladies, en quelques jours, la vie reprend son cours et c'est
-                                    précisément le suivi attentif
-                                    qui produit souvent des résultats inattendus.
+                                    En écartant les aliments toxiques et inflammatoires, l’organisme retrouve souvent en quelques
+                                    jours un souffle nouveau. C’est précisément la constance d’un suivi attentif qui
+                                    transforme ces premiers progrès en résultats durables, parfois inespérés.
+                                </p>
+                            </div>
+                            <div class="team-profile__actions">
+                                <a href="{{ 'publications' | localizedUrl(locale) }}" class="btn btn--text">
+                                    <span>{{ about.doctorPublicationsCta }}</span>
+                                    <span class="team-profile__link-arrow" aria-hidden="true">→</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="team-profile" data-reveal>
+                        <div class="team-profile__media">
+                            <div class="portrait-card__frame">
+                                <img src="/assets/images/optimized/team/nurse_safae_640x800.webp" width="640" height="800"
+                                    srcset="/assets/images/optimized/team/nurse_safae_360x450.webp 360w, /assets/images/optimized/team/nurse_safae_640x800.webp 640w"
+                                    sizes="(max-width: 768px) 248px, 248px"
+                                    alt="Mme Imarhrane Safae - Infirmière diplômée"
+                                    class="portrait-card__img" loading="lazy">
+                            </div>
+                        </div>
+                        <div class="team-profile__info">
+                            <h3 class="team-profile__name">Mme Imarhrane Safae</h3>
+                            <p class="team-profile__role">{{ about.nurseRoleLine }}</p>
+                            <div class="team-profile__bio">
+                                <p>
+                                    Au cœur de Family Clinic veille une présence dont la bienveillance et le professionnalisme
+                                    exemplaire illuminent chaque journée : notre infirmière en charge de l’accueil et des soins.
+                                    Elle incarne l’âme du cabinet, unissant maîtrise technique, écoute attentive et sens sincère
+                                    de l’hospitalité.
+                                </p>
+                                <p>
+                                    Dès le premier échange, elle sait rassurer, orienter et accompagner avec une douceur rare.
+                                    Même face à l’imprévu ou à l’urgence, son calme préserve l’atmosphère sereine à laquelle nos
+                                    patients sont si attachés.
+                                </p>
+                                <p>
+                                    Mme Imarhrane Safae est le pilier sur lequel repose la confiance de nos patients et un appui
+                                    irremplaçable pour toute l’équipe. Son sourire, toujours vrai, est bien souvent le premier
+                                    réconfort que reçoivent ceux qui franchissent notre seuil ; sa rigueur dans les soins, sa
+                                    disponibilité et son sens du détail révèlent autant une soignante d’exception qu’une femme
+                                    profondément humaine.
+                                </p>
+                                <p>
+                                    Grâce à elle, Family Clinic n’est pas seulement un lieu de consultation, mais un véritable
+                                    refuge de compassion, de clarté et d’excellence.
                                 </p>
                             </div>
                         </div>
-                    </div>
-
-                    <div class="team-member team-member--detailed">
-                        <div class="team-member__photo">
-                            <img src="../assets/images/optimized/team/nurse_safae_desktop_400x400.png" width="400" height="400"
-                                srcset="../assets/images/optimized/team/nurse_safae_mobile_300x300.png 300w, ../assets/images/optimized/team/nurse_safae_desktop_400x400.png 400w"
-                                sizes="(max-width: 768px) 300px, 400px" alt="Imarhrane Safae - Infirmière diplômée"
-                                class="team-member__img" loading="lazy" onerror="this.style.display='none'">
-                        </div>
-                        <div class="team-member__info">
-                            <h3 class="team-member__name">Mme Imarhrane Safae</h3>
-                            <p class="team-member__title">Infirmière diplômée</p>
-                            <div class="team-member__description">
-                                <p>
-                                    Au cœur de Family Clinic, il y a une personne dont la présence bienveillante et le
-                                    professionnalisme
-                                    exemplaire illuminent chaque journée : notre infirmière en charge de la réception et
-                                    des soins.
-                                    Elle incarne l'âme de notre établissement, alliant compétence médicale, écoute
-                                    attentive et accueil chaleureux.
-                                </p>
-                                <p>
-                                    Dès le premier contact, elle sait rassurer, orienter et prendre soin avec une
-                                    douceur rare.
-                                    Sa capacité à gérer les urgences tout en maintenant une atmosphère sereine est
-                                    admirable.
-                                </p>
-                                <p>
-                                    Mme Safae Imarhrane est le pilier sur lequel repose la confiance de nos patients, et
-                                    le soutien
-                                    indispensable de toute notre équipe. Son sourire, toujours sincère, est souvent le
-                                    premier remède
-                                    que reçoivent ceux qui franchissent nos portes. Sa rigueur dans les soins, sa
-                                    disponibilité et
-                                    son sens du détail font d'elle une professionnelle hors pair, mais aussi une
-                                    personne profondément humaine.
-                                </p>
-                                <p>
-                                    Avec elle, le cabinet médical Family Clinic n'est pas seulement un lieu de soins,
-                                    mais un véritable
-                                    refuge de compassion et d'excellence.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Values Section -->
-        <section class="values">
-            <div class="values__container">
-                <h2 class="values__title">Nos valeurs</h2>
+        <!-- Values Section on Pale Sage Wash -->
+        <section class="values section--warm">
+            <div class="container">
+                <div class="values__header" data-reveal>
+                    <span class="section-eyebrow">{{ about.valuesEyebrow }}</span>
+                    <h2 class="values__title">Nos valeurs</h2>
+                </div>
                 <div class="values__grid">
-                    <div class="value-card">
-                        <h3>Soins compatissants</h3>
-                        <p>Nous croyons en traiter chaque patient avec bienveillance, respect et compréhension, créant
-                            un
-                            environnement accueillant où les familles se sentent à l'aise et soutenues.</p>
+                    <div class="value-item" data-reveal data-reveal-delay="1">
+                        <h3 class="value-item__title">Présence bienveillante</h3>
+                        <p class="value-item__desc">Chaque patient est accueilli avec dignité, patience et chaleur sincère, dans un lieu apaisé où les familles se sentent écoutées plutôt que pressées.</p>
                     </div>
-                    <div class="value-card">
-                        <h3>Excellence médicale</h3>
-                        <p>Notre équipe combine l'expertise médicale traditionnelle avec des approches innovantes pour
-                            fournir
-                            des services de santé de la plus haute qualité pour tous les âges.</p>
+                    <div class="value-item" data-reveal data-reveal-delay="2">
+                        <h3 class="value-item__title">Exigence clinique</h3>
+                        <p class="value-item__desc">Quarante années de discipline médicale ancrent chacun de nos gestes, enrichis avec discernement par la nutrition préventive et les approches intégratives pour tous les âges.</p>
                     </div>
-                    <div class="value-card">
-                        <h3>Approche holistique</h3>
-                        <p>Nous nous occupons de la personne dans sa globalité - corps, esprit et âme - reconnaissant
-                            que
-                            la vraie santé englobe tous les aspects du bien-être.</p>
+                    <div class="value-item" data-reveal data-reveal-delay="1">
+                        <h3 class="value-item__title">Attention à la personne globale</h3>
+                        <p class="value-item__desc">La santé ne se réduit jamais à l’absence d’un symptôme. Nous observons le dialogue entre le corps, l’alimentation, les émotions et le rythme de vie afin d’agir à la source.</p>
                     </div>
-                    <div class="value-card">
-                        <h3>Centré sur la famille</h3>
-                        <p>Nous bâtissons des relations durables avec les familles, assurant la continuité des soins et
-                            de
-                            meilleurs résultats de santé grâce à une attention personnalisée.</p>
+                    <div class="value-item" data-reveal data-reveal-delay="2">
+                        <h3 class="value-item__title">Fidélité familiale</h3>
+                        <p class="value-item__desc">Nous tissons des liens durables avec des foyers entiers, en connaissant votre histoire, attentifs à ce qui compte pour vous et présents à chaque étape de votre parcours de santé.</p>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- Quiet Closing Band -->
+        <section class="about-cta">
+            <div class="container">
+                <div class="about-cta__inner" data-reveal>
+                    <div class="about-cta__copy">
+                        <span class="section-eyebrow">{{ about.closingEyebrow }}</span>
+                        <h2 class="about-cta__title">{{ about.closingTitle }}</h2>
+                        <p class="about-cta__desc">{{ about.closingDesc }}</p>
+                    </div>
+                    <div class="about-cta__actions">
+                        <a href="tel:{{ site.contact.phone }}" class="btn btn--primary">
+                            <svg class="btn__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2.5 4.25a1.75 1.75 0 0 1 1.75-1.75h2.15c.78 0 1.47.52 1.68 1.27l.72 2.52a1.75 1.75 0 0 1-.46 1.72l-1.1 1.1a12.5 12.5 0 0 0 3.65 3.65l1.1-1.1a1.75 1.75 0 0 1 1.72-.46l2.52.72c.75.21 1.27.9 1.27 1.68v2.15a1.75 1.75 0 0 1-1.75 1.75h-.75C7.92 17.5 2.5 12.08 2.5 5v-.75Z"/>
+                            </svg>
+                            <span>{{ copy.cta.headerCall }}</span>
+                        </a>
+                        <a href="{{ 'services' | localizedUrl(locale) }}" class="btn btn--text">{{ about.closingServicesCta }}</a>
+                        <a href="{{ 'publications' | localizedUrl(locale) }}" class="btn btn--text">{{ about.closingPublicationsCta }}</a>
+                    </div>
+                </div>
+            </div>
+        </section>

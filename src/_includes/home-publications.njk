@@ -1,0 +1,74 @@
+{% set copy = site.locales[locale] %}
+{% set home = copy.home %}
+{% set pubPrefix = "/publications/" if locale == "en" else "/" + locale + "/publications/" %}
+<section class="section section--warm" data-section="publications">
+    <div class="section__container">
+        <div class="section-header">
+            <div class="section-header__copy">
+                <span class="section-eyebrow">{{ home.publicationsEyebrow }}</span>
+                <h2 class="section-title">{{ home.publicationsTitle }}</h2>
+                <p class="section-subtitle">{{ home.publicationsSubtitle }}</p>
+            </div>
+            <a href="{{ 'publications' | localizedUrl(locale) }}" class="btn btn--text">{{ home.publicationsCta }}</a>
+        </div>
+
+        <div class="publications-spotlight">
+            <div class="publications-spotlight__articles">
+                {% for slug in site.featuredPublicationSlugs %}
+                {% set targetUrl = pubPrefix + slug + "/" %}
+                {% set revealStep = loop.index %}
+                {% for article in publicationPages %}
+                {% if article.permalink == targetUrl %}
+                <a class="pub-card" href="{{ article.permalink }}" data-reveal data-reveal-delay="{{ revealStep }}">
+                    {% if article.image %}
+                    <span class="pub-card__media">
+                        <img src="{{ article.image.small }}"
+                            srcset="{{ article.image.small }} 240w, {{ article.image.src }} 640w"
+                            sizes="76px"
+                            width="{{ article.image.width }}"
+                            height="{{ article.image.height }}"
+                            alt=""
+                            class="pub-card__img"
+                            loading="lazy">
+                    </span>
+                    {% endif %}
+                    <span class="pub-card__body">
+                        {% if article.category %}
+                        <span class="pub-card__category">{{ article.category.title | publicationText(locale) | safe }}</span>
+                        {% endif %}
+                        <span class="pub-card__title">{{ article.title | publicationText(locale) | safe }}</span>
+                        <span class="pub-card__excerpt">{{ article.description | publicationText(locale) | safe }}</span>
+                        <span class="pub-card__cta">{{ home.readArticle }} <span class="pub-card__arrow" aria-hidden="true">→</span></span>
+                    </span>
+                </a>
+                {% endif %}
+                {% endfor %}
+                {% endfor %}
+            </div>
+
+            <aside class="book-spotlight" data-reveal data-reveal-delay="2">
+                <div class="book-spotlight__header">
+                    <div class="book-spotlight__cover-wrap">
+                        <img src="{{ home.bookImage }}"
+                            srcset="{{ home.bookImageSmall }} 240w, {{ home.bookImage }} 640w"
+                            sizes="132px"
+                            width="640"
+                            height="905"
+                            alt="{{ home.bookAlt }}"
+                            class="book-spotlight__cover"
+                            loading="lazy">
+                    </div>
+                    <div class="book-spotlight__body">
+                        <span class="kicker book-spotlight__eyebrow">{{ home.bookEyebrow }}</span>
+                        <h3 class="book-spotlight__title">{{ home.bookTitle }}</h3>
+                        <p class="book-spotlight__desc">{{ home.bookDesc }}</p>
+                    </div>
+                </div>
+                <div class="book-spotlight__actions">
+                    <a href="{{ home.bookUrl }}" class="btn btn--primary">{{ home.bookCta }}</a>
+                    <a href="{{ 'publications' | localizedUrl(locale) }}" class="btn btn--text">{{ home.publicationsCta }}</a>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>

@@ -7,103 +7,122 @@ activeNav: home
 indexable: true
 stylesheets: [styles.css, localization.css]
 scripts: [script.js, localization.js]
-title: "Family Clinic - Soins de santé complets pour votre famille"
-description: "Family Clinic offre des services de santé complets pour tous les âges. Notre équipe expérimentée propose des soins personnalisés dans un environnement accueillant."
+title: "Family Clinic | Médecine familiale intégrative à Kénitra"
+description: "Médecine familiale intégrative à Ouled Oujih, Kénitra. Plus de quarante ans d’expérience clinique alliant médecine générale, prévention et nutrition thérapeutique pour chaque génération."
 ---
+{% set copy = site.locales[locale] %}
+{% set home = copy.home %}
 
-        <!-- Typographic Hero -->
+        <!-- Split Editorial Hero -->
         <section class="hero">
             <div class="hero__container">
-                <h1 class="hero__title">Soins de santé complets pour votre famille</h1>
-                <p class="hero__description">
-                    Découvrez des soins personnalisés dans un environnement accueillant. Notre équipe expérimentée
-                    offre des services de santé complets pour les patients de tous âges.
-                </p>
-                <div class="hero__actions">
-                    <a href="tel:{{ site.contact.phone }}" class="btn btn--primary">{{ site.locales[locale].cta.heroCall }}</a>
+                <div class="hero__grid">
+                    <div class="hero__content">
+                        <span class="hero__eyebrow">{{ home.eyebrow }}</span>
+                        <h1 class="hero__title">Une médecine fondée sur <em>l’écoute,</em> la nutrition et le suivi.</h1>
+                        <p class="hero__description">
+                            Fort de plus de quarante ans de pratique clinique, le Dr Said-Alaoui Moulay Abdellah accueille les familles au sein d’un cabinet apaisé et intégratif, où médecine générale attentive, prévention et nutrition thérapeutique accompagnent chaque étape de la vie.
+                        </p>
+                        <div class="hero__actions">
+                            <a href="tel:{{ site.contact.phone }}" class="btn btn--primary">
+                                <svg class="btn__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M2.5 4.25a1.75 1.75 0 0 1 1.75-1.75h2.15c.78 0 1.47.52 1.68 1.27l.72 2.52a1.75 1.75 0 0 1-.46 1.72l-1.1 1.1a12.5 12.5 0 0 0 3.65 3.65l1.1-1.1a1.75 1.75 0 0 1 1.72-.46l2.52.72c.75.21 1.27.9 1.27 1.68v2.15a1.75 1.75 0 0 1-1.75 1.75h-.75C7.92 17.5 2.5 12.08 2.5 5v-.75Z"/>
+                                </svg>
+                                <span>{{ copy.cta.heroCall }}</span>
+                            </a>
+                            <a href="{{ 'services' | localizedUrl(locale) }}" class="btn btn--text">{{ home.secondaryCta }}</a>
+                        </div>
+                    </div>
+
+                    <figure class="hero__visual">
+                        <div class="hero__media-card">
+                            <div class="hero__media-wrap">
+                                <img src="/assets/images/optimized/clinic/clinic_entrance_desktop_800x400.jpg"
+                                    srcset="/assets/images/optimized/clinic/clinic_entrance_mobile_600x300.jpg 600w, /assets/images/optimized/clinic/clinic_entrance_desktop_800x400.jpg 800w"
+                                    sizes="(max-width: 1024px) 100vw, 46vw"
+                                    width="800"
+                                    height="400"
+                                    alt="{{ home.entranceAlt }}"
+                                    class="hero__media-img"
+                                    loading="eager"
+                                    fetchpriority="high">
+                            </div>
+                            <figcaption class="hero__status-bar">
+                                {% include "clinic-status.njk" %}
+                                <span class="hero__caption">{{ home.entranceCaption }}</span>
+                            </figcaption>
+                        </div>
+                    </figure>
                 </div>
             </div>
         </section>
 
-        <!-- Practical Information Band -->
-        <section class="info-band">
-            <div class="info-band__container">
-                <div class="info-band__item">
-                    <h2 class="info-band__label">{{ site.locales[locale].contact.addressLabel }}</h2>
-                    <p class="info-band__text"><a href="{{ site.contact.mapUrl }}" class="info-band__link" target="_blank" rel="noopener noreferrer">{% for line in site.locales[locale].contact.addressLines %}{{ line }}{% if not loop.last %}, {% endif %}{% endfor %}</a></p>
-                </div>
-                <div class="info-band__item">
-                    <h2 class="info-band__label">{{ site.locales[locale].contact.phoneLabel }}</h2>
-                    <p class="info-band__text"><a href="tel:{{ site.contact.phone }}" class="info-band__link">{{ site.contact.phone }}</a></p>
-                </div>
-                <div class="info-band__item">
-                    <h2 class="info-band__label">{{ site.locales[locale].contact.hoursLabel }}</h2>
-                    <p class="info-band__text">{% for hour in site.locales[locale].contact.footerHours %}{{ hour }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
-                </div>
-            </div>
-        </section>
+        <!-- Practical Information Ledger -->
+        {% include "home-info-band.njk" %}
 
         <!-- 01 — Services -->
         <section class="section" data-section="services">
             <div class="section__container">
-                <h2 class="section-title">Nos Services</h2>
-                <p class="section-subtitle">Solutions de santé complètes combinant approches traditionnelles et holistiques</p>
-
-                <div class="featured-grid">
-                    <a class="featured-card" href="{{ 'services' | localizedUrl(locale) }}#{{ site.serviceAnchors[locale][0] }}">
-                        <span class="featured-card__chip" aria-hidden="true">✚</span>
-                        <span class="featured-card__body">
-                            <span class="featured-card__title">{{ site.locales[locale].services[0] }}</span>
-                            <span class="featured-card__desc">Soins de santé familiaux complets avec suivi médical personnalisé, prévention et relations de confiance pour tous les âges.</span>
-                        </span>
-                        <span class="featured-card__arrow" aria-hidden="true">→</span>
-                    </a>
-                    <a class="featured-card" href="{{ 'services' | localizedUrl(locale) }}#{{ site.serviceAnchors[locale][1] }}">
-                        <span class="featured-card__chip" aria-hidden="true">❋</span>
-                        <span class="featured-card__body">
-                            <span class="featured-card__title">{{ site.locales[locale].services[1] }}</span>
-                            <span class="featured-card__desc">Explorez une approche globale de la santé qui prend en compte le corps, l'esprit et l'émotion.</span>
-                        </span>
-                        <span class="featured-card__arrow" aria-hidden="true">→</span>
-                    </a>
-                    <a class="featured-card" href="{{ 'services' | localizedUrl(locale) }}#{{ site.serviceAnchors[locale][2] }}">
-                        <span class="featured-card__chip" aria-hidden="true">◎</span>
-                        <span class="featured-card__body">
-                            <span class="featured-card__title">{{ site.locales[locale].services[2] }}</span>
-                            <span class="featured-card__desc">Technologie bioénergétique avancée qui analyse les déséquilibres internes et guide la recherche d'une efficacité optimale.</span>
-                        </span>
-                        <span class="featured-card__arrow" aria-hidden="true">→</span>
-                    </a>
+                <div class="section-header">
+                    <div class="section-header__copy">
+                        <span class="section-eyebrow">{{ home.servicesEyebrow }}</span>
+                        <h2 class="section-title">Rigueur clinique et approche intégrative en harmonie</h2>
+                        <p class="section-subtitle">Neuf disciplines complémentaires réunies sous un même toit, de la médecine familiale attentive à l’évaluation bioénergétique, aux thérapies naturelles et à la nutrition thérapeutique.</p>
+                    </div>
+                    <a href="{{ 'services' | localizedUrl(locale) }}" class="btn btn--text">{{ home.servicesCta }}</a>
                 </div>
 
-                <div class="section-cta">
-                    <a href="services.html" class="btn btn--primary">Voir tous les services</a>
+                <div class="featured-grid">
+                    <a class="featured-card" href="{{ 'services' | localizedUrl(locale) }}#{{ site.serviceAnchors[locale][0] }}" data-reveal data-reveal-delay="1">
+                        <span class="featured-card__title">{{ copy.services[0] }}</span>
+                        <span class="featured-card__desc">Un accompagnement fidèle à chaque âge de la vie, des premiers mois du nourrisson aux années de sagesse, fondé sur la prévention, l’écoute et la confiance.</span>
+                        <span class="featured-card__arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a class="featured-card" href="{{ 'services' | localizedUrl(locale) }}#{{ site.serviceAnchors[locale][1] }}" data-reveal data-reveal-delay="2">
+                        <span class="featured-card__title">{{ copy.services[1] }}</span>
+                        <span class="featured-card__desc">Des consultations posées qui remontent aux racines physiques, nutritionnelles et émotionnelles des déséquilibres chroniques, bien au-delà des seuls symptômes.</span>
+                        <span class="featured-card__arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a class="featured-card" href="{{ 'services' | localizedUrl(locale) }}#{{ site.serviceAnchors[locale][2] }}" data-reveal data-reveal-delay="3">
+                        <span class="featured-card__title">{{ copy.services[2] }}</span>
+                        <span class="featured-card__desc">Une lecture bioénergétique douce et indolore pour éclairer les carences, le stress oxydatif et le terrain biologique au service de la prévention.</span>
+                        <span class="featured-card__arrow" aria-hidden="true">→</span>
+                    </a>
                 </div>
             </div>
         </section>
 
         <!-- 02 — About the clinic -->
-        <section class="section" data-section="about">
+        <section class="section section--warm" data-section="about">
             <div class="section__container">
-                <h2 class="section-title">À propos de notre clinique</h2>
                 <div class="about-preview">
-                    <div class="about-preview__content">
+                    <div class="about-preview__content" data-reveal>
+                        <span class="section-eyebrow">{{ home.aboutEyebrow }}</span>
+                        <h2 class="section-title">Un soin qui commence par regarder la personne tout entière</h2>
                         <p class="about-preview__description">
-                            Family Clinic incarne une nouvelle façon de vivre la santé : humaine, intégrative et tournée
-                            vers l'avenir. Nous mettons l'accent sur une médecine personnalisée et bienveillante, adaptée
-                            aux besoins réels des familles.
+                            Établie à Kénitra depuis 2021, Family Clinic rassemble plus de quatre décennies de pratique clinique dans un lieu dédié à la prévention, à la nutrition thérapeutique et à une chaleur humaine sincère.
                         </p>
                         <p class="about-preview__description">
-                            Notre approche combine expertise médicale, écoute active et ouverture multiculturelle pour
-                            garantir une prise en charge de qualité, accessible à tous.
+                            Ici, la médecine ne se précipite jamais. Chaque consultation laisse l’espace nécessaire pour écouter sans hâte, expliquer avec limpidité et nouer une alliance durable avec les familles d’une génération à l’autre.
                         </p>
-                        <a href="about.html" class="btn btn--secondary">En savoir plus sur nous</a>
+                        <a href="{{ 'about' | localizedUrl(locale) }}" class="btn btn--text">Découvrir notre philosophie et notre histoire</a>
                     </div>
-                    <div class="about-preview__image">
-                        <img src="../assets/images/optimized/clinic/about_clinic_desktop_800x400.jpg" width="800" height="400"
-                            srcset="../assets/images/optimized/clinic/about_clinic_mobile_600x300.jpg 600w, ../assets/images/optimized/clinic/about_clinic_desktop_800x400.jpg 800w"
-                            sizes="(max-width: 768px) 100vw, 50vw" alt="Professionnels de santé dans un environnement clinique moderne"
-                            class="about-preview__img" loading="lazy" onerror="this.style.display='none'">
+
+                    <div class="about-preview__aside" data-reveal data-reveal-delay="1">
+                        <blockquote class="editorial-quote">
+                            {{ home.aboutQuote }}
+                            <cite class="editorial-quote__cite">— {{ home.aboutQuoteAuthor }}</cite>
+                        </blockquote>
+                        <ul class="ethos-list">
+                            {% for item in home.aboutEthos %}
+                            <li class="ethos-list__item">
+                                <div class="ethos-list__body">
+                                    <strong class="ethos-list__title">{{ item.title }}</strong>
+                                    <p class="ethos-list__desc">{{ item.desc }}</p>
+                                </div>
+                            </li>
+                            {% endfor %}
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -112,44 +131,52 @@ description: "Family Clinic offre des services de santé complets pour tous les 
         <!-- 03 — Your care team -->
         <section class="section" data-section="team">
             <div class="section__container">
-                <h2 class="section-title">Rencontrez notre équipe</h2>
-                <p class="section-subtitle">Professionnels de santé expérimentés dédiés à la santé de votre famille</p>
-
-                <div class="team-preview__grid">
-                    <div class="team-member">
-                        <div class="team-member__photo">
-                            <img src="../assets/images/optimized/team/dr_my_abdellah_desktop_400x400.png" width="400" height="400"
-                                srcset="../assets/images/optimized/team/dr_my_abdellah_mobile_300x300.png 300w, ../assets/images/optimized/team/dr_my_abdellah_desktop_400x400.png 400w"
-                                sizes="(max-width: 768px) 300px, 400px"
-                                alt="Dr. Said-Alaoui Moulay Abdellah - Médecin de famille" class="team-member__img"
-                                loading="lazy" onerror="this.style.display='none'">
-                        </div>
-                        <h3 class="team-member__name">Dr. Said-Alaoui Moulay Abdellah</h3>
-                        <p class="team-member__title">Médecin de famille</p>
-                        <p class="team-member__description">
-                            Médecin de famille certifié avec plus de 40 ans d'expérience dans les soins familiaux
-                            complets.
+                <div class="team-editorial">
+                    <div class="team-editorial__intro" data-reveal>
+                        <span class="section-eyebrow">{{ home.teamEyebrow }}</span>
+                        <h2 class="section-title">Un médecin et une infirmière qui connaissent votre famille par son nom</h2>
+                        <p class="section-subtitle">
+                            Ancien médecin militaire riche de plus de quarante ans de pratique nationale et internationale, le Dr Said-Alaoui allie jugement clinique éprouvé et pédagogie claire, soutenu chaque jour par la présence sereine et les soins attentifs de Mme Imarhrane Safae.
                         </p>
+                        <div class="team-preview__cta">
+                            <a href="{{ 'about' | localizedUrl(locale) }}#team" class="btn btn--text">Rencontrer notre équipe soignante</a>
+                        </div>
                     </div>
 
-                    <div class="team-member">
-                        <div class="team-member__photo">
-                            <img src="../assets/images/optimized/team/nurse_safae_desktop_400x400.png" width="400" height="400"
-                                srcset="../assets/images/optimized/team/nurse_safae_mobile_300x300.png 300w, ../assets/images/optimized/team/nurse_safae_desktop_400x400.png 400w"
-                                sizes="(max-width: 768px) 300px, 400px" alt="Mme Imarhrane Safae - Infirmière diplômée"
-                                class="team-member__img" loading="lazy" onerror="this.style.display='none'">
-                        </div>
-                        <h3 class="team-member__name">Mme Imarhrane Safae</h3>
-                        <p class="team-member__title">Infirmière diplômée</p>
-                        <p class="team-member__description">
-                            Infirmière expérimentée spécialisée dans les soins aux patients et l'éducation à la santé.
-                        </p>
-                    </div>
-                </div>
+                    <div class="team-cards">
+                        <article class="portrait-card" data-reveal data-reveal-delay="1">
+                            <div class="portrait-card__frame">
+                                <img src="/assets/images/optimized/team/dr_my_abdellah_640x800.webp" width="640" height="800"
+                                    srcset="/assets/images/optimized/team/dr_my_abdellah_360x450.webp 360w, /assets/images/optimized/team/dr_my_abdellah_640x800.webp 640w"
+                                    sizes="(max-width: 768px) 360px, 320px"
+                                    alt="Dr Said-Alaoui Moulay Abdellah - Médecin de famille" class="portrait-card__img"
+                                    loading="lazy" onerror="this.style.display='none'">
+                            </div>
+                            <h3 class="portrait-card__name">Dr Said-Alaoui Moulay Abdellah</h3>
+                            <p class="portrait-card__role">Médecin de famille · 40+ ans d’expérience</p>
+                            <p class="portrait-card__bio">
+                                Médecine préventive, nutrithérapie hypotoxique et auteur d’une riche bibliothèque de monographies cliniques ainsi que de <em>Cuisiner pour guérir</em>.
+                            </p>
+                        </article>
 
-                <div class="team-preview__cta">
-                    <a href="about.html#team" class="btn btn--secondary">Rencontrer toute notre équipe</a>
+                        <article class="portrait-card" data-reveal data-reveal-delay="2">
+                            <div class="portrait-card__frame">
+                                <img src="/assets/images/optimized/team/nurse_safae_640x800.webp" width="640" height="800"
+                                    srcset="/assets/images/optimized/team/nurse_safae_360x450.webp 360w, /assets/images/optimized/team/nurse_safae_640x800.webp 640w"
+                                    sizes="(max-width: 768px) 360px, 320px"
+                                    alt="Mme Imarhrane Safae - Infirmière diplômée" class="portrait-card__img"
+                                    loading="lazy" onerror="this.style.display='none'">
+                            </div>
+                            <h3 class="portrait-card__name">Mme Imarhrane Safae</h3>
+                            <p class="portrait-card__role">Infirmière diplômée · Accueil &amp; Soins</p>
+                            <p class="portrait-card__bio">
+                                Un premier accueil rassurant, des soins infirmiers rigoureux et une présence douce au quotidien pour chaque patient et ses proches.
+                            </p>
+                        </article>
+                    </div>
                 </div>
             </div>
         </section>
 
+        <!-- 04 — Reading Room & Cookbook Spread -->
+        {% include "home-publications.njk" %}

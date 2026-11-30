@@ -1,19 +1,72 @@
-<header class="publication-article-header">
-<div class="publication-article-copy">
-<div class="publication-article-title"><a class="publication-eyebrow" href="{{ p.category.url }}">{{ p.category.title | publicationText(p.locale) | safe }}</a><h1>{{ p.title | publicationText(p.locale) | safe }}</h1></div>
-<div class="publication-article-summary"><p class="publication-intro">{{ p.summary | publicationText(p.locale) | safe }}</p>{{ author(p) }}<p class="publication-meta">{{ p.readingMinutes }} {{ pc.read }}{% if p.edition.translation %}<span>{{ pc.translatedLabel }}</span>{% endif %}</p></div>
-</div>
-{% if p.image %}{{ illustration(p.image,'publication-article-image',true,'','(max-width: 768px) 190px, (max-width: 1040px) 260px, (max-width: 1200px) 25vw, 300px') }}{% endif %}
+<header class="publication-article-header{% if p.image %} publication-article-header--has-media{% endif %}">
+  <div class="publication-article-copy">
+    <div class="publication-article-title">
+      <a class="publication-eyebrow publication-eyebrow--link" href="{{ p.category.url }}">{{ p.category.title | publicationText(p.locale) | safe }}</a>
+      <h1>{{ p.title | publicationText(p.locale) | safe }}</h1>
+    </div>
+    <div class="publication-article-summary">
+      <p class="publication-intro">{{ p.summary | publicationText(p.locale) | safe }}</p>
+      <div class="publication-byline-row">
+        {{ author(p) }}
+        <div class="publication-meta">
+          <span class="publication-meta-pill">{{ p.readingMinutes }} {{ pc.read }}</span>
+          {% if p.edition.translation and pc.translatedLabel %}<span class="publication-meta-pill publication-meta-pill--subtle">{{ pc.translatedLabel }}</span>{% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% if p.image %}<div class="publication-article-media">{{ illustration(p.image,'publication-article-image',true,'','(max-width: 768px) 190px, (max-width: 1040px) 260px, (max-width: 1200px) 25vw, 300px') }}</div>{% endif %}
 </header>
-<div class="publication-reading-layout">
-{{ contents(p) }}
-<div class="publication-reading-main">
-<article class="publication-prose">{{ p.body | safe }}</article>
-<nav class="publication-sequence" aria-label="{{ pc.related }}">
-{% if p.previous %}<a href="{{ p.previous.url }}"><span>{{ pc.backArrow }} {{ pc.previous }}</span>{{ p.previous.title | publicationText(p.locale) | safe }}</a>{% endif %}
-{% if p.next %}<a href="{{ p.next.url }}"><span>{{ pc.next }} {{ pc.forwardArrow }}</span>{{ p.next.title | publicationText(p.locale) | safe }}</a>{% endif %}
-</nav>
-<section class="publication-related" aria-labelledby="publication-related-title"><h2 id="publication-related-title">{{ pc.related }}</h2><ul>{% for a in p.related %}<li><a href="{{ a.url }}">{{ a.title | publicationText(p.locale) | safe }}</a></li>{% endfor %}{% if p.relatedCategory %}<li><a href="{{ p.relatedCategory.url }}">{{ p.relatedCategory.title | publicationText(p.locale) | safe }}</a></li>{% endif %}</ul><a href="{{ p.category.url }}">{{ pc.back }} {{ pc.backArrow }}</a></section>
-<p class="publication-care">{{ pc.contact }} <a href="{{ 'contact' | localizedUrl(p.locale) }}">{{ pc.contactLink }}</a>.</p>
+
+<div class="publication-toolbar" data-reader-toolbar role="region" aria-label="{{ pc.readerControls }}" hidden>
+  <div class="publication-toolbar__group" role="group" aria-label="{{ pc.fontSizeLabel }}">
+    <button type="button" class="publication-tool-btn" data-reader-size-dec aria-label="{{ pc.fontDecrease }}">A−</button>
+    <span class="publication-tool-size" data-reader-size-label data-size-labels="{{ pc.fontSizes | join('|') }}">{{ pc.fontSizes[0] }}</span>
+    <button type="button" class="publication-tool-btn" data-reader-size-inc aria-label="{{ pc.fontIncrease }}">A+</button>
+  </div>
+  <div class="publication-toolbar__group publication-toolbar__themes" role="group" aria-label="{{ pc.themeLabel }}">
+    <button type="button" class="publication-tool-btn is-active" data-reader-theme-btn="light" aria-pressed="true">{{ pc.themeLight }}</button>
+    <button type="button" class="publication-tool-btn" data-reader-theme-btn="warm" aria-pressed="false">{{ pc.themeWarm }}</button>
+    <button type="button" class="publication-tool-btn" data-reader-theme-btn="dark" aria-pressed="false">{{ pc.themeDark }}</button>
+  </div>
+  <div class="publication-toolbar__actions">
+    <button type="button" class="publication-tool-btn publication-tool-btn--icon" data-share-publication aria-label="{{ pc.shareLabel }}">
+      <svg class="publication-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14.5" cy="4.5" r="2.25"/><circle cx="5.5" cy="10" r="2.25"/><circle cx="14.5" cy="15.5" r="2.25"/><path d="M7.5 11.2l5 3.1M12.5 5.7l-5 3.1"/></svg>
+      <span>{{ pc.share }}</span>
+    </button>
+    <button type="button" class="publication-tool-btn publication-tool-btn--icon" data-search-trigger aria-haspopup="dialog" aria-controls="fc-pub-search-dialog" aria-label="{{ pc.searchButton }}">
+      <svg class="publication-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.75"/><path d="M13.5 13.5L17.25 17.25"/></svg>
+      <span>{{ pc.searchButton }}</span>
+    </button>
+  </div>
 </div>
+
+<div class="publication-reading-layout">
+  {{ contents(p) }}
+  <div class="publication-reading-main">
+    <article class="publication-prose">{{ p.body | safe }}</article>
+    <nav class="publication-sequence" aria-label="{{ pc.related }}">
+      {% if p.previous %}<a class="publication-sequence__card" href="{{ p.previous.url }}"><span>{{ pc.backArrow }} {{ pc.previous }}</span><strong>{{ p.previous.title | publicationText(p.locale) | safe }}</strong></a>{% endif %}
+      {% if p.next %}<a class="publication-sequence__card publication-sequence__card--next" href="{{ p.next.url }}"><span>{{ pc.next }} {{ pc.forwardArrow }}</span><strong>{{ p.next.title | publicationText(p.locale) | safe }}</strong></a>{% endif %}
+    </nav>
+    <section class="publication-related" aria-labelledby="publication-related-title">
+      <h2 id="publication-related-title">{{ pc.related }}</h2>
+      <ul>{% for a in p.related %}<li><a href="{{ a.url }}">{{ a.title | publicationText(p.locale) | safe }} <span class="publication-arrow" aria-hidden="true">{{ pc.forwardArrow }}</span></a></li>{% endfor %}{% if p.relatedCategory %}<li><a href="{{ p.relatedCategory.url }}">{{ p.relatedCategory.title | publicationText(p.locale) | safe }} <span class="publication-arrow" aria-hidden="true">{{ pc.forwardArrow }}</span></a></li>{% endif %}</ul>
+      <a class="publication-related__back" href="{{ p.category.url }}"><span aria-hidden="true">{{ pc.backArrow }}</span> {{ pc.back }}</a>
+    </section>
+    <aside class="publication-care" aria-labelledby="fc-pub-care-title">
+      <div class="publication-care__header">
+        <p class="publication-eyebrow">{{ pc.libraryEyebrow }}</p>
+        <h2 id="fc-pub-care-title">{{ pc.contact }}</h2>
+        <p class="publication-care__intro">{{ pc.careBridgeIntro }}</p>
+      </div>
+      <div class="publication-care__actions">
+        {% if p.category.careService %}
+        <a class="publication-care__btn publication-care__btn--primary" href="{{ p.category.careService.url }}">{{ pc.careServiceCta }} {{ p.category.careService.name }} <span class="publication-arrow" aria-hidden="true">{{ pc.forwardArrow }}</span></a>
+        {% endif %}
+        <a class="publication-care__btn publication-care__btn--secondary" href="{{ 'contact' | localizedUrl(p.locale) }}">{{ pc.contactLink }}</a>
+      </div>
+      <p class="publication-care__disclaimer">{{ pc.disclaimer }}</p>
+    </aside>
+  </div>
 </div>

@@ -1,0 +1,13 @@
+{% set st = site.locales[locale].status %}
+<span class="clinic-status"
+  data-clinic-status
+  data-open-now="{{ st.openNow }}"
+  data-open-until="{{ st.openUntil }}"
+  data-closed-now="{{ st.closedNow }}"
+  data-reopens-at="{{ st.reopensAt }}"
+  data-opens-today-at="{{ st.opensTodayAt }}"
+  data-opens-at="{{ st.opensAt }}"
+  data-days="{{ st.days | join('|') }}">
+  <span class="clinic-status__dot status-dot" aria-hidden="true"></span>
+  <span class="clinic-status__text">{{ st.fallback }}</span>
+</span>

@@ -7,186 +7,225 @@ activeNav: about
 indexable: true
 stylesheets: [styles.css, about.css, localization.css]
 scripts: [script.js, localization.js]
-title: "نبذة عنا - عيادة الأسرة | رعاية صحية شاملة في القنيطرة"
-description: "تعرف على مهمة عيادة الأسرة في تقديم خدمات الرعاية الصحية الشاملة. التقي بفريقنا ذو الخبرة من المتخصصين في الرعاية الصحية المخصصين لصحة عائلتك."
+title: "عن عيادة الأسرة | فلسفتنا وقيمنا وفريق الرعاية في القنيطرة"
+description: "تعرّف على فلسفة عيادة الأسرة في طب الأسرة التكاملي والتغذية العلاجية بالقنيطرة، والتقِ بالدكتور سعيد العلوي مولاي عبد الله والسيدة إمرهان صفاء."
 ---
+{% set copy = site.locales[locale] %}
+{% set about = clinicPages.locales[locale].about %}
 
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="hero__container">
-                <div class="hero__content">
-                    <p class="hero__eyebrow">حول العيادة</p>
-                    <h1 class="hero__title">حول عيادة الأسرة</h1>
-                    <p class="hero__description">
-                        "الرعاية التي تجمعنا" - اكتشف مهمتنا في تقديم الرعاية الصحية الشاملة التي تجمع بين الخبرة الطبية
-                        والنهج الإنساني والتكاملي والمستقبلي.
+        <!-- Editorial Monograph Opening -->
+        <section class="about-hero">
+            <div class="container">
+                <div class="about-hero__inner">
+                    <span class="hero__eyebrow">{{ about.heroEyebrow }}</span>
+                    <h1 class="about-hero__title">عن عيادة الأسرة</h1>
+                    <p class="about-hero__motto">{{ about.heroSubtitle }}</p>
+                    <p class="about-hero__description">
+                        تأسست عيادة الأسرة في القنيطرة عام 2021 لتضع أكثر من أربعين عاماً من الممارسة السريرية في خدمة طب
+                        أسري هادئ ومتأنٍّ، يجمع بين دقة التشخيص الطبي، والتغذية الوقائية، والإنصات العميق، والرفقة الصحية
+                        الأمينة عبر الأجيال.
                     </p>
                     <div class="hero__actions">
-                        <a href="tel:{{ site.contact.phone }}" class="btn btn--primary">{{ site.locales[locale].cta.heroCall }}</a>
+                        <a href="tel:{{ site.contact.phone }}" class="btn btn--primary">
+                            <svg class="btn__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2.5 4.25a1.75 1.75 0 0 1 1.75-1.75h2.15c.78 0 1.47.52 1.68 1.27l.72 2.52a1.75 1.75 0 0 1-.46 1.72l-1.1 1.1a12.5 12.5 0 0 0 3.65 3.65l1.1-1.1a1.75 1.75 0 0 1 1.72-.46l2.52.72c.75.21 1.27.9 1.27 1.68v2.15a1.75 1.75 0 0 1-1.75 1.75h-.75C7.92 17.5 2.5 12.08 2.5 5v-.75Z"/>
+                            </svg>
+                            <span>{{ copy.cta.heroCall }}</span>
+                        </a>
+                        <a href="#team" class="btn btn--text">{{ about.heroSecondaryCta }}</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- About Clinic Section -->
-        <section class="about-clinic">
-            <div class="about-clinic__container">
-                <h2 class="about-clinic__title">مهمتنا ورؤيتنا</h2>
-                <div class="about-clinic__content">
-                    <div class="about-clinic__text">
+        <!-- Mission & Vision on Pale Sage Wash -->
+        <section class="about-clinic section--warm">
+            <div class="container">
+                <div class="about-clinic__spread">
+                    <div class="about-clinic__intro" data-reveal>
+                        <span class="section-eyebrow">{{ about.missionEyebrow }}</span>
+                        <h2 class="about-clinic__title">رسالتنا ورؤيتنا</h2>
                         <p class="about-clinic__description">
-                            عيادة الأسرة تجسد طريقة جديدة لتجربة الصحة: إنسانية وتكاملية ومستقبلية.
-                            نحن نركز على الطب الشخصي والعطوف، المكيف مع الاحتياجات الحقيقية للعائلات.
-                            نهجنا يجمع بين الخبرة الطبية والاستماع الفعال والانفتاح الثقافي لضمان
-                            رعاية عالية الجودة يمكن للجميع الوصول إليها.
+                            وُلدت عيادة الأسرة من قناعة راسخة بأن الطب يستحق أن يكون إنسانياً، متأنياً، وتكاملياً، منسوجاً
+                            على مقاس الحياة الحقيقية للأسر. نحن نجمع بين بصيرة الخبرة السريرية الطويلة، والإنصات الصادق،
+                            والتثقيف الوقائي الواضح؛ لتبقى الرعاية الرفيعة الكريمة في متناول كل بيت نخدمه.
                         </p>
+                    </div>
 
-                        <div class="about-clinic__features">
-                            <div class="about-clinic__feature">
-                                <h3>رؤية شمولية</h3>
-                                <p>خدماتنا تشمل الطب العام والرعاية المتخصصة والوقاية والعافية الشاملة.
-                                    كل مريض يحصل على الدعم في جميع أبعاد صحته، الجسدية والنفسية.</p>
-                            </div>
+                    <div class="about-clinic__quote-wrap" data-reveal data-reveal-delay="1">
+                        <blockquote class="editorial-quote">
+                            {{ copy.home.aboutQuote }}
+                            <cite class="editorial-quote__cite">— {{ copy.home.aboutQuoteAuthor }}</cite>
+                        </blockquote>
+                    </div>
+                </div>
 
-                            <div class="about-clinic__feature">
-                                <h3>ترحيب متعدد اللغات</h3>
-                                <p>عيادة الأسرة تخدم مجتمعاً متنوعاً. فريقنا يتحدث عدة لغات لخلق
-                                    علاقة رعاية قائمة على الثقة والتفاهم.</p>
-                            </div>
+                <div class="about-pillars">
+                    <div class="about-pillar" data-reveal data-reveal-delay="1">
+                        <h3 class="about-pillar__title">رؤية شمولية</h3>
+                        <p class="about-pillar__desc">تمتد ممارستنا من الطب العام والرعاية المتخصصة إلى الوقاية والعلاجات
+                            الطبيعية؛ إذ نلتقي بكل مريض كإنسان متكامل في جسده ونفسه وبيئته، لا كمجرد عرَض عابر أو ملف ورقي.</p>
+                    </div>
 
-                            <div class="about-clinic__feature">
-                                <h3>التزامنا</h3>
-                                <p>جعل كل استشارة تجربة إنسانية ومتاحة ومهنية. لأن
-                                    "الرعاية التي تجمعنا" ليس مجرد شعار: إنه وعدنا.</p>
-                            </div>
-                        </div>
+                    <div class="about-pillar" data-reveal data-reveal-delay="2">
+                        <h3 class="about-pillar__title">الوضوح والوقاية</h3>
+                        <p class="about-pillar__desc">يثمر العلاج على نحو أعمق حين يفهم الإنسان ما يجري في جسده. نمنح
+                            الوقت الكافي لشرح الجذور الغذائية والحياتية للمرض ببيان واضح، لتصبح الوقاية خياراً واعياً ومستداماً.</p>
+                    </div>
+
+                    <div class="about-pillar" data-reveal data-reveal-delay="3">
+                        <h3 class="about-pillar__title">التزامنا</h3>
+                        <p class="about-pillar__desc">أن تكون كل استشارة لحظة صدق وإتقان وقرب إنساني. فـ «الرعاية التي
+                            تجمعنا» ليست عبارة تُعلَّق على الجدار، بل عهد نفي به مع كل أسرة تطرق بابنا.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Team Section -->
+        <!-- Team Section on Warm Linen -->
         <section id="team" class="team">
-            <div class="team__container">
-                <h2 class="team__title">التقي بفريقنا</h2>
-                <p class="team__subtitle">محترفون ذوو خبرة في الرعاية الصحية مكرسون لصحة ورفاهية عائلتك</p>
+            <div class="container">
+                <div class="team__header" data-reveal>
+                    <span class="section-eyebrow">{{ about.teamEyebrow }}</span>
+                    <h2 class="team__title">تعرّف على فريقنا</h2>
+                    <p class="team__subtitle">طبيب مخضرم وممرضة متفانية يعملان معاً لصون صحة عائلتك على المدى الطويل</p>
+                </div>
 
-                <div class="team__grid">
-                    <div id="dr-said-alaoui" class="team-member team-member--detailed">
-                        <div class="team-member__photo">
-                            <img src="../assets/images/optimized/team/dr_my_abdellah_desktop_400x400.png" width="400" height="400"
-                                srcset="../assets/images/optimized/team/dr_my_abdellah_mobile_300x300.png 300w, ../assets/images/optimized/team/dr_my_abdellah_desktop_400x400.png 400w"
-                                sizes="(max-width: 768px) 300px, 400px"
-                                alt="الدكتور سعيد العلوي مولاي عبد الله - طبيب الأسرة" class="team-member__img"
-                                loading="lazy" onerror="this.style.display='none'">
+                <div class="team__list">
+                    <article id="dr-said-alaoui" class="team-profile" data-reveal>
+                        <div class="team-profile__media">
+                            <div class="portrait-card__frame">
+                                <img src="/assets/images/optimized/team/dr_my_abdellah_640x800.webp" width="640" height="800"
+                                    srcset="/assets/images/optimized/team/dr_my_abdellah_360x450.webp 360w, /assets/images/optimized/team/dr_my_abdellah_640x800.webp 640w"
+                                    sizes="(max-width: 768px) 248px, 248px"
+                                    alt="الدكتور سعيد العلوي مولاي عبد الله - طبيب الأسرة"
+                                    class="portrait-card__img" loading="lazy">
+                            </div>
                         </div>
-                        <div class="team-member__info">
-                            <h3 class="team-member__name">الدكتور سعيد العلوي مولاي عبد الله</h3>
-                            <p class="team-member__title">طبيب الأسرة</p>
-                            <div class="team-member__description">
+                        <div class="team-profile__info">
+                            <h3 class="team-profile__name">الدكتور سعيد العلوي مولاي عبد الله</h3>
+                            <p class="team-profile__role">{{ about.doctorRoleLine }}</p>
+                            <div class="team-profile__bio">
                                 <p>
-                                    الدكتور سعيد العلوي مولاي عبد الله طبيب عسكري سابق بخبرة تزيد عن 40 عاماً في جميع
-                                    مستويات
-                                    الدعم الطبي، محلياً ودولياً. كطبيب أسرة، يركز على الوقاية من الأمراض المرتبطة بنمط
-                                    الحياة.
-                                    خبرته مع المرضى أعطته منظوراً كافياً لفهم العدد الكبير من المشاكل الصحية التي ما زال
-                                    الطب
-                                    الحديث يواجهها.
+                                    طبيب عسكري سابق راكم أكثر من أربعين عاماً من الخدمة الطبية في مختلف مستويات الدعم الصحي،
+                                    على الصعيدين الوطني والدولي، يحمل الدكتور سعيد العلوي مولاي عبد الله إلى طب الأسرة بصيرة
+                                    هادئة ورؤية واسعة. لقد أتاح له القرب الطويل من المرضى أن يدرك بوضوح حجم الأمراض المرتبطة
+                                    بأنماط الحياة الحديثة، والتي غالباً ما تعجز الوصفات الدوائية وحدها عن اقتلاع جذورها.
                                 </p>
                                 <p>
-                                    من خلال التركيز على الأسباب الغذائية والبيئية للمرض وما أصبح يُعرف بالعلاج الغذائي،
-                                    نهجه هو
-                                    تزويد المرضى، الأصحاء والمرضى، برسائل علمية واضحة. يسعى لتوسيع معرفة مرضاه من خلال
-                                    مساعدتهم
-                                    على فهم أسباب أمراضهم. النصائح الغذائية التي يقدمها تصبح بالتالي أسهل للاتباع،
-                                    والمرضى
-                                    يبلغون بانتظام عن نتائج مذهلة وسريعة في كثير من الأحيان.
+                                    ومن خلال تركيزه على الجذور الغذائية والبيئية للمرض وعلى علم التغذية العلاجية، يحرص في
+                                    عيادته على مخاطبة الأصحاء والمرضى على حدٍّ سواء بلغة علمية صافية ومحترمة. فحين يفهم
+                                    الإنسان أسباب علّته، لا تعود النصائح الغذائية عبئاً ثقيلاً، بل تصبح خياراً واعياً يسهل
+                                    الالتزام به، وكثيراً ما يلمس المرضى أثره الإيجابي الواضح في وقت وجيز.
                                 </p>
                                 <p>
-                                    وبذلك، يفتح آفاقاً جديدة للمرضى من خلال المساهمة بقوة في ما أعلنه أبقراط: "ليكن
-                                    طعامك دواءك
-                                    قبل أن تصبح أدويتك طعامك." رغم أن التشكيك في عادات الأكل يمكن أن يكون صعب الاتباع
-                                    أحياناً،
-                                    المرضى يستجيبون بإيجابية للرعاية الطبيعية المقدمة، سواء كانت وقائية للأشخاص الأصحاء
-                                    أو
-                                    علاجية للأشخاص الذين يعانون من أمراض مزمنة.
+                                    وبهذا النهج، يفتح للمرضى آفاقاً رحبة تعيد الحياة إلى حكمة أبقراط الخالدة: «ليكن غذاؤك
+                                    دواءك قبل أن يصبح دواؤك غذاءك.» ورغم أن مراجعة عادات الطعام المألوفة قد تبدو في البداية
+                                    خطوة تحتاج إلى صبر، فإن استجابة المرضى للرعاية الطبيعية تكون عميقة ومشجعة، سواء على
+                                    سبيل الوقاية لمن ينعم بالصحة، أو على سبيل التخفيف والترميم لمن يعانون من أمراض مزمنة.
                                 </p>
                                 <p>
-                                    من خلال إزالة الأطعمة السامة والمسببة للأمراض، في غضون أيام قليلة، تستأنف الحياة
-                                    مسارها،
-                                    وتحديداً المتابعة الدقيقة هي التي تنتج في كثير من الأحيان نتائج غير متوقعة.
+                                    فعندما تُستبعد الأغذية المرهقة والالتهابية برفق، سرعان ما يستعيد الجسد عافيته ونشاطه في
+                                    غضون أيام قليلة. والمتابعة الطبية القريبة والمثابرة هي التي تحوّل هذه البدايات المبشّرة
+                                    إلى تحسن راسخ يفوق أحياناً كل التوقعات.
+                                </p>
+                            </div>
+                            <div class="team-profile__actions">
+                                <a href="{{ 'publications' | localizedUrl(locale) }}" class="btn btn--text">
+                                    <span>{{ about.doctorPublicationsCta }}</span>
+                                    <span class="team-profile__link-arrow" aria-hidden="true">→</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="team-profile" data-reveal>
+                        <div class="team-profile__media">
+                            <div class="portrait-card__frame">
+                                <img src="/assets/images/optimized/team/nurse_safae_640x800.webp" width="640" height="800"
+                                    srcset="/assets/images/optimized/team/nurse_safae_360x450.webp 360w, /assets/images/optimized/team/nurse_safae_640x800.webp 640w"
+                                    sizes="(max-width: 768px) 248px, 248px"
+                                    alt="السيدة إمرهان صفاء - ممرضة مجازة"
+                                    class="portrait-card__img" loading="lazy">
+                            </div>
+                        </div>
+                        <div class="team-profile__info">
+                            <h3 class="team-profile__name">السيدة إمرهان صفاء</h3>
+                            <p class="team-profile__role">{{ about.nurseRoleLine }}</p>
+                            <div class="team-profile__bio">
+                                <p>
+                                    في قلب عيادة الأسرة حضورٌ طيّب ومهنية رفيعة تضيء تفاصيل كل يوم: ممرضتنا المجازة المسؤولة
+                                    عن الاستقبال والرعاية التمريضية. إنها تجسّد روح العيادة، جامعةً بين الإتقان المهني،
+                                    والإنصات الواعي، وحفاوة الترحيب الصادقة.
+                                </p>
+                                <p>
+                                    منذ اللحظة الأولى، تجيد بعث الطمأنينة وتوجيه الزائرين والاعتناء بهم بلطف نادر؛ وحتى في
+                                    المواقف الطارئة، يحفظ رباطةُ جأشها الهدوءَ والسكينةَ التي يألفها مرضانا ويثقون بها.
+                                </p>
+                                <p>
+                                    إن السيدة إمرهان صفاء ركيزة أساسية تستند إليها ثقة المرضى، وسند لا غنى عنه لفريق العيادة.
+                                    فابتسامتها الصادقة كثيراً ما تكون أول بلسم يتلقاه كل من يعبر عتبة العيادة؛ كما أن دقتها في
+                                    أداء الرعاية، وحضورها الدائم، وعنايتها بأدق التفاصيل تجعل منها ممرضة استثنائية وإنسانة
+                                    رفيعة الخُلق.
+                                </p>
+                                <p>
+                                    وبفضل تفانيها اليومي، لا تبدو عيادة الأسرة مجرد عيادة طبية فحسب، بل ملاذاً هادئاً للرحمة
+                                    والنظام والإتقان.
                                 </p>
                             </div>
                         </div>
-                    </div>
-
-                    <div class="team-member team-member--detailed">
-                        <div class="team-member__photo">
-                            <img src="../assets/images/optimized/team/nurse_safae_desktop_400x400.png" width="400" height="400"
-                                srcset="../assets/images/optimized/team/nurse_safae_mobile_300x300.png 300w, ../assets/images/optimized/team/nurse_safae_desktop_400x400.png 400w"
-                                sizes="(max-width: 768px) 300px, 400px" alt="امغران صفاء - ممرضة مسجلة"
-                                class="team-member__img" loading="lazy" onerror="this.style.display='none'">
-                        </div>
-                        <div class="team-member__info">
-                            <h3 class="team-member__name">امغران صفاء</h3>
-                            <p class="team-member__title">ممرضة مسجلة</p>
-                            <div class="team-member__description">
-                                <p>
-                                    في قلب عيادة الأسرة، هناك شخص حضوره الخيّر ومهنيته المثالية تضيء كل يوم: ممرضتنا
-                                    المسؤولة
-                                    عن الاستقبال والرعاية. إنها تجسد روح مؤسستنا، تجمع بين الكفاءة الطبية والاستماع
-                                    الدقيق
-                                    والترحيب الدافئ.
-                                </p>
-                                <p>
-                                    منذ الاتصال الأول، تعرف كيف تطمئن وتوجه وترعى بلطف نادر.
-                                    قدرتها على إدارة الطوارئ مع الحفاظ على أجواء هادئة أمر معجب.
-                                </p>
-                                <p>
-                                    امغران صفاء هي الركيزة التي تستند عليها ثقة مرضانا، والدعم الذي لا غنى عنه
-                                    لفريقنا
-                                    بأكمله. ابتسامتها، الصادقة دائماً، هي في كثير من الأحيان أول دواء يتلقاه أولئك الذين
-                                    يعبرون عتبتنا. صرامتها في الرعاية وتوفرها واهتمامها بالتفاصيل تجعلها محترفة
-                                    استثنائية، وأيضاً
-                                    شخصاً إنسانياً بعمق.
-                                </p>
-                                <p>
-                                    معها، ممارسة عيادة الأسرة الطبية ليست مجرد مكان للرعاية، بل ملجأ حقيقي للرحمة
-                                    والتميز.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Values Section -->
-        <section class="values">
-            <div class="values__container">
-                <h2 class="values__title">قيمنا</h2>
+        <!-- Values Section on Pale Sage Wash -->
+        <section class="values section--warm">
+            <div class="container">
+                <div class="values__header" data-reveal>
+                    <span class="section-eyebrow">{{ about.valuesEyebrow }}</span>
+                    <h2 class="values__title">قيمنا</h2>
+                </div>
                 <div class="values__grid">
-                    <div class="value-card">
-                        <h3>الرعاية الرحيمة</h3>
-                        <p>نؤمن بمعاملة كل مريض باللطف والاحترام والتفهم، خلق بيئة ترحيبية حيث تشعر العائلات بالراحة
-                            والدعم.</p>
+                    <div class="value-item" data-reveal data-reveal-delay="1">
+                        <h3 class="value-item__title">الحضور الرحيم</h3>
+                        <p class="value-item__desc">يُستقبل كل مريض بكرامة وصبر ودفء صادق، في فضاء هادئ ومطمئن تشعر فيه الأسر أنها مُصغى إليها لا مستعجَلة.</p>
                     </div>
-                    <div class="value-card">
-                        <h3>التميز الطبي</h3>
-                        <p>فريقنا يجمع بين الخبرة الطبية التقليدية والأساليب المبتكرة لتقديم أعلى جودة من خدمات الرعاية
-                            الصحية لجميع الأعمار.</p>
+                    <div class="value-item" data-reveal data-reveal-delay="2">
+                        <h3 class="value-item__title">الإتقان السريري</h3>
+                        <p class="value-item__desc">تستند ممارستنا إلى أربعة عقود من الانضباط الطبي الراسخ، مقترنة ببصيرة بالتغذية الوقائية والأساليب التكاملية لمختلف مراحل العمر.</p>
                     </div>
-                    <div class="value-card">
-                        <h3>النهج الشمولي</h3>
-                        <p>نتعامل مع الشخص ككل - الجسم والعقل والروح - مدركين أن الصحة الحقيقية تشمل
-                            جميع جوانب الرفاهية.</p>
+                    <div class="value-item" data-reveal data-reveal-delay="1">
+                        <h3 class="value-item__title">رعاية الإنسان ككل</h3>
+                        <p class="value-item__desc">ليست الصحة مجرد غياب للأعراض؛ بل توازن حيّ بين الجسد والغذاء والنفس وإيقاع الحياة اليومية، نبحث فيه عن الجذور قبل الظواهر.</p>
                     </div>
-                    <div class="value-card">
-                        <h3>محور الأسرة</h3>
-                        <p>نبني علاقات دائمة مع العائلات، مضمونين استمرارية الرعاية ونتائج صحية أفضل من خلال الاهتمام
-                            الشخصي.</p>
+                    <div class="value-item" data-reveal data-reveal-delay="2">
+                        <h3 class="value-item__title">الوفاء للأسرة عبر الأجيال</h3>
+                        <p class="value-item__desc">نبني روابط ثقة ممتدة مع العائلات بكاملها؛ نعرف تاريخكم الصحي، ونحفظ ما يهمكم، ونرافق مسار صحتكم بعناية ثابتة ومستمرة.</p>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- Quiet Closing Band -->
+        <section class="about-cta">
+            <div class="container">
+                <div class="about-cta__inner" data-reveal>
+                    <div class="about-cta__copy">
+                        <span class="section-eyebrow">{{ about.closingEyebrow }}</span>
+                        <h2 class="about-cta__title">{{ about.closingTitle }}</h2>
+                        <p class="about-cta__desc">{{ about.closingDesc }}</p>
+                    </div>
+                    <div class="about-cta__actions">
+                        <a href="tel:{{ site.contact.phone }}" class="btn btn--primary">
+                            <svg class="btn__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2.5 4.25a1.75 1.75 0 0 1 1.75-1.75h2.15c.78 0 1.47.52 1.68 1.27l.72 2.52a1.75 1.75 0 0 1-.46 1.72l-1.1 1.1a12.5 12.5 0 0 0 3.65 3.65l1.1-1.1a1.75 1.75 0 0 1 1.72-.46l2.52.72c.75.21 1.27.9 1.27 1.68v2.15a1.75 1.75 0 0 1-1.75 1.75h-.75C7.92 17.5 2.5 12.08 2.5 5v-.75Z"/>
+                            </svg>
+                            <span>{{ copy.cta.headerCall }}</span>
+                        </a>
+                        <a href="{{ 'services' | localizedUrl(locale) }}" class="btn btn--text">{{ about.closingServicesCta }}</a>
+                        <a href="{{ 'publications' | localizedUrl(locale) }}" class="btn btn--text">{{ about.closingPublicationsCta }}</a>
+                    </div>
+                </div>
+            </div>
+        </section>
