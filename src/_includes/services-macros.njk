@@ -7,8 +7,6 @@
 
 {% macro serviceMeta(idx, svc, mediaList) %}
 <div class="service-detail__meta">
-    <span class="service-detail__num">{{ mediaList[idx].num }}</span>
-    <span class="service-detail__sep" aria-hidden="true">·</span>
     <span class="service-detail__category">{{ svc.categoryLabels[mediaList[idx].category] }}</span>
 </div>
 {% endmacro %}
