@@ -6,15 +6,16 @@ permalink: /index.html
 activeNav: home
 indexable: true
 stylesheets: [styles.css, localization.css]
-scripts: [script.js, localization.js]
+scripts: [script.js, localization.js, hero-courtyard.js]
 title: "Family Clinic | Integrative Family Medicine in Kenitra"
 description: "Integrative family medicine in Ouled Oujih, Kenitra. Over four decades of clinical experience uniting general practice, preventive guidance, and therapeutic nutrition for every generation."
 ---
 {% set copy = site.locales[locale] %}
 {% set home = copy.home %}
 
-        <!-- Split Editorial Hero -->
+        <!-- Full-Bleed Living Courtyard Hero -->
         <section class="hero">
+            {% include "hero-courtyard.njk" %}
             <div class="hero__container">
                 <div class="hero__grid">
                     <div class="hero__content">
@@ -34,25 +35,11 @@ description: "Integrative family medicine in Ouled Oujih, Kenitra. Over four dec
                         </div>
                     </div>
 
-                    <figure class="hero__visual">
-                        <div class="hero__media-card">
-                            <div class="hero__media-wrap">
-                                <img src="/assets/images/optimized/clinic/clinic_entrance_desktop_800x400.jpg"
-                                    srcset="/assets/images/optimized/clinic/clinic_entrance_mobile_600x300.jpg 600w, /assets/images/optimized/clinic/clinic_entrance_desktop_800x400.jpg 800w"
-                                    sizes="(max-width: 1024px) 100vw, 46vw"
-                                    width="800"
-                                    height="400"
-                                    alt="{{ home.entranceAlt }}"
-                                    class="hero__media-img"
-                                    loading="eager"
-                                    fetchpriority="high">
-                            </div>
-                            <figcaption class="hero__status-bar">
-                                {% include "clinic-status.njk" %}
-                                <span class="hero__caption">{{ home.entranceCaption }}</span>
-                            </figcaption>
+                    <div class="hero__status-anchor">
+                        <div class="hero__status-pill">
+                            {% include "clinic-status.njk" %}
                         </div>
-                    </figure>
+                    </div>
                 </div>
             </div>
         </section>

@@ -173,10 +173,11 @@ test("EN/FR/AR homepages render Botanical Apothecary split hero, numbered servic
   for (const { route, bookCover } of HOME_ROUTES) {
     const html = await readOutput(route);
 
-    // Split hero + live status (no vanity KPI boxes)
-    assert.match(html, /class="hero__grid"/, `${route} has split hero`);
-    assert.match(html, /clinic_entrance_desktop_800x400\.jpg/, `${route} renders clinic entrance photo`);
+    // Full-bleed living courtyard hero + live status (no vanity KPI boxes, no redundant address)
+    assert.match(html, /class="hero__grid"/, `${route} has hero layout grid`);
+    assert.match(html, /data-hero-courtyard/, `${route} renders full-bleed courtyard vector art`);
     assert.match(html, /data-clinic-status/, `${route} renders live clinic status`);
+    assert.doesNotMatch(html, /class="hero__caption"/, `${route} omits redundant hero address caption`);
     assert.doesNotMatch(html, /class="hero__trust"/, `${route} omits vanity hero KPI strip`);
 
     // Refined practical info band (proportional ledger with inline copy & aligned hours)

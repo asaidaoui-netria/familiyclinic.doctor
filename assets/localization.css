@@ -184,6 +184,10 @@
     text-align: right;
 }
 
+[dir="rtl"] .hero-courtyard__svg {
+    transform: scaleX(-1);
+}
+
 /* Services Grid RTL */
 [dir="rtl"] .services-grid {
     text-align: right;

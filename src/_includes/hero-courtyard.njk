@@ -1,0 +1,829 @@
+<div class="hero-courtyard" data-hero-courtyard data-light="afternoon" aria-hidden="true">
+    <svg class="hero-courtyard__svg" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <!-- Sky & Warm Courtyard Atmosphere -->
+            <linearGradient id="hc-sky" x1="0" y1="0" x2="1440" y2="430" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F7F3E8"/>
+                <stop offset="44%" stop-color="#FAF4E3"/>
+                <stop offset="76%" stop-color="#F4E8CE"/>
+                <stop offset="100%" stop-color="#ECE0C5"/>
+            </linearGradient>
+
+            <linearGradient id="hc-stucco" x1="720" y1="20" x2="1200" y2="375" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FCF6E9"/>
+                <stop offset="52%" stop-color="#F1E7D1"/>
+                <stop offset="100%" stop-color="#E4D7BC"/>
+            </linearGradient>
+
+            <linearGradient id="hc-portico" x1="825" y1="88" x2="1130" y2="372" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#D4C5A6"/>
+                <stop offset="46%" stop-color="#E7DBC2"/>
+                <stop offset="100%" stop-color="#F2E8D3"/>
+            </linearGradient>
+
+            <linearGradient id="hc-left-wall" x1="530" y1="120" x2="718" y2="465" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F3EBD9"/>
+                <stop offset="100%" stop-color="#DFD2B8"/>
+            </linearGradient>
+
+            <linearGradient id="hc-terracotta" x1="1190" y1="0" x2="1440" y2="370" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C2624B"/>
+                <stop offset="55%" stop-color="#AF503A"/>
+                <stop offset="100%" stop-color="#963F2C"/>
+            </linearGradient>
+
+            <linearGradient id="hc-walkway" x1="480" y1="620" x2="1030" y2="425" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C3865E"/>
+                <stop offset="52%" stop-color="#CF956C"/>
+                <stop offset="100%" stop-color="#DDA781"/>
+            </linearGradient>
+
+            <linearGradient id="hc-left-ground" x1="0" y1="430" x2="620" y2="575" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F4EFE2"/>
+                <stop offset="62%" stop-color="#E8D7BF"/>
+                <stop offset="100%" stop-color="#D19972"/>
+            </linearGradient>
+
+            <linearGradient id="hc-gravel" x1="1035" y1="435" x2="1440" y2="620" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#586460"/>
+                <stop offset="100%" stop-color="#38433F"/>
+            </linearGradient>
+
+            <!-- Cozy Interior Hearth Glow & Sconce Lantern -->
+            <radialGradient id="hc-door-glow" cx="50%" cy="46%" r="62%">
+                <stop offset="0%" stop-color="#FDE7B4" stop-opacity="0.96"/>
+                <stop offset="48%" stop-color="#D5A058" stop-opacity="0.58"/>
+                <stop offset="100%" stop-color="#212723" stop-opacity="0.92"/>
+            </radialGradient>
+
+            <radialGradient id="hc-sconce-halo" cx="50%" cy="18%" r="74%">
+                <stop offset="0%" stop-color="#FEEAB5" stop-opacity="0.94"/>
+                <stop offset="50%" stop-color="#E9BA68" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#E9BA68" stop-opacity="0"/>
+            </radialGradient>
+
+            <linearGradient id="hc-sunbeam" x1="560" y1="0" x2="1120" y2="540" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF9E6" stop-opacity="0.6"/>
+                <stop offset="55%" stop-color="#F9E1AA" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#F9E1AA" stop-opacity="0"/>
+            </linearGradient>
+
+            <radialGradient id="hc-step-sunpool" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFF3D2" stop-opacity="0.62"/>
+                <stop offset="100%" stop-color="#FFF3D2" stop-opacity="0"/>
+            </radialGradient>
+
+            <linearGradient id="hc-golden-wash" x1="0" y1="0" x2="1440" y2="620" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#EEA95B" stop-opacity="0.16"/>
+                <stop offset="55%" stop-color="#D6833F" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#2B3730" stop-opacity="0.24"/>
+            </linearGradient>
+
+            <linearGradient id="hc-morning-wash" x1="0" y1="0" x2="1440" y2="620" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E8F4EF" stop-opacity="0.26"/>
+                <stop offset="100%" stop-color="#D6E6DF" stop-opacity="0.14"/>
+            </linearGradient>
+
+            <!-- Botanical Foliage Gradients -->
+            <linearGradient id="hc-palm-dark" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2D6248"/>
+                <stop offset="100%" stop-color="#163829"/>
+            </linearGradient>
+            <linearGradient id="hc-palm-mid" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#51886B"/>
+                <stop offset="100%" stop-color="#23503C"/>
+            </linearGradient>
+            <linearGradient id="hc-yucca" x1="0" y1="0" x2="1" y2="0.4">
+                <stop offset="0%" stop-color="#41775B"/>
+                <stop offset="56%" stop-color="#1D4735"/>
+                <stop offset="100%" stop-color="#122D21"/>
+            </linearGradient>
+
+            <!-- Warm Reading Sanctuary Scrim (pure SVG gradients for clean typography contrast) -->
+            <linearGradient id="hc-read-scrim-x" x1="0" y1="0" x2="1040" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F5F3EC" stop-opacity="0.97"/>
+                <stop offset="44%" stop-color="#F5F3EC" stop-opacity="0.9"/>
+                <stop offset="68%" stop-color="#F5F3EC" stop-opacity="0.48"/>
+                <stop offset="86%" stop-color="#F5F3EC" stop-opacity="0.1"/>
+                <stop offset="100%" stop-color="#F5F3EC" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="hc-read-scrim-glow" cx="24%" cy="48%" r="48%">
+                <stop offset="0%" stop-color="#F6F3EB" stop-opacity="0.88"/>
+                <stop offset="60%" stop-color="#F6F3EB" stop-opacity="0.42"/>
+                <stop offset="100%" stop-color="#F6F3EB" stop-opacity="0"/>
+            </radialGradient>
+
+            <!-- Reusable Moroccan Wrought-Iron Lattice Filigree Tile -->
+            <g id="hc-iron-tile">
+                <rect x="0" y="0" width="43" height="41" fill="none" stroke="#32261F" stroke-width="1.6"/>
+                <rect x="3.5" y="3.5" width="36" height="34" fill="none" stroke="#CFC3AD" stroke-width="0.9" opacity="0.85"/>
+                <path d="M21.5 6 L35 20.5 L21.5 35 L8 20.5 Z" fill="none" stroke="#E4DAC6" stroke-width="1.15"/>
+                <circle cx="21.5" cy="20.5" r="5.2" fill="none" stroke="#C99E4E" stroke-width="1.15"/>
+                <circle cx="21.5" cy="20.5" r="1.9" fill="#D9B66F" opacity="0.85"/>
+                <path d="M5.5 7.5 C12 7.5 14.5 14 21.5 14 C28.5 14 31 7.5 37.5 7.5" fill="none" stroke="#DFD4BF" stroke-width="0.9" opacity="0.88"/>
+                <path d="M5.5 33.5 C12 33.5 14.5 27 21.5 27 C28.5 27 31 33.5 37.5 33.5" fill="none" stroke="#DFD4BF" stroke-width="0.9" opacity="0.88"/>
+                <path d="M7.5 12 C11 16 11 25 7.5 29 M35.5 12 C32 16 32 25 35.5 29" fill="none" stroke="#C99E4E" stroke-width="0.75" opacity="0.72"/>
+            </g>
+
+            <!-- Harmonized Family Clinic Glass Crest -->
+            <g id="hc-glass-crest">
+                <circle cx="0" cy="-13" r="4" fill="#4E826A" opacity="0.84"/>
+                <circle cx="6.8" cy="-9.2" r="3.2" fill="#D1A352" opacity="0.86"/>
+                <circle cx="1.6" cy="-2.6" r="2.8" fill="#8BB8A0" opacity="0.92"/>
+                <path d="M-8 6 C-8 -2.5 -3.4 -7.4 2.5 -7.4 C7.4 -7.4 10.2 -3.2 10.2 6 C5.8 7.8 -3.2 7.8 -8 6 Z" fill="#2A5844" opacity="0.72"/>
+                <path d="M-2.8 6.8 C-2.8 1 0.3 -1.2 2.8 -1.2 C5.4 -1.2 7 1.5 7 6.8 Z" fill="#D1A352" opacity="0.74"/>
+            </g>
+
+            <!-- Reusable Geranium Blossom Cluster -->
+            <g id="hc-geranium-bloom">
+                <circle cx="-4.5" cy="-1.5" r="3.4" fill="#C74936"/>
+                <circle cx="0.5" cy="-4.5" r="3.6" fill="#DE644F"/>
+                <circle cx="4.8" cy="-0.5" r="3.2" fill="#C34432"/>
+                <circle cx="-1" cy="2.8" r="3.2" fill="#E3715B"/>
+                <circle cx="0.2" cy="-0.8" r="1.5" fill="#F2C879"/>
+            </g>
+        </defs>
+
+        <!-- ================================================================
+             1. SKY, DRIFTING CLOUDS & DISTANT KENITRA NEIGHBORHOOD GARDEN
+             ================================================================ -->
+        <rect x="0" y="0" width="1440" height="620" fill="url(#hc-sky)"/>
+
+        <!-- Soft sunlit drifting high clouds -->
+        <g class="hc-clouds" opacity="0.46" fill="#FFFDF7">
+            <path d="M410 54 C424 38 452 36 472 46 C488 34 518 38 528 54 C544 56 550 68 536 74 L404 74 C394 68 398 56 410 54 Z"/>
+            <path d="M770 36 C784 24 806 24 820 33 C836 25 858 29 866 41 C876 44 878 52 866 56 L764 56 C756 51 758 40 770 36 Z" opacity="0.7"/>
+        </g>
+
+        <!-- Distant quiet cypress & olive canopy behind garden walls -->
+        <g opacity="0.34">
+            <path d="M-20 348 C65 276 168 258 272 296 C358 248 468 256 575 308 L575 445 L-20 445 Z" fill="#C4D1BE"/>
+            <path d="M510 212 C516 142 528 96 538 72 C548 96 560 142 566 212 Z" fill="#9BB09A"/>
+            <path d="M558 228 C563 172 572 134 580 112 C588 134 597 172 602 228 Z" fill="#A9BCA6"/>
+            <path d="M125 372 C222 320 322 314 422 350 C495 314 568 322 644 362 L644 460 L125 460 Z" fill="#AFC1A9"/>
+        </g>
+
+        <!-- Left sunlit courtyard ground blending into terracotta walkway -->
+        <polygon points="0,420 578,388 730,456 378,620 0,620" fill="url(#hc-left-ground)"/>
+
+        <!-- ================================================================
+             2. CLINIC ARCHITECTURE (PORTICO, DOORS, STONE PLINTH & STEPS)
+             ================================================================ -->
+        <!-- Main Cream Stucco Upper Facade + Subtle Cornice Band -->
+        <rect x="694" y="0" width="500" height="368" fill="url(#hc-stucco)"/>
+        <rect x="694" y="24" width="500" height="7" fill="#E6DAC2" opacity="0.75"/>
+        <line x1="694" y1="31" x2="1194" y2="31" stroke="#D1C3A7" stroke-width="1"/>
+
+        <!-- Recessed Portico & Structural Beams -->
+        <polygon points="828,88 1126,74 1126,368 828,368" fill="url(#hc-portico)"/>
+        <polygon points="804,88 1134,72 1126,108 828,118" fill="#CEBF9F"/>
+        <!-- Portico ceiling beam 1 -->
+        <polygon points="892,96 912,95 936,118 914,119" fill="#C0AF8D"/>
+        <polygon points="892,96 914,119 914,129 892,106" fill="#A69370"/>
+        <!-- Portico ceiling beam 2 -->
+        <polygon points="942,92 965,91 989,114 966,115" fill="#C5B492"/>
+        <polygon points="942,92 966,115 966,126 942,103" fill="#A69370"/>
+        <!-- Recessed portico top ambient shadow -->
+        <polygon points="828,118 1126,108 1126,136 828,148" fill="#B5A486" opacity="0.28"/>
+        <!-- Diagonal warm afternoon sun slice inside portico -->
+        <polygon points="828,184 1126,144 1126,314 828,334" fill="#FDF5E2" opacity="0.56"/>
+
+        <!-- Right cream pier with subtle corner trim & angled shadow -->
+        <polygon points="1116,40 1192,30 1192,368 1116,368" fill="#FAF3E3"/>
+        <polygon points="1116,195 1192,130 1192,368 1116,368" fill="#E2D5B8" opacity="0.56"/>
+        <line x1="1116" y1="40" x2="1116" y2="368" stroke="#D5C7AA" stroke-width="1"/>
+
+        <!-- Iconic Moroccan Terracotta Right Facade Wing -->
+        <polygon points="1190,0 1440,0 1440,368 1190,368" fill="url(#hc-terracotta)"/>
+        <line x1="1190" y1="0" x2="1190" y2="368" stroke="#732F21" stroke-width="2" opacity="0.54"/>
+        <!-- Subtle vertical architectural rain trim -->
+        <rect x="1194" y="0" width="5" height="332" fill="#8C3B2A" opacity="0.34"/>
+        <!-- Slatted Ivory Shutter Window with Housing & Beveled Louvers -->
+        <rect x="1216" y="156" width="150" height="14" rx="1.5" fill="#E6E1D7" stroke="#8A3B2B" stroke-width="1"/>
+        <rect x="1220" y="170" width="142" height="94" rx="1.5" fill="#F0EDE5" stroke="#8A3B2B" stroke-width="1.4"/>
+        <g stroke="#CFCAC0" stroke-width="1.2">
+            <line x1="1223" y1="181" x2="1359" y2="181"/>
+            <line x1="1223" y1="192" x2="1359" y2="192"/>
+            <line x1="1223" y1="203" x2="1359" y2="203"/>
+            <line x1="1223" y1="214" x2="1359" y2="214"/>
+            <line x1="1223" y1="225" x2="1359" y2="225"/>
+            <line x1="1223" y1="236" x2="1359" y2="236"/>
+            <line x1="1223" y1="247" x2="1359" y2="247"/>
+            <line x1="1223" y1="256" x2="1359" y2="256"/>
+        </g>
+        <rect x="1220" y="264" width="142" height="8" fill="#6B281A" opacity="0.34"/>
+
+        <!-- Left Side Mullioned Window with Sheer Curtain & Warm Interior Hint -->
+        <g>
+            <rect x="784" y="194" width="102" height="108" fill="#372E28" stroke="#28211C" stroke-width="2.5"/>
+            <rect x="789" y="199" width="92" height="98" fill="#5D534A"/>
+            <!-- Soft sunlit sheer curtain fold inside window -->
+            <path d="M789 199 L818 199 C813 232 815 266 822 297 L789 297 Z" fill="#EFE6D3" opacity="0.28"/>
+            <path d="M858 199 L881 199 L881 297 L854 297 C860 264 861 230 858 199 Z" fill="#EFE6D3" opacity="0.22"/>
+            <!-- Mullions -->
+            <line x1="835" y1="199" x2="835" y2="297" stroke="#28211C" stroke-width="2.6"/>
+            <line x1="789" y1="247" x2="881" y2="247" stroke="#28211C" stroke-width="2.6"/>
+            <!-- Subtle glass reflection -->
+            <polygon points="792,201 826,201 798,266 792,266" fill="#FAF0DA" opacity="0.22"/>
+            <rect x="782" y="302" width="106" height="5" fill="#C9BA9E"/>
+        </g>
+
+        <!-- Exterior Wall Sconce Lamp & Cozy Ambient Halo -->
+        <g>
+            <ellipse class="hc-lantern-glow hc-lantern-breathe" cx="1006" cy="176" rx="82" ry="52" fill="url(#hc-sconce-halo)"/>
+            <rect x="998" y="126" width="16" height="22" rx="2.5" fill="#37312C"/>
+            <rect x="999" y="126" width="14" height="3" rx="1" fill="#524942"/>
+            <line x1="1000.5" y1="133" x2="1011.5" y2="133" stroke="#EDD18F" stroke-width="1.35"/>
+            <line x1="1000.5" y1="138" x2="1011.5" y2="138" stroke="#EDD18F" stroke-width="1.35"/>
+            <line x1="1000.5" y1="143" x2="1011.5" y2="143" stroke="#EDD18F" stroke-width="1.35"/>
+        </g>
+
+        <!-- Clinic Entrance Doorway (Warm Cozy Sanctuary Interior) -->
+        <g>
+            <!-- Soft architectural shadow around doorframe -->
+            <rect x="924" y="176" width="164" height="192" fill="#231D18"/>
+            <!-- Ornate Moroccan Wrought-Iron Lattice Side Panel (4 stacked filigree tiles) -->
+            <g transform="translate(931, 182)">
+                <rect x="0" y="0" width="43" height="180" fill="#382D25"/>
+                <use href="#hc-iron-tile" y="2"/>
+                <use href="#hc-iron-tile" y="46.5"/>
+                <use href="#hc-iron-tile" y="91"/>
+                <use href="#hc-iron-tile" y="135.5"/>
+            </g>
+
+            <!-- Double Glass Entrance Doors with Warm Interior Depth -->
+            <rect x="977" y="182" width="104" height="180" fill="#212723"/>
+            <rect class="hc-interior-warmth hc-light-wash" x="977" y="182" width="104" height="180" fill="url(#hc-door-glow)"/>
+
+            <!-- Warm Cozy Interior Glimpse (reception desk, pendant glow, indoor plant, framed art) -->
+            <g opacity="0.42">
+                <!-- Ceiling pendant lamp inside reception -->
+                <line x1="1029" y1="182" x2="1029" y2="205" stroke="#8C6B42" stroke-width="1.2"/>
+                <ellipse cx="1029" cy="208" rx="9" ry="4" fill="#FBE6B2"/>
+                <!-- Framed wall print on back wall -->
+                <rect x="992" y="218" width="22" height="28" rx="1" fill="#F3E5C8" opacity="0.48" stroke="#9D7747" stroke-width="0.9"/>
+                <!-- Wooden reception desk silhouette -->
+                <rect x="984" y="298" width="88" height="58" rx="2" fill="#7D542E" opacity="0.65"/>
+                <rect x="984" y="295" width="88" height="5" fill="#B58550" opacity="0.65"/>
+                <!-- Soft indoor potted plant near right glass -->
+                <path d="M1064 295 C1058 282 1058 270 1066 262 C1072 272 1072 284 1068 295 Z" fill="#2F5F47" opacity="0.72"/>
+            </g>
+
+            <!-- Brushed brass kickplates at door base -->
+            <rect x="979" y="346" width="48" height="14" fill="#9A7228" opacity="0.28"/>
+            <rect x="1031" y="346" width="48" height="14" fill="#9A7228" opacity="0.28"/>
+
+            <!-- Center seam -->
+            <line x1="1029" y1="182" x2="1029" y2="362" stroke="#171B18" stroke-width="2.1"/>
+
+            <!-- Twin Harmonized Family Clinic Glass Emblems -->
+            <use href="#hc-glass-crest" transform="translate(1003, 244)"/>
+            <use href="#hc-glass-crest" transform="translate(1055, 244)"/>
+
+            <!-- Curved Brushed Brass Door Handles -->
+            <path d="M1020 272 C1016.2 278 1016.2 293 1020 299" stroke="#E2C07E" stroke-width="2.7" stroke-linecap="round" fill="none"/>
+            <path d="M1038 272 C1041.8 278 1041.8 293 1038 299" stroke="#E2C07E" stroke-width="2.7" stroke-linecap="round" fill="none"/>
+
+            <!-- Subtle diagonal sunlit glass sheen -->
+            <polygon points="980,185 1010,185 980,260" fill="#FFFDF6" opacity="0.14"/>
+            <polygon points="1032,185 1052,185 1032,235" fill="#FFFDF6" opacity="0.1"/>
+        </g>
+
+        <!-- Stacked-Stone Wainscoting Plinth with Multi-Tone Ashlar Courses -->
+        <g>
+            <rect x="742" y="312" width="184" height="62" fill="#9F8D82"/>
+            <rect x="1086" y="324" width="354" height="92" fill="#9C8A7F"/>
+            <g opacity="0.68">
+                <!-- Left stone courses -->
+                <rect x="745" y="315" width="56" height="9" rx="0.8" fill="#BDA99C"/>
+                <rect x="804" y="315" width="66" height="9" rx="0.8" fill="#8B7A6F"/>
+                <rect x="873" y="315" width="49" height="9" rx="0.8" fill="#C7B6A9"/>
+                <rect x="758" y="327" width="74" height="9" rx="0.8" fill="#88776D"/>
+                <rect x="835" y="327" width="87" height="9" rx="0.8" fill="#B7A599"/>
+                <rect x="746" y="339" width="64" height="9" rx="0.8" fill="#C2B1A5"/>
+                <rect x="813" y="339" width="58" height="9" rx="0.8" fill="#8E7C71"/>
+                <rect x="874" y="339" width="48" height="9" rx="0.8" fill="#AE9D91"/>
+                <rect x="754" y="351" width="86" height="9" rx="0.8" fill="#917F74"/>
+                <rect x="843" y="351" width="79" height="9" rx="0.8" fill="#BCAE9F"/>
+                <!-- Right stone courses -->
+                <rect x="1089" y="327" width="76" height="10" rx="0.8" fill="#BAA89C"/>
+                <rect x="1168" y="327" width="94" height="10" rx="0.8" fill="#88776C"/>
+                <rect x="1265" y="327" width="86" height="10" rx="0.8" fill="#C4B3A6"/>
+                <rect x="1354" y="327" width="82" height="10" rx="0.8" fill="#8C7B70"/>
+                <rect x="1104" y="340" width="88" height="10" rx="0.8" fill="#8A796F"/>
+                <rect x="1195" y="340" width="78" height="10" rx="0.8" fill="#BDA99D"/>
+                <rect x="1276" y="340" width="96" height="10" rx="0.8" fill="#85746A"/>
+                <rect x="1375" y="340" width="62" height="10" rx="0.8" fill="#B6A598"/>
+                <rect x="1090" y="353" width="68" height="10" rx="0.8" fill="#C2B1A5"/>
+                <rect x="1161" y="353" width="104" height="10" rx="0.8" fill="#8F7E73"/>
+                <rect x="1268" y="353" width="84" height="10" rx="0.8" fill="#B1A094"/>
+                <rect x="1355" y="353" width="82" height="10" rx="0.8" fill="#8A786D"/>
+                <rect x="1100" y="366" width="108" height="10" rx="0.8" fill="#907E73"/>
+                <rect x="1211" y="366" width="86" height="10" rx="0.8" fill="#BAA89B"/>
+                <rect x="1300" y="366" width="92" height="10" rx="0.8" fill="#85746A"/>
+                <rect x="1090" y="379" width="92" height="10" rx="0.8" fill="#AE9D91"/>
+                <rect x="1185" y="379" width="108" height="10" rx="0.8" fill="#837268"/>
+                <rect x="1296" y="379" width="94" height="10" rx="0.8" fill="#B9A79A"/>
+            </g>
+            <!-- Beveled stone coping caps -->
+            <rect x="742" y="308" width="184" height="5" fill="#D5C7BB"/>
+            <rect x="742" y="313" width="184" height="2" fill="#8A786D" opacity="0.4"/>
+            <rect x="1086" y="320" width="354" height="5.5" fill="#D5C7BB"/>
+            <rect x="1086" y="325.5" width="354" height="2.2" fill="#8A786D" opacity="0.4"/>
+        </g>
+
+        <!-- Three Terracotta Herb Pots (Rosemary, Mint & Sage Blooms) -->
+        <g transform="translate(882, 284)">
+            <polygon points="3,12 23,12 20,27 6,27" fill="#BA5E44"/>
+            <polygon points="15,12 23,12 20,27 14,27" fill="#9E4A33" opacity="0.45"/>
+            <rect x="1" y="9" width="24" height="4.2" rx="1.2" fill="#D17254"/>
+            <path d="M13 10 C7 1 3 3 1 -3 C7 -3 11 1 13 7 C16 0 21 -3 24 -1 C21 4 17 6 13 10 Z" fill="#3D7356"/>
+            <path d="M13 8 C11 -2 14 -10 17 -12 C17 -4 15 3 13 8 Z" fill="#599071"/>
+            <path d="M12 8 C8 2 6 -4 8 -9 C10 -4 12 2 12 8 Z" fill="#2B5B43"/>
+            <circle cx="17" cy="-10" r="1.8" fill="#E9D69B"/>
+            <circle cx="8" cy="-8" r="1.5" fill="#E9D69B"/>
+        </g>
+        <g transform="translate(1091, 292)">
+            <polygon points="3,12 25,12 22,29 6,29" fill="#BA5E44"/>
+            <polygon points="16,12 25,12 22,29 15,29" fill="#9E4A33" opacity="0.45"/>
+            <rect x="1" y="9" width="26" height="4.2" rx="1.2" fill="#D17254"/>
+            <path d="M14 10 C7 0 0 1 -2 -5 C5 -4 11 0 14 7 C17 -1 23 -5 28 -2 C25 4 19 6 14 10 Z" fill="#2D6047"/>
+            <path d="M14 8 C11 -3 14 -12 18 -15 C19 -6 17 3 14 8 Z" fill="#4E8466"/>
+            <path d="M13 9 C8 1 4 -6 6 -12 C9 -6 12 1 13 9 Z" fill="#689C7D"/>
+            <circle cx="18" cy="-13" r="1.8" fill="#E06D57"/>
+            <circle cx="7" cy="-10" r="1.6" fill="#E9D69B"/>
+        </g>
+
+        <!-- Three Warm Travertine Entrance Steps with Woven Welcome Mat -->
+        <g>
+            <!-- Coir welcome mat with woven border -->
+            <polygon points="984,365 1068,365 1074,374 978,374" fill="#6F5F4F"/>
+            <polygon points="988,367 1064,367 1068,372 984,372" fill="#86735F"/>
+            <!-- Step 1 -->
+            <polygon points="912,368 1090,368 1096,381 904,381" fill="#ECE2D0"/>
+            <polygon points="904,381 1096,381 1096,389 904,389" fill="#C1B39E"/>
+            <line x1="904" y1="381" x2="1096" y2="381" stroke="#F8F2E4" stroke-width="1"/>
+            <!-- Step 2 -->
+            <polygon points="895,389 1104,389 1110,402 887,402" fill="#EFE5D2"/>
+            <polygon points="887,402 1110,402 1110,410 887,410" fill="#BAA894"/>
+            <line x1="887" y1="402" x2="1110" y2="402" stroke="#F9F3E6" stroke-width="1"/>
+            <!-- Step 3 -->
+            <polygon points="876,410 1116,410 1122,424 868,424" fill="#F2E8D6"/>
+            <polygon points="868,424 1122,424 1122,433 868,433" fill="#B3A28D"/>
+            <line x1="868" y1="424" x2="1122" y2="424" stroke="#FAF4E8" stroke-width="1"/>
+            <!-- Warm sunbeam pool resting on Step 2 (Cat's favorite nap spot) -->
+            <ellipse cx="1050" cy="396" rx="48" ry="11" fill="url(#hc-step-sunpool)"/>
+        </g>
+
+        <!-- ================================================================
+             3. TERRACOTTA COURTYARD WALKWAY, PEBBLE BED & FALLEN PETALS
+             ================================================================ -->
+        <!-- Right Pebble Garden Bed -->
+        <polygon points="1032,433 1440,416 1440,620 930,620" fill="url(#hc-gravel)"/>
+        <!-- Smooth Multi-Tone River Pebbles -->
+        <g opacity="0.52">
+            <ellipse cx="1142" cy="566" rx="6" ry="3" fill="#77847F"/>
+            <ellipse cx="1178" cy="586" rx="7" ry="3.2" fill="#63706B"/>
+            <ellipse cx="1236" cy="554" rx="6.5" ry="3" fill="#828F8A"/>
+            <ellipse cx="1282" cy="574" rx="7.5" ry="3.4" fill="#6E7B76"/>
+            <ellipse cx="1086" cy="596" rx="5.5" ry="2.6" fill="#7B8883"/>
+            <ellipse cx="1332" cy="542" rx="6.5" ry="3" fill="#75827D"/>
+            <ellipse cx="1028" cy="576" rx="5.5" ry="2.8" fill="#697671"/>
+            <ellipse cx="1264" cy="602" rx="7" ry="3.2" fill="#7E8B86"/>
+            <ellipse cx="1364" cy="572" rx="6" ry="2.8" fill="#687570"/>
+            <ellipse cx="1120" cy="542" rx="5" ry="2.4" fill="#83908B"/>
+            <ellipse cx="1210" cy="584" rx="5.5" ry="2.6" fill="#6C7974"/>
+        </g>
+        <!-- Warm flat garden stepping stone -->
+        <polygon points="1030,542 1066,538 1074,554 1036,559" fill="#C1B19E"/>
+        <polygon points="1036,559 1074,554 1074,559 1036,564" fill="#8F8070"/>
+
+        <!-- Wide Terracotta Tiled Courtyard Walkway -->
+        <polygon points="362,620 578,494 868,433 1116,433 952,620" fill="url(#hc-walkway)"/>
+        <!-- Subtle alternating sun-warmed clay tile accents -->
+        <g opacity="0.22">
+            <polygon points="818,446 900,446 878,464 794,464" fill="#A96842"/>
+            <polygon points="944,447 1018,448 998,467 922,466" fill="#F4CA9D"/>
+            <polygon points="762,464 854,465 824,489 726,487" fill="#F4CA9D"/>
+            <polygon points="922,467 1002,468 978,494 892,492" fill="#A96842"/>
+            <polygon points="696,487 798,489 760,518 650,516" fill="#A96842"/>
+            <polygon points="888,494 980,496 948,526 850,524" fill="#F4CA9D"/>
+            <polygon points="750,520 854,524 812,562 700,558" fill="#A96842"/>
+            <polygon points="620,516 734,520 682,558 558,553" fill="#F4CA9D"/>
+        </g>
+        <!-- Raised right terracotta curb -->
+        <polygon points="1116,433 1126,435 968,620 952,620" fill="#A96F4B"/>
+        <!-- Raised left garden border curb -->
+        <polygon points="552,478 868,415 868,433 558,498" fill="#B57A54"/>
+        <polygon points="552,473 868,410 868,415 552,478" fill="#DFAA82"/>
+
+        <!-- Perspective Terracotta Tile Grout Lines -->
+        <g stroke="#9B6341" stroke-width="1.05" opacity="0.42">
+            <line x1="472" y1="620" x2="900" y2="433"/>
+            <line x1="590" y1="620" x2="950" y2="433"/>
+            <line x1="712" y1="620" x2="1002" y2="433"/>
+            <line x1="836" y1="620" x2="1058" y2="433"/>
+            <line x1="818" y1="446" x2="1104" y2="449"/>
+            <line x1="762" y1="464" x2="1088" y2="469"/>
+            <line x1="696" y1="487" x2="1068" y2="495"/>
+            <line x1="620" y1="516" x2="1044" y2="526"/>
+            <line x1="532" y1="552" x2="1014" y2="564"/>
+            <line x1="432" y1="594" x2="978" y2="606"/>
+        </g>
+
+        <!-- Scattered Fallen Cream Blossoms on the Warm Tiles -->
+        <g fill="#FAF1DA" opacity="0.78">
+            <ellipse cx="808" cy="462" rx="3.2" ry="1.4" transform="rotate(-14 808 462)"/>
+            <ellipse cx="834" cy="476" rx="2.6" ry="1.2" transform="rotate(20 834 476)"/>
+            <ellipse cx="776" cy="492" rx="3" ry="1.3" transform="rotate(8 776 492)"/>
+            <ellipse cx="892" cy="454" rx="2.5" ry="1.1" transform="rotate(-22 892 454)"/>
+            <ellipse cx="732" cy="524" rx="3.2" ry="1.3" transform="rotate(-8 732 524)"/>
+        </g>
+
+        <!-- ================================================================
+             4. LEFT WALL, COZY GARDEN BENCH, WEEPING TREE & BACK BUSHES
+             ================================================================ -->
+        <!-- Back layer of left flowerbed (behind cat when cat visits left shrubs) -->
+        <path d="M684 446 C694 402 728 388 764 398 C792 384 828 394 850 414 L692 452 Z" fill="#214A37"/>
+
+        <!-- Flowering Weeping Courtyard Tree (Perch #1 at 834, 184) -->
+        <g class="hc-sway-tree">
+            <!-- Textured forked pale-bark trunk -->
+            <path d="M758 418 C760 364 766 318 763 266 C762 238 748 210 730 186" stroke="#8C7C6A" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <path d="M756 410 C758 364 763 322 761 278" stroke="#A69785" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.65"/>
+            <path d="M765 302 C780 264 800 226 838 176" stroke="#968674" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+            <!-- Exposed sunlit bird perch branch extending gently right -->
+            <path d="M806 218 C820 198 838 184 860 176" stroke="#8E7D6A" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+            <path d="M842 183 C849 175 856 171 864 168" stroke="#537E63" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <!-- Delicate leaves along the perch branch -->
+            <path d="M846 180 C852 172 860 170 867 174 C860 179 852 181 846 180 Z" fill="#5D8B6F"/>
+
+            <!-- Deep sage interior canopy -->
+            <path d="M680 238 C670 180 706 134 758 128 C814 122 854 160 848 218 C842 262 802 278 758 276 C714 274 686 264 680 238 Z" fill="#4A755B" opacity="0.88"/>
+            <path d="M698 228 C694 186 722 150 762 146 C800 142 830 170 826 210 C820 242 792 256 756 254 C724 252 702 246 698 228 Z" fill="#3B654D" opacity="0.52"/>
+
+            <!-- Feathery weeping cream-gold blossom cascades -->
+            <g class="hc-sway-blossoms">
+                <path d="M696 212 C698 162 732 126 774 132 C822 138 854 178 845 228 C834 220 824 240 812 258 C804 234 792 248 778 270 C768 242 752 254 736 278 C728 248 710 252 696 266 Z" fill="#EFE4C7" opacity="0.93"/>
+                <path d="M716 190 C724 152 758 138 792 148 C822 158 836 190 828 222 C812 214 800 234 788 248 C778 222 754 236 740 254 C730 228 716 222 716 190 Z" fill="#FAF4E1" opacity="0.9"/>
+                <g stroke="#DFCFA8" stroke-width="1.5" stroke-linecap="round" opacity="0.9">
+                    <path d="M712 226 Q703 264 710 300"/>
+                    <path d="M734 236 Q727 276 734 310"/>
+                    <path d="M760 242 Q756 280 762 312"/>
+                    <path d="M784 228 Q792 266 786 302"/>
+                    <path d="M810 216 Q822 254 816 288"/>
+                </g>
+            </g>
+        </g>
+
+        <!-- Gently Falling Cream Blossom Petal (rare, unhurried drift) -->
+        <g class="hc-petals" fill="#FAF2DC">
+            <ellipse class="hc-petal hc-petal--1" cx="746" cy="282" rx="3.2" ry="1.5"/>
+        </g>
+
+        <!-- Left Courtyard Stucco Garden Wall + Terracotta Eaves (Perch #3 at 682, 147) -->
+        <polygon points="532,124 700,164 708,468 532,504" fill="url(#hc-left-wall)"/>
+        <polygon points="532,130 702,170 702,196 532,156" fill="#B9A88E" opacity="0.54"/>
+        <!-- Terracotta Roof Eaves Overhang with Barrel-Tile Ridges -->
+        <path d="M524 112 L714 156 C724 159 723 171 711 174 L698 176 L524 134 Z" fill="#B3553E"/>
+        <path d="M524 112 L714 156 L708 164 L524 121 Z" fill="#D17259"/>
+        <g stroke="#8E3D2B" stroke-width="1" opacity="0.45">
+            <line x1="560" y1="120" x2="554" y2="140"/>
+            <line x1="596" y1="129" x2="590" y2="149"/>
+            <line x1="632" y1="137" x2="626" y2="157"/>
+            <line x1="668" y1="145" x2="662" y2="165"/>
+        </g>
+        <!-- Dappled Dancing Tree Shadows on Left Cream Wall -->
+        <g class="hc-dappled-shadow" fill="#7D7260">
+            <ellipse cx="622" cy="296" rx="36" ry="13" transform="rotate(-14 622 296)"/>
+            <ellipse cx="654" cy="336" rx="28" ry="10" transform="rotate(-10 654 336)"/>
+            <ellipse cx="596" cy="356" rx="24" ry="9" transform="rotate(-18 596 356)"/>
+        </g>
+
+        <!-- Cozy Warm Cedarwood Courtyard Bench against Left Wall -->
+        <g transform="translate(566, 404)" opacity="0.92">
+            <!-- Ground shadow -->
+            <ellipse cx="46" cy="54" rx="46" ry="8" fill="#5D4B3A" opacity="0.22"/>
+            <!-- Backrest slats -->
+            <path d="M6 12 L84 -4 L84 4 L6 20 Z" fill="#9E6E47"/>
+            <path d="M6 23 L84 7 L84 14 L6 30 Z" fill="#8C5F3B"/>
+            <!-- Seat planks -->
+            <polygon points="0,34 86,16 102,22 14,41" fill="#B58357"/>
+            <polygon points="14,41 102,22 102,27 14,46" fill="#8C5F3B"/>
+            <!-- Wrought-iron legs -->
+            <path d="M12 44 L10 56 M24 41 L22 53 M84 28 L82 40 M96 25 L94 37" stroke="#2D2A26" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+
+        <!-- Back layer of Right Geranium Bushes (behind cat when cat slips inside!) -->
+        <path d="M1146 508 C1168 468 1212 458 1252 478 C1278 462 1312 470 1336 498 L1154 522 Z" fill="#1D4735"/>
+
+        <!-- ================================================================
+             5. COURTYARD CAT LAYER (5 Poses: Walk / Sit / Groom / Sleep / Stretch)
+             Layered between back & front bushes so it truly disappears into foliage
+             ================================================================ -->
+        <g id="hc-cat" class="hc-cat" data-pose="sleep" transform="translate(1054, 398) scale(0.84)">
+            <!-- Soft contact shadow -->
+            <ellipse cx="0" cy="2" rx="24" ry="5.5" fill="#2A261E" opacity="0.24"/>
+
+            <g id="hc-cat-flip" transform="scale(-1, 1)">
+                <!-- POSE 1: Walking / Roaming (4-leg counter-phased stride) -->
+                <g class="hc-cat-pose hc-cat-pose--walk">
+                    <path class="hc-cat-tail-walk" d="M-16 -17 C-27 -24 -32 -37 -24 -42 C-18 -45 -15 -39 -18 -34" stroke="#C57444" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+                    <path class="hc-cat-tail-walk" d="M-23 -41 C-19 -43 -16 -39 -18 -35" stroke="#F5E7CE" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                    <!-- Far legs -->
+                    <g class="hc-cat-leg-b">
+                        <path d="M-11 -12 L-14 0" stroke="#A65A30" stroke-width="4.2" stroke-linecap="round"/>
+                        <path d="M10 -12 L13 0" stroke="#A65A30" stroke-width="4.2" stroke-linecap="round"/>
+                    </g>
+                    <!-- Torso + head -->
+                    <g class="hc-cat-walk-body">
+                        <path d="M-18 -15 C-14 -24 6 -25 16 -20 C20 -18 20 -10 14 -9 C4 -7 -12 -7 -18 -15 Z" fill="#CE7B49"/>
+                        <path d="M-6 -9 C3 -8 12 -9 16 -14 C12 -11 3 -10 -6 -10 Z" fill="#F5E7CE" opacity="0.88"/>
+                        <path d="M-6 -22 L-5 -16 M0 -23 L1 -16 M6 -22 L6 -16" stroke="#9C522B" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+                        <circle cx="19" cy="-24" r="8.2" fill="#CE7B49"/>
+                        <polygon points="13,-30 15,-37 20,-31" fill="#CE7B49"/>
+                        <polygon points="15,-31 16,-35 19,-31.5" fill="#E8AE8A"/>
+                        <polygon points="20,-31 24,-37 26,-29" fill="#B86639"/>
+                        <circle cx="23.5" cy="-23.5" r="2.6" fill="#F5E7CE"/>
+                        <circle cx="22.4" cy="-25.2" r="1.3" fill="#232623"/>
+                        <circle cx="22.8" cy="-25.6" r="0.38" fill="#FFFDF7"/>
+                        <circle cx="26" cy="-24" r="1" fill="#A54F42"/>
+                    </g>
+                    <!-- Near legs -->
+                    <g class="hc-cat-leg-a">
+                        <path d="M-13 -12 L-10 0" stroke="#CE7B49" stroke-width="4.4" stroke-linecap="round"/>
+                        <circle cx="-10" cy="0.5" r="2.2" fill="#F5E7CE"/>
+                        <path d="M12 -12 L9 0" stroke="#CE7B49" stroke-width="4.4" stroke-linecap="round"/>
+                        <circle cx="9" cy="0.5" r="2.2" fill="#F5E7CE"/>
+                    </g>
+                </g>
+
+                <!-- POSE 2: Sitting & Watching Courtyard -->
+                <g class="hc-cat-pose hc-cat-pose--sit">
+                    <path class="hc-cat-tail-sit" d="M-10 -3 C-24 -3 -28 -14 -21 -22" stroke="#BD6C3E" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+                    <path d="M-12 0 C-14 -14 -7 -26 4 -26 C11 -26 14 -15 12 0 Z" fill="#CE7B49"/>
+                    <path d="M3 -22 C8 -16 9 -8 7 0 L1 -1 C2 -9 2 -16 3 -22 Z" fill="#F5E7CE"/>
+                    <ellipse cx="7" cy="0" rx="4.5" ry="2.2" fill="#F5E7CE"/>
+                    <path d="M-10 -15 L-5 -14 M-11 -10 L-6 -9" stroke="#9C522B" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+                    <g class="hc-cat-head-sit">
+                        <circle cx="5" cy="-31" r="8.2" fill="#CE7B49"/>
+                        <polygon points="-1,-36 1,-43 5,-37" fill="#CE7B49"/>
+                        <polygon points="1,-37 2,-41 4.5,-37.5" fill="#E8AE8A"/>
+                        <polygon points="6,-37 10,-43 12,-35" fill="#BA683B"/>
+                        <circle cx="9.2" cy="-31.5" r="1.35" fill="#232623"/>
+                        <circle cx="9.6" cy="-31.9" r="0.38" fill="#FFFDF7"/>
+                        <circle cx="12.2" cy="-30.2" r="1" fill="#A54F42"/>
+                    </g>
+                </g>
+
+                <!-- POSE 3: Cozy Seated Grooming (lifts paw gently to wash face) -->
+                <g class="hc-cat-pose hc-cat-pose--groom">
+                    <path class="hc-cat-tail-sit" d="M-10 -3 C-24 -3 -28 -13 -22 -20" stroke="#BD6C3E" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+                    <path d="M-12 0 C-14 -14 -7 -25 4 -25 C11 -25 14 -15 12 0 Z" fill="#CE7B49"/>
+                    <path d="M3 -21 C7 -16 8 -8 6 0 L1 -1 C2 -9 2 -16 3 -21 Z" fill="#F5E7CE"/>
+                    <g class="hc-cat-groom-head">
+                        <circle cx="6.5" cy="-29.5" r="8" fill="#CE7B49"/>
+                        <polygon points="0,-34 2,-41 6,-35" fill="#CE7B49"/>
+                        <polygon points="7,-35 11,-41 13,-33" fill="#BA683B"/>
+                        <path d="M9 -30 Q10.8 -28.4 12.6 -30" stroke="#232623" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+                    </g>
+                    <!-- Lifted grooming paw -->
+                    <g class="hc-cat-groom-paw">
+                        <path d="M9 -12 C14 -17 15 -23 11.5 -27" stroke="#CE7B49" stroke-width="4" stroke-linecap="round" fill="none"/>
+                        <circle cx="11.5" cy="-27" r="2.3" fill="#F5E7CE"/>
+                    </g>
+                </g>
+
+                <!-- POSE 4: Curled Up Asleep in Sunbeam -->
+                <g class="hc-cat-pose hc-cat-pose--sleep">
+                    <g class="hc-cat-sleep-body">
+                        <ellipse cx="0" cy="-8" rx="19" ry="11.5" fill="#CE7B49"/>
+                        <path d="M-10 -16 C-8 -12 -6 -10 -4 -9 M-2 -18 C0 -14 1 -11 2 -10 M6 -17 C7 -13 7 -11 8 -10" stroke="#9A512A" stroke-width="2" stroke-linecap="round" opacity="0.62"/>
+                        <path d="M-17 -5 C-15 2 2 4 12 -1" stroke="#BA683B" stroke-width="4.6" stroke-linecap="round" fill="none"/>
+                        <circle cx="12" cy="-1" r="2.4" fill="#F5E7CE"/>
+                        <circle cx="11" cy="-9.5" r="7.5" fill="#D58250"/>
+                        <g class="hc-cat-sleep-ear">
+                            <polygon points="7,-15 9,-21 13,-16" fill="#CE7B49"/>
+                            <polygon points="13,-16 17,-20 18,-13" fill="#B86639"/>
+                        </g>
+                        <path d="M9.5 -9 Q11.5 -7.2 13.5 -9" stroke="#2B241F" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+                        <path d="M14.2 -8.6 Q15.8 -7.2 17.2 -8.6" stroke="#2B241F" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+                        <circle cx="15" cy="-6.8" r="0.9" fill="#A54F42"/>
+                    </g>
+                </g>
+
+                <!-- POSE 5: Lazy Wake-Up Stretch -->
+                <g class="hc-cat-pose hc-cat-pose--stretch">
+                    <path d="M-16 -22 C-24 -28 -27 -38 -20 -42" stroke="#C57444" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+                    <path d="M-17 -20 C-8 -28 2 -12 16 -5 L24 -1 C26 0 25 2 22 2 L10 1 C0 -2 -6 -10 -15 -10 L-16 0 L-20 0 L-19 -14 Z" fill="#CE7B49"/>
+                    <circle cx="24" cy="0.5" r="2" fill="#F5E7CE"/>
+                    <circle cx="15" cy="-9" r="7.4" fill="#CE7B49"/>
+                    <polygon points="10,-14 12,-20 16,-15" fill="#CE7B49"/>
+                    <polygon points="16,-15 20,-20 21,-13" fill="#BA683B"/>
+                    <path d="M16 -9 Q18 -7.6 19.6 -9" stroke="#2B241F" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+                </g>
+            </g>
+        </g>
+
+        <!-- ================================================================
+             6. FRONT SHRUBS, PEEKING CAT, FAN PALMS & SWEEPING YUCCA
+             (Overlays the cat when it slips inside the bushes!)
+             ================================================================ -->
+        <!-- Front Left Flowerbed Shrubs -->
+        <g id="hc-left-bush" class="hc-left-bush">
+            <path d="M652 464 C664 422 698 408 738 420 C768 406 806 416 832 436 L658 472 Z" fill="#2B5D45"/>
+            <path d="M686 456 C702 430 738 426 764 440 L682 464 Z" fill="#42765B"/>
+            <use href="#hc-geranium-bloom" transform="translate(712, 434) scale(0.75)"/>
+            <use href="#hc-geranium-bloom" transform="translate(756, 438) scale(0.72)"/>
+            <use href="#hc-geranium-bloom" transform="translate(788, 428) scale(0.62)"/>
+        </g>
+
+        <!-- Front Right Geranium Bushes (Cat disappears behind here & peeks out!) -->
+        <g id="hc-right-bush" class="hc-right-bush">
+            <g class="hc-sway-geranium">
+                <path d="M1134 524 C1154 484 1196 476 1234 494 C1256 478 1296 482 1326 512 L1144 536 Z" fill="#285841"/>
+                <path d="M1162 518 C1184 492 1222 490 1252 512 L1160 530 Z" fill="#3E7358"/>
+                <!-- Detailed layered geranium clusters -->
+                <use href="#hc-geranium-bloom" transform="translate(1176, 496) scale(1.05)"/>
+                <use href="#hc-geranium-bloom" transform="translate(1204, 502) scale(0.95)"/>
+                <use href="#hc-geranium-bloom" transform="translate(1264, 494) scale(1.05)"/>
+                <use href="#hc-geranium-bloom" transform="translate(1294, 504) scale(0.9)"/>
+                <use href="#hc-geranium-bloom" transform="translate(1156, 512) scale(0.8)"/>
+            </g>
+
+            <!-- Curious Cat Ears & Blinking Amber Eyes peeking from between the geraniums -->
+            <g id="hc-cat-peek" class="hc-cat-peek">
+                <polygon points="1218,487 1221,476 1227,486" fill="#CE7B49"/>
+                <polygon points="1220,485 1221.5,479 1225,485" fill="#E8AE8A"/>
+                <polygon points="1232,486 1237,476 1241,487" fill="#C47141"/>
+                <ellipse cx="1229.5" cy="491" rx="9.5" ry="5.2" fill="#1E3629" opacity="0.9"/>
+                <g class="hc-cat-peek-eyes">
+                    <ellipse cx="1225.2" cy="490.5" rx="2.5" ry="2.2" fill="#ECC560"/>
+                    <ellipse cx="1233.6" cy="490.5" rx="2.5" ry="2.2" fill="#ECC560"/>
+                    <ellipse cx="1225.2" cy="490.5" rx="0.95" ry="1.8" fill="#1C231E"/>
+                    <ellipse cx="1233.6" cy="490.5" rx="0.95" ry="1.8" fill="#1C231E"/>
+                    <circle cx="1226" cy="489.8" r="0.55" fill="#FFFDF7"/>
+                    <circle cx="1234.4" cy="489.8" r="0.55" fill="#FFFDF7"/>
+                </g>
+            </g>
+        </g>
+
+        <!-- Sculptural Fan Palm #1 (Right foreground Chamaerops) -->
+        <g class="hc-sway-palm-lg">
+            <path d="M1126 534 Q1123 498 1129 470" stroke="#295740" stroke-width="4.4" stroke-linecap="round"/>
+            <g fill="url(#hc-palm-dark)">
+                <path d="M1129 472 L1058 412 L1073 403 L1130 468 Z"/>
+                <path d="M1129 471 L1072 386 L1089 383 L1130 467 Z"/>
+                <path d="M1129 470 L1098 369 L1115 372 L1132 467 Z"/>
+                <path d="M1130 470 L1129 364 L1145 370 L1133 467 Z"/>
+                <path d="M1130 470 L1158 372 L1172 382 L1133 468 Z"/>
+                <path d="M1132 471 L1184 392 L1195 405 L1134 471 Z"/>
+                <path d="M1132 472 L1200 421 L1206 435 L1134 474 Z"/>
+                <path d="M1132 474 L1198 452 L1196 467 L1132 476 Z"/>
+                <path d="M1128 474 L1058 444 L1061 458 L1128 477 Z"/>
+            </g>
+            <g fill="url(#hc-palm-mid)" opacity="0.9">
+                <path d="M1129 470 L1085 378 L1096 376 L1130 467 Z"/>
+                <path d="M1130 470 L1115 366 L1126 366 L1132 467 Z"/>
+                <path d="M1130 470 L1145 368 L1156 374 L1133 467 Z"/>
+                <path d="M1132 471 L1172 384 L1182 394 L1134 470 Z"/>
+            </g>
+            <circle cx="1131" cy="472" r="4.8" fill="#163829"/>
+        </g>
+
+        <!-- Sculptural Fan Palm #2 (Lower foreground) -->
+        <g class="hc-sway-palm-sm">
+            <path d="M1070 606 Q1067 584 1072 566" stroke="#24503B" stroke-width="3.6" stroke-linecap="round"/>
+            <g fill="url(#hc-palm-mid)">
+                <path d="M1072 566 L1016 526 L1028 519 L1073 563 Z"/>
+                <path d="M1072 565 L1033 506 L1046 504 L1073 562 Z"/>
+                <path d="M1072 565 L1059 498 L1072 499 L1075 562 Z"/>
+                <path d="M1073 565 L1085 501 L1096 508 L1075 563 Z"/>
+                <path d="M1073 566 L1108 515 L1118 525 L1075 565 Z"/>
+                <path d="M1075 568 L1125 538 L1129 549 L1075 569 Z"/>
+                <path d="M1070 568 L1022 552 L1025 564 L1070 571 Z"/>
+            </g>
+            <circle cx="1073" cy="566" r="3.8" fill="#143527"/>
+        </g>
+
+        <!-- Sweeping Yucca / Agave Sword Fronds framing the right edge -->
+        <g class="hc-sway-yucca-1">
+            <path d="M1452 195 C1374 166 1288 144 1184 130 C1282 156 1366 184 1444 218 Z" fill="url(#hc-yucca)"/>
+            <path d="M1448 198 C1370 169 1288 147 1192 133" stroke="#82AB90" stroke-width="1.35" opacity="0.65" fill="none"/>
+            <path d="M1446 178 C1390 118 1340 60 1294 2 C1326 70 1372 130 1430 198 Z" fill="#19402F"/>
+            <path d="M1454 232 C1378 226 1302 229 1230 246 C1308 243 1382 246 1450 258 Z" fill="#2A5E46"/>
+        </g>
+        <g class="hc-sway-yucca-2">
+            <path d="M1456 340 C1368 346 1278 364 1196 392 C1284 378 1370 366 1454 366 Z" fill="#1D4735"/>
+            <path d="M1450 343 C1368 349 1284 365 1208 390" stroke="#7AA489" stroke-width="1.25" opacity="0.6" fill="none"/>
+            <path d="M1452 386 C1380 432 1306 490 1234 556 C1318 508 1392 456 1458 412 Z" fill="#2E634A"/>
+            <path d="M1452 448 C1404 488 1358 538 1320 588 C1372 550 1418 510 1458 474 Z" fill="#143527"/>
+        </g>
+
+        <!-- ================================================================
+             7. OCCASIONAL SONGBIRDS (Primary + Occasional Companion)
+             Flies in to weeping branch, sunlit steps, roof eaves, or stone ledge
+             ================================================================ -->
+        <g id="hc-bird-shadow" opacity="0">
+            <ellipse cx="0" cy="0" rx="10" ry="3.2" fill="#2A261E" opacity="0.22"/>
+        </g>
+
+        <g id="hc-bird-1" class="hc-bird" data-state="perch" transform="translate(834, 184) scale(0.96)" opacity="0">
+            <g class="hc-bird-flip" transform="scale(1, 1)">
+                <!-- In-flight state -->
+                <g class="hc-bird-state hc-bird-state--fly">
+                    <path class="hc-wing-back" d="M2 -2 C-2 -14 -12 -18 -18 -14 C-10 -8 -4 -4 2 -2 Z" fill="#684B36"/>
+                    <polygon points="-10,-1 -21,-5 -18,2" fill="#5C4230"/>
+                    <ellipse cx="0" cy="0" rx="11" ry="5.6" fill="#8B684E"/>
+                    <path d="M-5 2 C0 6 7 5 10 1 C5 3 -1 3 -5 2 Z" fill="#F4EBDC"/>
+                    <path class="hc-wing-top" d="M1 -2 C-3 -17 -15 -22 -22 -16 C-13 -9 -6 -4 1 -2 Z" fill="#7D5C43"/>
+                    <path class="hc-wing-top" d="M-1 -4 C-5 -11 -11 -14 -15 -12" stroke="#D3AC64" stroke-width="1.35" stroke-linecap="round" fill="none"/>
+                    <circle cx="10.5" cy="-2.2" r="4.5" fill="#7D5C43"/>
+                    <circle cx="12.2" cy="-3" r="1.15" fill="#1C231E"/>
+                    <polygon points="14.5,-2.5 19.2,-1.2 14.5,0.2" fill="#C99A48"/>
+                </g>
+                <!-- Perched state -->
+                <g class="hc-bird-state hc-bird-state--perch">
+                    <path d="M-1 -2 L-2 3 M3 -2 L4 3 M-4 3 L0 3 M2 3 L6 3" stroke="#5A4535" stroke-width="1.2" stroke-linecap="round"/>
+                    <path class="hc-bird-tail" d="M-7 -4 L-19 1 L-16 -5 Z" fill="#5C4230"/>
+                    <ellipse cx="0" cy="-7" rx="9.5" ry="7.2" fill="#8B684E"/>
+                    <path d="M-4 -2 C2 1 8 -1 9 -7 C5 -4 0 -3 -4 -2 Z" fill="#F5ECDC"/>
+                    <path d="M-7 -8 C-2 -12 4 -10 5 -5 C0 -4 -5 -4 -7 -8 Z" fill="#6D503A"/>
+                    <path d="M-4 -8 C-1 -9 2 -8 3 -6" stroke="#D5AD65" stroke-width="1.25" stroke-linecap="round" fill="none"/>
+                    <g class="hc-bird-head">
+                        <circle cx="6.5" cy="-13" r="5" fill="#816047"/>
+                        <circle cx="8.4" cy="-13.8" r="1.2" fill="#1C231E"/>
+                        <circle cx="8.8" cy="-14.2" r="0.38" fill="#FFFFFF"/>
+                        <polygon points="11,-13.4 15.8,-12 11,-10.8" fill="#C99A48"/>
+                    </g>
+                </g>
+            </g>
+        </g>
+
+        <!-- Second occasional companion bird (warmer olive-gold finch hue) -->
+        <g id="hc-bird-2" class="hc-bird" data-state="fly" transform="translate(-80, 90)" opacity="0">
+            <g class="hc-bird-flip" transform="scale(1, 1)">
+                <g class="hc-bird-state hc-bird-state--fly">
+                    <path class="hc-wing-back" d="M2 -2 C-2 -13 -11 -17 -17 -13 C-9 -7 -4 -4 2 -2 Z" fill="#5D6B53"/>
+                    <polygon points="-9,-1 -19,-4 -16,2" fill="#4E5B45"/>
+                    <ellipse cx="0" cy="0" rx="10" ry="5.2" fill="#768466"/>
+                    <path d="M-4 2 C0 5.5 6.5 4.5 9 1 C4.5 2.8 -1 2.8 -4 2 Z" fill="#F5EEDB"/>
+                    <path class="hc-wing-top" d="M1 -2 C-3 -16 -14 -20 -20 -15 C-12 -8 -5 -4 1 -2 Z" fill="#68775A"/>
+                    <path class="hc-wing-top" d="M-1 -4 C-5 -10 -10 -13 -14 -11" stroke="#DFBD72" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+                    <circle cx="9.6" cy="-2" r="4.2" fill="#68775A"/>
+                    <circle cx="11.2" cy="-2.8" r="1.1" fill="#1C231E"/>
+                    <polygon points="13.5,-2.3 17.8,-1 13.5,0.2" fill="#CCA04E"/>
+                </g>
+                <g class="hc-bird-state hc-bird-state--perch">
+                    <path d="M-1 -2 L-2 3 M3 -2 L4 3 M-4 3 L0 3 M2 3 L6 3" stroke="#545142" stroke-width="1.15" stroke-linecap="round"/>
+                    <path class="hc-bird-tail" d="M-6 -4 L-17 1 L-14 -5 Z" fill="#4E5B45"/>
+                    <ellipse cx="0" cy="-6.8" rx="8.8" ry="6.6" fill="#768466"/>
+                    <path d="M-3.5 -2 C2 1 7.5 -1 8.5 -6.5 C4.5 -3.5 0 -2.8 -3.5 -2 Z" fill="#F5EEDB"/>
+                    <path d="M-6.5 -7.5 C-2 -11 3.8 -9.5 4.8 -4.8 C0 -3.8 -4.5 -3.8 -6.5 -7.5 Z" fill="#5D6B52"/>
+                    <path d="M-3.8 -7.5 C-1 -8.5 1.8 -7.5 2.8 -5.8" stroke="#DFBD72" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+                    <g class="hc-bird-head">
+                        <circle cx="6" cy="-12.2" r="4.6" fill="#6B7A5D"/>
+                        <circle cx="7.8" cy="-13" r="1.1" fill="#1C231E"/>
+                        <circle cx="8.2" cy="-13.4" r="0.35" fill="#FFFFFF"/>
+                        <polygon points="10.2,-12.6 14.6,-11.4 10.2,-10.2" fill="#CCA04E"/>
+                    </g>
+                </g>
+            </g>
+        </g>
+
+        <!-- ================================================================
+             8. WARM SUNBEAMS, FLOATING MOTES, TIME WASHES & READING VEIL
+             ================================================================ -->
+        <g class="hc-sunbeams hc-light-wash">
+            <g class="hc-sunbeam-breathe">
+                <polygon points="640,0 865,0 1165,520 882,550" fill="url(#hc-sunbeam)"/>
+                <polygon points="940,0 1095,0 1325,445 1170,465" fill="url(#hc-sunbeam)" opacity="0.65"/>
+            </g>
+            <g fill="#FFF8E2">
+                <circle class="hc-mote hc-mote--1" cx="892" cy="218" r="2.2"/>
+                <circle class="hc-mote hc-mote--2" cx="998" cy="272" r="1.7"/>
+                <circle class="hc-mote hc-mote--3" cx="834" cy="322" r="2"/>
+                <circle class="hc-mote hc-mote--4" cx="1076" cy="212" r="1.6"/>
+                <circle class="hc-mote hc-mote--5" cx="945" cy="364" r="1.8"/>
+            </g>
+        </g>
+
+        <!-- Time-of-day atmospheric washes -->
+        <rect class="hc-light-wash hc-wash-morning" x="0" y="0" width="1440" height="620" fill="url(#hc-morning-wash)"/>
+        <rect class="hc-light-wash hc-wash-golden" x="0" y="0" width="1440" height="620" fill="url(#hc-golden-wash)"/>
+
+        <!-- Warm Sunlit Reading Sanctuary Veil over Left Copy Field (Pure SVG) -->
+        <rect x="0" y="0" width="1040" height="620" fill="url(#hc-read-scrim-x)"/>
+        <rect x="0" y="0" width="960" height="620" fill="url(#hc-read-scrim-glow)"/>
+
+        <!-- Far Top-Left Delicate Olive Overhang (subtle botanical frame above veil) -->
+        <g class="hc-sway-left-bough" opacity="0.72">
+            <path d="M-12 24 C62 34 134 26 206 10" stroke="#4D755C" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            <path d="M46 28 C58 44 74 52 94 52 C82 38 66 30 46 28 Z" fill="#5D8A6F"/>
+            <path d="M98 25 C112 40 128 44 146 39 C134 27 116 22 98 25 Z" fill="#3D6B52"/>
+            <path d="M150 18 C164 31 180 32 196 24 C182 15 166 13 150 18 Z" fill="#6F9A7E"/>
+            <circle cx="94" cy="52" r="2.8" fill="#DFC486"/>
+            <circle cx="146" cy="39" r="2.4" fill="#EFE0B5"/>
+        </g>
+    </svg>
+</div>
