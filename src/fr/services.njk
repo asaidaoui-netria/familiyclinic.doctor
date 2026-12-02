@@ -8,7 +8,7 @@ indexable: true
 stylesheets: [styles.css, services.css, localization.css]
 scripts: [script.js, localization.js, services.js]
 title: "Nos Services | Neuf Disciplines Médicales & Intégratives | Family Clinic"
-description: "Découvrez les neuf disciplines de Family Clinic à Kénitra : médecine familiale, consultations holistiques, Quantum Scan, naturopathie, hijamah, physiothérapie, dermatologie intégrative, expertise médicale judiciaire et gestion durable du poids."
+description: "Découvrez les neuf disciplines de Family Clinic à Kénitra : médecine de famille, consultations holistiques, Quantum Scan, naturopathie, hijamah, physiothérapie, dermatologie intégrative, expertise médicale judiciaire et gestion durable du poids."
 ---
 {% from "services-macros.njk" import serviceEmblem, serviceMeta, serviceFacts, serviceFooterActions %}
 {% set svc = clinicPages.locales[locale].services %}
@@ -22,7 +22,7 @@ description: "Découvrez les neuf disciplines de Family Clinic à Kénitra : mé
                         <span class="hero__eyebrow">{{ svc.eyebrow }}</span>
                         <h1 class="services-hero__title">Nos Services de Santé</h1>
                         <p class="services-hero__description">
-                            Neuf disciplines complémentaires exercées sous un même toit, unissant médecine familiale
+                            Neuf disciplines complémentaires exercées sous un même toit, unissant médecine de famille
                             classique, évaluation bioénergétique, thérapies naturelles et expertise médicale judiciaire au
                             service de la santé durable de votre famille.
                         </p>
@@ -63,7 +63,7 @@ description: "Découvrez les neuf disciplines de Family Clinic à Kénitra : mé
                     <h2 class="services-nav__title">{{ svc.indexLabel }}</h2>
                     <div class="services-nav__scroll-wrap" data-scroll-fade>
                         <div class="services-nav__links">
-                            <a href="#{{ site.serviceAnchors[locale][0] }}" class="services-nav__link" data-category="{{ mediaList[0].category }}"><span>Médecine Familiale</span></a>
+                            <a href="#{{ site.serviceAnchors[locale][0] }}" class="services-nav__link" data-category="{{ mediaList[0].category }}"><span>Médecine de famille</span></a>
                             <a href="#{{ site.serviceAnchors[locale][1] }}" class="services-nav__link" data-category="{{ mediaList[1].category }}"><span>Consultations Holistiques</span></a>
                             <a href="#{{ site.serviceAnchors[locale][2] }}" class="services-nav__link" data-category="{{ mediaList[2].category }}"><span>Quantum Scan</span></a>
                             <a href="#{{ site.serviceAnchors[locale][3] }}" class="services-nav__link" data-category="{{ mediaList[3].category }}"><span>Naturopathie</span></a>
@@ -87,13 +87,13 @@ description: "Découvrez les neuf disciplines de Family Clinic à Kénitra : mé
             <div class="services-main">
                 <section class="services-grid">
                     <div class="services-grid__list">
-                        <!-- 01 Médecine Familiale -->
+                        <!-- 01 Médecine de famille -->
                         <article class="service-detail" id="{{ site.serviceAnchors[locale][0] }}" data-category="{{ mediaList[0].category }}" aria-labelledby="title-{{ site.serviceAnchors[locale][0] }}">
                             <div class="service-detail__content">
                                 <div class="service-detail__header">
                                     <div class="service-detail__header-copy">
                                         {{ serviceMeta(0, svc, mediaList) }}
-                                        <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][0] }}">Médecine Familiale</h2>
+                                        <h2 class="service-detail__title" id="title-{{ site.serviceAnchors[locale][0] }}">Médecine de famille</h2>
                                         <p class="service-detail__subtitle">Au cœur de chaque foyer, la santé est un lien partagé.</p>
                                     </div>
                                     {{ serviceEmblem(mediaList[0].key) }}
@@ -101,7 +101,7 @@ description: "Découvrez les neuf disciplines de Family Clinic à Kénitra : mé
                                 <div class="service-detail__body">
                                     <div class="service-detail__lead">
                                         <p class="service-detail__description">
-                                            La médecine familiale est la pierre angulaire de notre cabinet : un accompagnement
+                                            La médecine de famille est la pierre angulaire de notre cabinet : un accompagnement
                                             attentif et fidèle à chaque saison de la vie. Des premiers mois du nourrisson aux
                                             besoins délicats des aînés, nous suivons toutes les générations sous un même toit,
                                             en construisant au fil des années une véritable mémoire médicale.
@@ -125,7 +125,7 @@ description: "Découvrez les neuf disciplines de Family Clinic à Kénitra : mé
                                     </div>
                                     <div class="service-detail__notes">
                                         <div class="service-detail__mission">
-                                            <h3>Notre approche de la médecine familiale</h3>
+                                            <h3>Notre approche de la médecine de famille</h3>
                                             <p>Nul ne vit détaché de la table qu’il partage ni du foyer qu’il habite. Nous accueillons
                                                 chaque patient dans le rythme vivant de sa famille, en alliant quarante ans
                                                 d’expérience clinique, une écoute posée, des conseils préventifs clairs et un suivi
@@ -133,7 +133,7 @@ description: "Découvrez les neuf disciplines de Family Clinic à Kénitra : mé
                                         </div>
                                         <div class="service-detail__approach">
                                             <h3>La force de la continuité</h3>
-                                            <p>La médecine familiale offre le privilège d’un médecin qui connaît non seulement votre
+                                            <p>La médecine de famille offre le privilège d’un médecin qui connaît non seulement votre
                                                 dossier, mais aussi votre histoire. Au fil des années et des générations, cette
                                                 proximité affine le discernement clinique, permet de déceler plus tôt les signaux
                                                 discrets et adapte les soins à mesure que votre famille évolue.</p>

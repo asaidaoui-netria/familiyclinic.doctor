@@ -164,9 +164,9 @@ const locales = {
       aboutEyebrow: "Notre approche",
       aboutQuote: "« Que ton aliment soit ton seul médicament avant que tes médicaments ne deviennent ton aliment. »",
       aboutQuoteAuthor: "Hippocrate",
-      aboutPillars: ["Médecine familiale intégrative", "Écoute & continuité", "Clarté & pédagogie santé"],
+      aboutPillars: ["Médecine de famille intégrative", "Écoute & continuité", "Clarté & pédagogie santé"],
       aboutEthos: [
-        { num: "01", title: "Médecine familiale intégrative", desc: "La rigueur de quarante ans de clinique alliée à la nutrition thérapeutique et aux soins naturels éprouvés." },
+        { num: "01", title: "Médecine de famille intégrative", desc: "La rigueur de quarante ans de clinique alliée à la nutrition thérapeutique et aux soins naturels éprouvés." },
         { num: "02", title: "Écoute posée & continuité", desc: "Des consultations qui prennent le temps nécessaire pour accompagner chaque génération de votre famille." },
         { num: "03", title: "Clarté & pédagogie santé", desc: "Des explications médicales limpides pour comprendre l’origine de vos troubles et devenir acteur éclairé de votre santé." }
       ],
@@ -186,7 +186,7 @@ const locales = {
       bookImageSmall: "/assets/images/publications/book-fr-240.webp"
     },
     footer: {
-      description: "Médecine familiale intégrative à Kénitra, alliant quarante ans d’expérience clinique, nutrition thérapeutique et attention humaine à travers les générations.",
+      description: "Médecine de famille intégrative à Kénitra, alliant quarante ans d’expérience clinique, nutrition thérapeutique et attention humaine à travers les générations.",
       quickLinksHeading: "Liens rapides", servicesHeading: "Services", contactHeading: "Informations de contact",
       addressLabel: "Adresse :", phoneLabel: "Téléphone :", emailLabel: "Email :", hoursLabel: "Heures d'ouverture :",
       copyright: "Family Clinic. Tous droits réservés.", poweredBy: "Propulsé par", netriaLogoAlt: "Logo Netria"
@@ -203,7 +203,7 @@ const locales = {
       ],
       footerHours: ["Lun-Jeu : 9:00 - 17:00", "Ven : 9:00 - 13:00, 15:00 - 18:00", "Sam : 9:00 - 13:00"]
     },
-    services: ["Médecine Familiale", "Consultations Holistiques", "Quantum Scan", "Naturopathie", "Hijamah", "Physiothérapie", "Dermatologie & Chirurgie Intégrative", "Expertise Médicale Judiciaire", "Perte de Poids"]
+    services: ["Médecine de famille", "Consultations Holistiques", "Quantum Scan", "Naturopathie", "Hijamah", "Physiothérapie", "Dermatologie & Chirurgie Intégrative", "Expertise Médicale Judiciaire", "Perte de Poids"]
   },
   ar: {
     clinicName: "عيادة الأسرة",

@@ -215,7 +215,7 @@ const locales = {
       doctorPublicationsCta: "Parcourir les publications du Dr Said-Alaoui",
       nurseRoleLine: "Infirmière diplômée · Accueil des patients & soins infirmiers",
       closingEyebrow: "Votre Parcours de Soins",
-      closingTitle: "Envie d’une médecine familiale attentive et fidèle à Kénitra ?",
+      closingTitle: "Envie d’une médecine de famille attentive et fidèle à Kénitra ?",
       closingDesc: "Découvrez nos neuf disciplines cliniques et intégratives, parcourez la bibliothèque santé du Dr Said-Alaoui ou appelez notre accueil pour échanger directement avec Mme Imarhrane.",
       closingServicesCta: "Découvrir nos services",
       closingPublicationsCta: "Entrer dans la bibliothèque"
